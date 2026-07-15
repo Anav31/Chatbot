@@ -1,0 +1,33 @@
+[
+    {
+        "intent": "course_certificates",
+        "question_variants": [
+            "Will I get certificate",
+            "Do courses provide certification",
+            "Certificate after course completion"
+        ],
+        "answer": "Yes, students receive official course completion certifications after successfully completing their training programs at DOT-NET Institute.",
+        "category": "faq",
+        "tags": [
+            "certificate",
+            "certification",
+            "completion"
+        ]
+    },
+
+    {
+        "intent": "industry_training",
+        "question_variants": [
+            "Are courses industry oriented",
+            "Industry-focused training available",
+            "Do courses follow industry standards"
+        ],
+        "answer": "Yes, DOT-NET Institute provides industry-aligned training designed according to modern corporate and AI-driven market requirements.",
+        "category": "faq",
+        "tags": [
+            "industry",
+            "corporate_training",
+            "ai"
+        ]
+    }
+]

@@ -1,0 +1,198 @@
+[
+    {
+        "intent": "adca_overview",
+        "question_variants": [
+            "What is ADCA Pro + AI",
+            "Tell me about ADCA + AI",
+            "Advanced Diploma in Computer Application details",
+            "ADCA course information"
+        ],
+        "answer": "ADCA Pro + AI (Advanced Diploma in Computer Applications + Artificial Intelligence) is a professional one-year diploma course focused on advanced computer applications, AI-powered productivity, digital skills, office automation, desktop publishing, digital marketing, and freelancing.",
+        "category": "diploma_courses",
+        "tags": [
+            "adca",
+            "computer_applications",
+            "ai"
+        ]
+    },
+
+    {
+        "intent": "adca_duration",
+        "question_variants": [
+            "What is ADCA duration",
+            "How long is ADCA Pro + AI course",
+            "ADCA course duration",
+            "Timing of ADCA course"
+        ],
+        "answer": "The ADCA Pro + AI course duration is 12 months with classroom and hybrid learning modes. Classes are conducted 5 days a week with 2-hour sessions.",
+        "category": "diploma_courses",
+        "tags": [
+            "duration",
+            "batch_timing",
+            "hybrid_learning"
+        ]
+    },
+
+    {
+        "intent": "adca_eligibility",
+        "question_variants": [
+            "Who can join ADCA",
+            "Eligibility for ADCA Pro + AI",
+            "Can beginners join ADCA",
+            "Who should learn ADCA"
+        ],
+        "answer": "Students who have completed 10+2, graduates, job seekers, and working professionals interested in advanced computer applications and AI-enhanced digital skills can join the ADCA Pro + AI course.",
+        "category": "diploma_courses",
+        "tags": [
+            "eligibility",
+            "students",
+            "professionals"
+        ]
+    },
+
+    {
+        "intent": "adca_learning_topics",
+        "question_variants": [
+            "What will I learn in ADCA",
+            "ADCA syllabus",
+            "Topics covered in ADCA",
+            "What is taught in ADCA Pro + AI"
+        ],
+        "answer": "The ADCA Pro + AI course includes computer fundamentals, office productivity tools, desktop publishing, AI mastery, digital marketing, accounting support, Google Workspace tools, freelancing skills, communication training, and practical project development.",
+        "category": "diploma_courses",
+        "tags": [
+            "office_tools",
+            "desktop_publishing",
+            "digital_marketing"
+        ]
+    },
+
+    {
+        "intent": "adca_modules",
+        "question_variants": [
+            "How many modules are in ADCA",
+            "ADCA phases",
+            "Course structure of ADCA Pro + AI"
+        ],
+        "answer": "The ADCA Pro + AI course contains multiple structured phases including digital foundations, advanced office tools, desktop publishing, AI mastery, digital marketing, accounting support, freelancing, internships, portfolio submission, and final certification.",
+        "category": "diploma_courses",
+        "tags": [
+            "modules",
+            "phases",
+            "course_structure"
+        ]
+    },
+
+    {
+        "intent": "adca_job_roles",
+        "question_variants": [
+            "Jobs after ADCA",
+            "Career opportunities in ADCA",
+            "What job roles can I get after ADCA Pro + AI"
+        ],
+        "answer": "After completing ADCA Pro + AI, students can work as computer operators, office executives, data entry operators, IT support executives, AI office assistants, digital support executives, DTP operators, accounts assistants, and freelance virtual assistants.",
+        "category": "diploma_courses",
+        "tags": [
+            "jobs",
+            "career",
+            "office_roles"
+        ]
+    },
+
+    {
+        "intent": "adca_ai_roles",
+        "question_variants": [
+            "AI jobs after ADCA",
+            "AI specialist roles in ADCA",
+            "Can I get AI-related jobs after ADCA"
+        ],
+        "answer": "ADCA Pro + AI prepares students for AI-related roles such as Prompt Engineer, AI Content Creator, Junior AI Support Technician, and AI Data Analyst at beginner levels.",
+        "category": "diploma_courses",
+        "tags": [
+            "ai_jobs",
+            "prompt_engineer",
+            "ai_specialist"
+        ]
+    },
+
+    {
+        "intent": "adca_salary",
+        "question_variants": [
+            "Salary after ADCA",
+            "ADCA salary package",
+            "How much can I earn after ADCA Pro + AI"
+        ],
+        "answer": "Freshers after completing ADCA Pro + AI can expect salaries between ₹10,000 to ₹20,000 per month, while experienced professionals can earn between ₹20,000 to ₹35,000 per month depending on skills and experience.",
+        "category": "diploma_courses",
+        "tags": [
+            "salary",
+            "income",
+            "career_growth"
+        ]
+    },
+
+    {
+        "intent": "adca_internship",
+        "question_variants": [
+            "Does ADCA provide internship",
+            "Internship in ADCA Pro + AI",
+            "Will I get internship opportunities"
+        ],
+        "answer": "Yes, the ADCA Pro + AI course includes internships, portfolio building, practical projects, and industry-oriented training.",
+        "category": "diploma_courses",
+        "tags": [
+            "internship",
+            "portfolio",
+            "practical_training"
+        ]
+    },
+
+    {
+        "intent": "adca_placements",
+        "question_variants": [
+            "Does ADCA provide placements",
+            "Placement support in ADCA Pro + AI",
+            "Will I get job assistance"
+        ],
+        "answer": "Yes, DOT-NET Institute provides placement assistance, interview preparation, career guidance, portfolio support, and job-oriented training in the ADCA Pro + AI course.",
+        "category": "diploma_courses",
+        "tags": [
+            "placements",
+            "career_support",
+            "job_assistance"
+        ]
+    },
+
+    {
+        "intent": "adca_learning_mode",
+        "question_variants": [
+            "Is ADCA available online",
+            "Can I study ADCA online",
+            "ADCA learning mode",
+            "Online and offline ADCA classes"
+        ],
+        "answer": "ADCA Pro + AI is available through classroom, online, and hybrid learning modes at DOT-NET Institute.",
+        "category": "diploma_courses",
+        "tags": [
+            "online",
+            "offline",
+            "hybrid"
+        ]
+    },
+
+    {
+        "intent": "adca_course_benefits",
+        "question_variants": [
+            "Why should I join ADCA",
+            "Benefits of ADCA Pro + AI",
+            "Advantages of ADCA course"
+        ],
+        "answer": "ADCA Pro + AI helps students build advanced computer skills, AI-enhanced productivity, freelancing capabilities, practical office expertise, portfolio development, and strong career opportunities across multiple industries.",
+        "category": "diploma_courses",
+        "tags": [
+            "benefits",
+            "digital_skills",
+            "career_growth"
+        ]
+    }
+]

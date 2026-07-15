@@ -1,0 +1,52 @@
+[
+    {
+        "intent": "connect_counselor",
+        "question_variants": [
+            "I want to talk to counselor",
+            "Connect me with admission counselor",
+            "Can I speak with someone",
+            "Human support needed"
+        ],
+        "answer": "You can connect with our admission counselors for detailed guidance. Contact: Vibhuti - 9555871895 / 8130418323 or Sanjida - 9871876405 / 9667743781 between 9 AM and 7 PM.",
+        "category": "counselor_support",
+        "tags": [
+            "counselor",
+            "human_support",
+            "admission"
+        ]
+    },
+
+    {
+        "intent": "career_guidance",
+        "question_variants": [
+            "Which course is best for me",
+            "Need career guidance",
+            "Help me choose course",
+            "Confused about course selection"
+        ],
+        "answer": "Our admission counselors can guide you according to your education background, career goals, and interests to help you select the best course.",
+        "category": "counselor_support",
+        "tags": [
+            "career_guidance",
+            "course_selection",
+            "support"
+        ]
+    },
+
+    {
+        "intent": "custom_query_support",
+        "question_variants": [
+            "I have a different question",
+            "Need more information",
+            "Can someone explain properly",
+            "Need detailed counseling"
+        ],
+        "answer": "For detailed counseling and personalized guidance, please connect with our counselors directly through call or institute visit.",
+        "category": "counselor_support",
+        "tags": [
+            "custom_queries",
+            "guidance",
+            "support"
+        ]
+    }
+]

@@ -1,0 +1,182 @@
+[
+    {
+        "intent": "pdeab_overview",
+        "question_variants": [
+            "What is PDEAB + AI",
+            "Tell me about E-Accounting and Banking + AI",
+            "Professional Diploma in E-Accounting and Banking details",
+            "Accounting and banking course information"
+        ],
+        "answer": "PDEAB + AI (Professional Diploma in E-Accounting & Banking + Artificial Intelligence) is a professional career-oriented course focused on computerized accounting, banking operations, taxation, GST filing, payroll management, AI-powered financial tools, and business accounting systems.",
+        "category": "professional_courses",
+        "tags": [
+            "accounting",
+            "banking",
+            "ai"
+        ]
+    },
+
+    {
+        "intent": "pdeab_duration",
+        "question_variants": [
+            "What is E-Accounting duration",
+            "How long is PDEAB + AI course",
+            "Accounting and Banking course duration",
+            "Timing of E-Accounting course"
+        ],
+        "answer": "The PDEAB + AI course duration is 12 months with classroom and hybrid learning modes. Classes are conducted 5 days a week with 2-hour sessions.",
+        "category": "professional_courses",
+        "tags": [
+            "duration",
+            "batch_timing",
+            "hybrid_learning"
+        ]
+    },
+
+    {
+        "intent": "pdeab_eligibility",
+        "question_variants": [
+            "Who can join E-Accounting",
+            "Eligibility for PDEAB + AI",
+            "Can commerce students join E-Accounting",
+            "Who should learn Accounting and Banking"
+        ],
+        "answer": "Students who have completed 10+2, graduates, working professionals, and especially commerce stream students interested in accounting and banking careers can join the PDEAB + AI course.",
+        "category": "professional_courses",
+        "tags": [
+            "eligibility",
+            "commerce_students",
+            "professionals"
+        ]
+    },
+
+    {
+        "intent": "pdeab_learning_topics",
+        "question_variants": [
+            "What will I learn in E-Accounting",
+            "PDEAB syllabus",
+            "Topics covered in Accounting and Banking",
+            "What is taught in PDEAB + AI"
+        ],
+        "answer": "The PDEAB + AI course includes computerized accounting, GST filing, taxation, payroll management, banking operations, Excel and MIS reporting, AI-powered accounting tools, freelancing skills, Google Workspace productivity tools, and professional communication training.",
+        "category": "professional_courses",
+        "tags": [
+            "gst",
+            "taxation",
+            "payroll"
+        ]
+    },
+
+    {
+        "intent": "pdeab_modules",
+        "question_variants": [
+            "How many modules are in PDEAB + AI",
+            "E-Accounting phases",
+            "Course structure of Accounting and Banking"
+        ],
+        "answer": "The PDEAB + AI course contains 11 modules and multiple phases including digital foundations, advanced office tools, computerized accounting, taxation, banking operations, AI mastery, freelancing, internships, and final certification.",
+        "category": "professional_courses",
+        "tags": [
+            "modules",
+            "phases",
+            "course_structure"
+        ]
+    },
+
+    {
+        "intent": "pdeab_job_roles",
+        "question_variants": [
+            "Jobs after E-Accounting",
+            "Career opportunities in PDEAB + AI",
+            "What job roles can I get after Accounting and Banking"
+        ],
+        "answer": "After completing PDEAB + AI, students can work as junior accountants, GST executives, accounts executives, banking assistants, MIS executives, billing executives, AI office assistants, financial assistants, and freelance virtual assistants.",
+        "category": "professional_courses",
+        "tags": [
+            "jobs",
+            "career",
+            "finance"
+        ]
+    },
+
+    {
+        "intent": "pdeab_salary",
+        "question_variants": [
+            "Salary after E-Accounting",
+            "Accounting and Banking salary package",
+            "How much can I earn after PDEAB + AI"
+        ],
+        "answer": "Freshers after completing PDEAB + AI can expect salaries between ₹15,000 to ₹25,000 per month, while experienced professionals can earn between ₹30,000 to ₹55,000 per month depending on skills and experience.",
+        "category": "professional_courses",
+        "tags": [
+            "salary",
+            "income",
+            "career_growth"
+        ]
+    },
+
+    {
+        "intent": "pdeab_internship",
+        "question_variants": [
+            "Does PDEAB + AI provide internship",
+            "Internship in E-Accounting course",
+            "Will I get internship opportunities"
+        ],
+        "answer": "Yes, the PDEAB + AI course includes internships, practical accounting projects, portfolio building, and industry-oriented financial training.",
+        "category": "professional_courses",
+        "tags": [
+            "internship",
+            "portfolio",
+            "practical_training"
+        ]
+    },
+
+    {
+        "intent": "pdeab_placements",
+        "question_variants": [
+            "Does E-Accounting provide placements",
+            "Placement support in PDEAB + AI",
+            "Will I get job assistance"
+        ],
+        "answer": "Yes, DOT-NET Institute provides placement assistance, interview preparation, career guidance, portfolio support, and job-oriented training in the PDEAB + AI course.",
+        "category": "professional_courses",
+        "tags": [
+            "placements",
+            "career_support",
+            "job_assistance"
+        ]
+    },
+
+    {
+        "intent": "pdeab_learning_mode",
+        "question_variants": [
+            "Is E-Accounting available online",
+            "Can I study PDEAB + AI online",
+            "Accounting and Banking learning mode",
+            "Online and offline PDEAB classes"
+        ],
+        "answer": "PDEAB + AI is available through classroom, online, and hybrid learning modes at DOT-NET Institute.",
+        "category": "professional_courses",
+        "tags": [
+            "online",
+            "offline",
+            "hybrid"
+        ]
+    },
+
+    {
+        "intent": "pdeab_course_benefits",
+        "question_variants": [
+            "Why should I join PDEAB + AI",
+            "Benefits of E-Accounting course",
+            "Advantages of Accounting and Banking course"
+        ],
+        "answer": "PDEAB + AI helps students build practical accounting expertise, taxation knowledge, banking skills, AI-enhanced financial capabilities, freelancing opportunities, portfolio development, and strong finance career opportunities.",
+        "category": "professional_courses",
+        "tags": [
+            "benefits",
+            "financial_skills",
+            "career_growth"
+        ]
+    }
+]

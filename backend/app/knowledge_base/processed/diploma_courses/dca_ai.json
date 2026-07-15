@@ -1,0 +1,166 @@
+[
+    {
+        "intent": "dca_overview",
+        "question_variants": [
+            "What is DCA + AI",
+            "Tell me about DCA course",
+            "Diploma in Computer Application details",
+            "DCA course information"
+        ],
+        "answer": "DCA + AI (Diploma in Computer Applications + Artificial Intelligence) is a foundational computer diploma program designed to build digital fluency, AI-powered productivity skills, office automation abilities, and practical computer application expertise for beginners.",
+        "category": "diploma_courses",
+        "tags": [
+            "dca",
+            "computer_applications",
+            "ai"
+        ]
+    },
+
+    {
+        "intent": "dca_duration",
+        "question_variants": [
+            "What is DCA duration",
+            "How long is DCA + AI course",
+            "DCA course duration",
+            "Timing of DCA course"
+        ],
+        "answer": "The DCA + AI course is available in two formats: 3 months short-term batch with 2-hour daily classes and 6 months long-term batch with 1-hour daily classes from Monday to Friday.",
+        "category": "diploma_courses",
+        "tags": [
+            "duration",
+            "batch_timing",
+            "dca"
+        ]
+    },
+
+    {
+        "intent": "dca_eligibility",
+        "question_variants": [
+            "Who can join DCA",
+            "Eligibility for DCA + AI",
+            "Can beginners join DCA",
+            "Who should learn DCA"
+        ],
+        "answer": "Beginners, students, job seekers, and individuals interested in computer applications and AI-enhanced digital skills can join the DCA + AI course.",
+        "category": "diploma_courses",
+        "tags": [
+            "eligibility",
+            "beginners",
+            "students"
+        ]
+    },
+
+    {
+        "intent": "dca_learning_topics",
+        "question_variants": [
+            "What will I learn in DCA",
+            "DCA syllabus",
+            "Topics covered in DCA",
+            "What is taught in DCA + AI"
+        ],
+        "answer": "The DCA + AI course includes computer foundations, professional office tools, internet skills, AI-powered productivity tools, digital communication, file management, cloud storage, and practical computer applications.",
+        "category": "diploma_courses",
+        "tags": [
+            "computer_foundations",
+            "office_tools",
+            "ai_productivity"
+        ]
+    },
+
+    {
+        "intent": "dca_semester_structure",
+        "question_variants": [
+            "What is the semester structure of DCA",
+            "DCA course modules",
+            "How is DCA course organized"
+        ],
+        "answer": "The DCA + AI course is organized into semester-based learning focused on computer foundations, professional tools, and practical AI-enhanced digital skills.",
+        "category": "diploma_courses",
+        "tags": [
+            "semester",
+            "course_structure",
+            "modules"
+        ]
+    },
+
+    {
+        "intent": "dca_job_roles",
+        "question_variants": [
+            "Jobs after DCA",
+            "Career opportunities in DCA",
+            "What job roles can I get after DCA + AI"
+        ],
+        "answer": "After completing DCA + AI, students can work as AI-enabled office assistants, AI-enabled computer operators, digital assistants, smart data entry operators, AI technical support executives, and generative AI executives.",
+        "category": "diploma_courses",
+        "tags": [
+            "jobs",
+            "career",
+            "office_roles"
+        ]
+    },
+
+    {
+        "intent": "dca_hiring_sectors",
+        "question_variants": [
+            "Which sectors hire after DCA",
+            "Job sectors after DCA",
+            "Where can I work after DCA + AI"
+        ],
+        "answer": "DCA + AI students can work in sectors such as SMEs, EdTech, retail and e-commerce, healthcare, private clinics, digital marketing agencies, and content companies.",
+        "category": "diploma_courses",
+        "tags": [
+            "job_sector",
+            "industries",
+            "employment"
+        ]
+    },
+
+    {
+        "intent": "dca_learning_mode",
+        "question_variants": [
+            "Is DCA available online",
+            "Can I study DCA online",
+            "DCA learning mode",
+            "Online and offline DCA classes"
+        ],
+        "answer": "DCA + AI is available through online and offline learning modes at DOT-NET Institute.",
+        "category": "diploma_courses",
+        "tags": [
+            "online",
+            "offline",
+            "learning_mode"
+        ]
+    },
+
+    {
+        "intent": "dca_course_benefits",
+        "question_variants": [
+            "Why should I join DCA",
+            "Benefits of DCA + AI",
+            "Advantages of DCA course"
+        ],
+        "answer": "DCA + AI helps students build digital fluency, AI-enhanced productivity, professional computer skills, office automation capabilities, communication skills, and strong foundational career opportunities.",
+        "category": "diploma_courses",
+        "tags": [
+            "benefits",
+            "digital_skills",
+            "career_growth"
+        ]
+    },
+
+    {
+        "intent": "dca_why_choose_dotnet",
+        "question_variants": [
+            "Why choose DOT-NET Institute for DCA",
+            "Why should I learn DCA from DOT-NET",
+            "Benefits of studying DCA at DOT-NET Institute"
+        ],
+        "answer": "DOT-NET Institute provides industry-aligned training, AI-enhanced learning, practical projects, portfolio development, modular assessments, career guidance, internship support, and placement assistance for DCA + AI students.",
+        "category": "diploma_courses",
+        "tags": [
+            "dotnet",
+            "placement_support",
+            "practical_learning"
+        ]
+    }
+]

@@ -1,0 +1,33 @@
+[
+    {
+        "intent": "practical_projects",
+        "question_variants": [
+            "Do courses include projects",
+            "Practical assignments available",
+            "Hands-on training included"
+        ],
+        "answer": "Yes, DOT-NET Institute focuses heavily on practical learning through projects, assignments, case studies, and real-world tasks.",
+        "category": "faq",
+        "tags": [
+            "projects",
+            "practical_learning",
+            "assignments"
+        ]
+    },
+
+    {
+        "intent": "real_world_training",
+        "question_variants": [
+            "Do you provide practical training",
+            "Real-world learning available",
+            "Hands-on experience included"
+        ],
+        "answer": "Yes, courses are designed with practical real-world training, AI-enhanced workflows, case studies, and portfolio-based learning methods.",
+        "category": "faq",
+        "tags": [
+            "practical",
+            "hands_on",
+            "real_world"
+        ]
+    }
+]

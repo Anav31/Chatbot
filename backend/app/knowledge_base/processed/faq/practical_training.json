@@ -1,0 +1,33 @@
+[
+    {
+        "intent": "ai_enhanced_learning",
+        "question_variants": [
+            "Do courses include AI",
+            "AI-enhanced learning available",
+            "Artificial Intelligence training included"
+        ],
+        "answer": "Yes, multiple courses at DOT-NET Institute integrate AI-powered tools, automation systems, and modern Artificial Intelligence concepts into training.",
+        "category": "faq",
+        "tags": [
+            "ai",
+            "automation",
+            "technology"
+        ]
+    },
+
+    {
+        "intent": "modular_assessments",
+        "question_variants": [
+            "How are exams conducted",
+            "Assessment process",
+            "Do courses have final exams"
+        ],
+        "answer": "DOT-NET Institute follows modular assessment systems with continuous evaluation, practical assignments, and project-based learning instead of only high-pressure final exams.",
+        "category": "faq",
+        "tags": [
+            "assessments",
+            "evaluation",
+            "projects"
+        ]
+    }
+]

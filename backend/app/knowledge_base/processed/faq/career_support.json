@@ -1,0 +1,33 @@
+[
+    {
+        "intent": "communication_training",
+        "question_variants": [
+            "Do you teach communication skills",
+            "Soft skills training available",
+            "Interview preparation included"
+        ],
+        "answer": "Yes, DOT-NET Institute provides communication skill development, personality grooming, interview preparation, and professional training support.",
+        "category": "faq",
+        "tags": [
+            "communication",
+            "soft_skills",
+            "interview"
+        ]
+    },
+
+    {
+        "intent": "learn_and_earn",
+        "question_variants": [
+            "What is Learn and Earn",
+            "Can I earn while learning",
+            "Learn and Earn program details"
+        ],
+        "answer": "DOT-NET Institute runs Learn and Earn programs designed to help students build practical skills, freelancing exposure, and earning opportunities while learning.",
+        "category": "faq",
+        "tags": [
+            "learn_and_earn",
+            "freelancing",
+            "earning"
+        ]
+    }
+]

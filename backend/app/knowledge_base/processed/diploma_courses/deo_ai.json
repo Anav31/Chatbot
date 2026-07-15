@@ -1,0 +1,166 @@
+[
+    {
+        "intent": "deo_overview",
+        "question_variants": [
+            "What is DEO + AI",
+            "Tell me about DEO course",
+            "Diploma in Data Entry Operator details",
+            "DEO course information"
+        ],
+        "answer": "DEO + AI (Diploma in Data Entry Operator + Artificial Intelligence) is a fast-track diploma program focused on smart data management, AI-powered automation, professional computer tools, and high-speed digital workflow handling.",
+        "category": "diploma_courses",
+        "tags": [
+            "deo",
+            "data_entry",
+            "ai"
+        ]
+    },
+
+    {
+        "intent": "deo_duration",
+        "question_variants": [
+            "What is DEO duration",
+            "How long is DEO + AI course",
+            "DEO course duration",
+            "Timing of DEO course"
+        ],
+        "answer": "The DEO + AI course is available in two formats: 3 months short-term batch with 2-hour daily classes and 6 months long-term batch with 1-hour daily classes from Monday to Friday.",
+        "category": "diploma_courses",
+        "tags": [
+            "duration",
+            "batch_timing",
+            "deo"
+        ]
+    },
+
+    {
+        "intent": "deo_eligibility",
+        "question_variants": [
+            "Who can join DEO",
+            "Eligibility for DEO + AI",
+            "Can beginners join DEO",
+            "Who should learn DEO"
+        ],
+        "answer": "Beginners, students, job seekers, and individuals interested in smart data management and AI-enhanced office workflows can join the DEO + AI course.",
+        "category": "diploma_courses",
+        "tags": [
+            "eligibility",
+            "beginners",
+            "students"
+        ]
+    },
+
+    {
+        "intent": "deo_learning_topics",
+        "question_variants": [
+            "What will I learn in DEO",
+            "DEO syllabus",
+            "Topics covered in DEO",
+            "What is taught in DEO + AI"
+        ],
+        "answer": "The DEO + AI course includes computer foundations, professional office tools, AI OCR systems, automated data processing, smart documentation, digital communication, AI-powered workflows, and data automation techniques.",
+        "category": "diploma_courses",
+        "tags": [
+            "ocr",
+            "automation",
+            "office_tools"
+        ]
+    },
+
+    {
+        "intent": "deo_semester_structure",
+        "question_variants": [
+            "What is the semester structure of DEO",
+            "DEO course modules",
+            "How is DEO course organized"
+        ],
+        "answer": "The DEO + AI course follows semester-based learning focused on computer foundations, professional tools, AI-powered data processing, and workflow automation skills.",
+        "category": "diploma_courses",
+        "tags": [
+            "semester",
+            "course_structure",
+            "modules"
+        ]
+    },
+
+    {
+        "intent": "deo_job_roles",
+        "question_variants": [
+            "Jobs after DEO",
+            "Career opportunities in DEO",
+            "What job roles can I get after DEO + AI"
+        ],
+        "answer": "After completing DEO + AI, students can work as AI data specialists, smart documentation executives, data annotators, automated transcriptionists, e-commerce catalog managers, inventory data controllers, and virtual AI assistants.",
+        "category": "diploma_courses",
+        "tags": [
+            "jobs",
+            "career",
+            "data_roles"
+        ]
+    },
+
+    {
+        "intent": "deo_hiring_sectors",
+        "question_variants": [
+            "Which sectors hire after DEO",
+            "Job sectors after DEO",
+            "Where can I work after DEO + AI"
+        ],
+        "answer": "DEO + AI students can work in AI research labs, machine learning companies, healthcare, banking, financial services, e-commerce, logistics, EdTech, and digital education sectors.",
+        "category": "diploma_courses",
+        "tags": [
+            "job_sector",
+            "industries",
+            "employment"
+        ]
+    },
+
+    {
+        "intent": "deo_learning_mode",
+        "question_variants": [
+            "Is DEO available online",
+            "Can I study DEO online",
+            "DEO learning mode",
+            "Online and offline DEO classes"
+        ],
+        "answer": "DEO + AI is available through online and offline learning modes at DOT-NET Institute.",
+        "category": "diploma_courses",
+        "tags": [
+            "online",
+            "offline",
+            "learning_mode"
+        ]
+    },
+
+    {
+        "intent": "deo_course_benefits",
+        "question_variants": [
+            "Why should I join DEO",
+            "Benefits of DEO + AI",
+            "Advantages of DEO course"
+        ],
+        "answer": "DEO + AI helps students build smart data management skills, AI-enhanced productivity, workflow automation expertise, professional office capabilities, and strong career opportunities in modern digital industries.",
+        "category": "diploma_courses",
+        "tags": [
+            "benefits",
+            "automation",
+            "career_growth"
+        ]
+    },
+
+    {
+        "intent": "deo_why_choose_dotnet",
+        "question_variants": [
+            "Why choose DOT-NET Institute for DEO",
+            "Why should I learn DEO from DOT-NET",
+            "Benefits of studying DEO at DOT-NET Institute"
+        ],
+        "answer": "DOT-NET Institute provides AI-enhanced learning, practical workflow training, portfolio development, modular assessments, career guidance, internship support, and placement assistance for DEO + AI students.",
+        "category": "diploma_courses",
+        "tags": [
+            "dotnet",
+            "placement_support",
+            "practical_learning"
+        ]
+    }
+]

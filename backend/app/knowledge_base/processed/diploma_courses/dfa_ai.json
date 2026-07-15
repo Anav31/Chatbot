@@ -1,0 +1,166 @@
+[
+    {
+        "intent": "dfa_overview",
+        "question_variants": [
+            "What is DFA + AI",
+            "Tell me about DFA course",
+            "Diploma in Financial Accounting details",
+            "DFA course information"
+        ],
+        "answer": "DFA + AI (Diploma in Financial Accounting + Artificial Intelligence) is a specialized accounting diploma program focused on smart accounting, AI-powered financial automation, taxation, auditing support, and modern financial intelligence skills.",
+        "category": "diploma_courses",
+        "tags": [
+            "dfa",
+            "financial_accounting",
+            "ai"
+        ]
+    },
+
+    {
+        "intent": "dfa_duration",
+        "question_variants": [
+            "What is DFA duration",
+            "How long is DFA + AI course",
+            "DFA course duration",
+            "Timing of DFA course"
+        ],
+        "answer": "The DFA + AI course is available in two formats: 3 months short-term batch with 2-hour daily classes and 6 months long-term batch with 1-hour daily classes from Monday to Friday.",
+        "category": "diploma_courses",
+        "tags": [
+            "duration",
+            "batch_timing",
+            "dfa"
+        ]
+    },
+
+    {
+        "intent": "dfa_eligibility",
+        "question_variants": [
+            "Who can join DFA",
+            "Eligibility for DFA + AI",
+            "Can commerce students join DFA",
+            "Who should learn DFA"
+        ],
+        "answer": "Commerce students, beginners, job seekers, and individuals interested in accounting, taxation, and AI-powered financial operations can join the DFA + AI course.",
+        "category": "diploma_courses",
+        "tags": [
+            "eligibility",
+            "commerce_students",
+            "students"
+        ]
+    },
+
+    {
+        "intent": "dfa_learning_topics",
+        "question_variants": [
+            "What will I learn in DFA",
+            "DFA syllabus",
+            "Topics covered in DFA",
+            "What is taught in DFA + AI"
+        ],
+        "answer": "The DFA + AI course includes computer foundations, professional accounting tools, AI-powered accounting workflows, taxation support, auditing concepts, financial automation, budgeting concepts, and digital financial management.",
+        "category": "diploma_courses",
+        "tags": [
+            "accounting_tools",
+            "taxation",
+            "financial_management"
+        ]
+    },
+
+    {
+        "intent": "dfa_semester_structure",
+        "question_variants": [
+            "What is the semester structure of DFA",
+            "DFA course modules",
+            "How is DFA course organized"
+        ],
+        "answer": "The DFA + AI course follows semester-based learning focused on computer foundations, accounting systems, financial intelligence tools, and AI-enhanced automation skills.",
+        "category": "diploma_courses",
+        "tags": [
+            "semester",
+            "course_structure",
+            "modules"
+        ]
+    },
+
+    {
+        "intent": "dfa_job_roles",
+        "question_variants": [
+            "Jobs after DFA",
+            "Career opportunities in DFA",
+            "What job roles can I get after DFA + AI"
+        ],
+        "answer": "After completing DFA + AI, students can work as AI financial accountants, Tally operators, tax automation specialists, digital audit associates, financial data analysts, predictive budgeting analysts, and credit & risk associates.",
+        "category": "diploma_courses",
+        "tags": [
+            "jobs",
+            "career",
+            "finance_roles"
+        ]
+    },
+
+    {
+        "intent": "dfa_hiring_sectors",
+        "question_variants": [
+            "Which sectors hire after DFA",
+            "Job sectors after DFA",
+            "Where can I work after DFA + AI"
+        ],
+        "answer": "DFA + AI students can work in fintech companies, digital payment companies, CA firms, taxation firms, banking, NBFCs, e-commerce businesses, manufacturing industries, and supply chain organizations.",
+        "category": "diploma_courses",
+        "tags": [
+            "job_sector",
+            "industries",
+            "employment"
+        ]
+    },
+
+    {
+        "intent": "dfa_learning_mode",
+        "question_variants": [
+            "Is DFA available online",
+            "Can I study DFA online",
+            "DFA learning mode",
+            "Online and offline DFA classes"
+        ],
+        "answer": "DFA + AI is available through online and offline learning modes at DOT-NET Institute.",
+        "category": "diploma_courses",
+        "tags": [
+            "online",
+            "offline",
+            "learning_mode"
+        ]
+    },
+
+    {
+        "intent": "dfa_course_benefits",
+        "question_variants": [
+            "Why should I join DFA",
+            "Benefits of DFA + AI",
+            "Advantages of DFA course"
+        ],
+        "answer": "DFA + AI helps students build smart accounting expertise, AI-enhanced financial skills, taxation knowledge, financial automation capabilities, professional productivity, and strong finance career opportunities.",
+        "category": "diploma_courses",
+        "tags": [
+            "benefits",
+            "financial_skills",
+            "career_growth"
+        ]
+    },
+
+    {
+        "intent": "dfa_why_choose_dotnet",
+        "question_variants": [
+            "Why choose DOT-NET Institute for DFA",
+            "Why should I learn DFA from DOT-NET",
+            "Benefits of studying DFA at DOT-NET Institute"
+        ],
+        "answer": "DOT-NET Institute provides AI-enhanced accounting training, practical financial projects, portfolio development, modular assessments, internship opportunities, career guidance, and placement assistance for DFA + AI students.",
+        "category": "diploma_courses",
+        "tags": [
+            "dotnet",
+            "placement_support",
+            "practical_learning"
+        ]
+    }
+]

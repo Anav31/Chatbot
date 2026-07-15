@@ -1,0 +1,72 @@
+[
+    {
+        "intent": "admission_process",
+        "question_variants": [
+            "How can I take admission",
+            "Admission process",
+            "How do I join DOT-NET Institute",
+            "Steps for admission"
+        ],
+        "answer": "Students can take admission at DOT-NET Institute by visiting the institute, contacting admission coordinators, or submitting details through the online inquiry forms available on the website.",
+        "category": "faq",
+        "tags": [
+            "admission",
+            "registration",
+            "joining"
+        ]
+    },
+
+    {
+        "intent": "admission_contact",
+        "question_variants": [
+            "Whom should I contact for admission",
+            "Admission coordinator details",
+            "Admission contact number"
+        ],
+        "answer": "Students can contact the admission coordinators at 9555871895, 8130418323, 9871876405, or 9667743781 between 9 AM and 7 PM.",
+        "category": "faq",
+        "tags": [
+            "admission",
+            "contact",
+            "coordinator"
+        ]
+    },
+
+    {
+        "intent": "beginner_courses",
+        "question_variants": [
+            "Can beginners join courses",
+            "Are courses beginner friendly",
+            "Can freshers join"
+        ],
+        "answer": "Yes, DOT-NET Institute provides beginner-friendly courses designed for students, freshers, and individuals starting their technical careers.",
+        "category": "faq",
+        "tags": [
+            "beginners",
+            "freshers",
+            "students"
+        ]
+    },
+    
+    {
+        "intent": "admission_documents",
+        "question_variants": [
+            "What documents are required",
+            "Required documents",
+            "Documents needed for admission",
+            "Admission documents",
+            "Which documents should I submit",
+            "What documents do I need to enroll",
+            "Enrollment documents required",
+            "Registration documents"
+        ],
+        "answer": "Document requirements may vary depending on the selected course and student category. For the latest list of required documents and admission formalities, students should contact the admission coordinators directly.",
+        "category": "faq",
+        "tags": [
+            "documents",
+            "admission",
+            "registration",
+            "enrollment"
+        ]
+    }
+]

@@ -1,0 +1,182 @@
+[
+    {
+        "intent": "pddm_overview",
+        "question_variants": [
+            "What is PDDM + AI",
+            "Tell me about Digital Marketing + AI",
+            "Professional Diploma in Digital Marketing details",
+            "Digital marketing course information"
+        ],
+        "answer": "PDDM + AI (Professional Diploma in Digital Marketing + Artificial Intelligence) is a professional job-oriented course focused on digital marketing, AI-powered marketing tools, SEO, social media marketing, website creation, content strategy, performance marketing, and entrepreneurship skills.",
+        "category": "professional_courses",
+        "tags": [
+            "digital_marketing",
+            "ai",
+            "seo"
+        ]
+    },
+
+    {
+        "intent": "pddm_duration",
+        "question_variants": [
+            "What is Digital Marketing duration",
+            "How long is PDDM + AI course",
+            "Digital Marketing course duration",
+            "Timing of Digital Marketing course"
+        ],
+        "answer": "The PDDM + AI course duration is 12 months with classroom and hybrid learning modes. Classes are conducted 5 days a week with 2-hour sessions.",
+        "category": "professional_courses",
+        "tags": [
+            "duration",
+            "batch_timing",
+            "hybrid_learning"
+        ]
+    },
+
+    {
+        "intent": "pddm_eligibility",
+        "question_variants": [
+            "Who can join Digital Marketing",
+            "Eligibility for PDDM + AI",
+            "Can working professionals join Digital Marketing",
+            "Who should learn Digital Marketing"
+        ],
+        "answer": "Students who have completed 10+2, graduates, job seekers, business owners, entrepreneurs, and working professionals can join the PDDM + AI course.",
+        "category": "professional_courses",
+        "tags": [
+            "eligibility",
+            "students",
+            "professionals"
+        ]
+    },
+
+    {
+        "intent": "pddm_learning_topics",
+        "question_variants": [
+            "What will I learn in Digital Marketing",
+            "PDDM syllabus",
+            "Topics covered in Digital Marketing",
+            "What is taught in PDDM + AI"
+        ],
+        "answer": "The PDDM + AI course includes WordPress website designing, e-commerce website creation, SEO, Google Ads, social media marketing, content strategy, AI-powered marketing tools, performance marketing, communication skills, entrepreneurship, internship training, and portfolio development.",
+        "category": "professional_courses",
+        "tags": [
+            "seo",
+            "google_ads",
+            "wordpress"
+        ]
+    },
+
+    {
+        "intent": "pddm_modules",
+        "question_variants": [
+            "How many modules are in Digital Marketing",
+            "Digital Marketing phases",
+            "Course structure of PDDM + AI"
+        ],
+        "answer": "The PDDM + AI course contains 30 modules organized into multiple phases including digital foundations, AI tools, creative design, traffic acquisition, performance marketing, entrepreneurship, soft skills, internships, and final certification.",
+        "category": "professional_courses",
+        "tags": [
+            "modules",
+            "phases",
+            "course_structure"
+        ]
+    },
+
+    {
+        "intent": "pddm_job_roles",
+        "question_variants": [
+            "Jobs after Digital Marketing",
+            "Career opportunities in Digital Marketing",
+            "What job roles can I get after PDDM + AI"
+        ],
+        "answer": "After completing PDDM + AI, students can work as SEO executives, digital marketing executives, social media managers, content strategists, PPC specialists, AI marketing specialists, freelance digital marketers, and performance marketers.",
+        "category": "professional_courses",
+        "tags": [
+            "jobs",
+            "career",
+            "freelancing"
+        ]
+    },
+
+    {
+        "intent": "pddm_salary",
+        "question_variants": [
+            "Salary after Digital Marketing",
+            "Digital Marketing salary package",
+            "How much can I earn after PDDM + AI"
+        ],
+        "answer": "Freshers after completing PDDM + AI can expect salaries between ₹15,000 to ₹25,000 per month, while experienced professionals can earn between ₹45,000 to ₹90,000 per month depending on skills and experience.",
+        "category": "professional_courses",
+        "tags": [
+            "salary",
+            "income",
+            "career_growth"
+        ]
+    },
+
+    {
+        "intent": "pddm_internship",
+        "question_variants": [
+            "Does Digital Marketing provide internship",
+            "Internship in PDDM + AI",
+            "Will I get internship opportunities"
+        ],
+        "answer": "Yes, the PDDM + AI course includes internship opportunities, portfolio building, practical projects, and industry-oriented training.",
+        "category": "professional_courses",
+        "tags": [
+            "internship",
+            "portfolio",
+            "practical_training"
+        ]
+    },
+
+    {
+        "intent": "pddm_placements",
+        "question_variants": [
+            "Does Digital Marketing provide placements",
+            "Placement support in PDDM + AI",
+            "Will I get job assistance"
+        ],
+        "answer": "Yes, DOT-NET Institute provides placement assistance, interview preparation, portfolio support, career guidance, and job-oriented training in the PDDM + AI course.",
+        "category": "professional_courses",
+        "tags": [
+            "placements",
+            "career_support",
+            "job_assistance"
+        ]
+    },
+
+    {
+        "intent": "pddm_learning_mode",
+        "question_variants": [
+            "Is Digital Marketing available online",
+            "Can I study Digital Marketing online",
+            "Digital Marketing learning mode",
+            "Online and offline Digital Marketing classes"
+        ],
+        "answer": "PDDM + AI is available through classroom, online, and hybrid learning modes at DOT-NET Institute.",
+        "category": "professional_courses",
+        "tags": [
+            "online",
+            "offline",
+            "hybrid"
+        ]
+    },
+
+    {
+        "intent": "pddm_course_benefits",
+        "question_variants": [
+            "Why should I join Digital Marketing",
+            "Benefits of PDDM + AI",
+            "Advantages of Digital Marketing course"
+        ],
+        "answer": "PDDM + AI helps students build industry-ready digital skills, practical marketing experience, AI-enhanced expertise, freelancing capabilities, entrepreneurship knowledge, portfolio development, and strong career opportunities.",
+        "category": "professional_courses",
+        "tags": [
+            "benefits",
+            "digital_skills",
+            "career_growth"
+        ]
+    }
+]

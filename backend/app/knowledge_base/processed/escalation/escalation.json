@@ -1,0 +1,69 @@
+[
+    {
+        "intent": "unknown_query",
+        "question_variants": [
+            "I need something else",
+            "You are not understanding",
+            "Wrong answer",
+            "This is not what I asked"
+        ],
+        "answer": "I apologize if I could not fully understand your query. Please connect with our admission counselors for detailed assistance and personalized guidance.",
+        "category": "escalation",
+        "tags": [
+            "fallback",
+            "unknown_query",
+            "support"
+        ]
+    },
+
+    {
+        "intent": "technical_issue",
+        "question_variants": [
+            "Website not working",
+            "Technical issue",
+            "Unable to access classes",
+            "App problem"
+        ],
+        "answer": "For technical support related to classes, website, or app access, please contact DOT-NET Institute support team or admission coordinators.",
+        "category": "escalation",
+        "tags": [
+            "technical_support",
+            "website",
+            "app"
+        ]
+    },
+
+    {
+        "intent": "complaint_support",
+        "question_variants": [
+            "I want to complain",
+            "Bad experience",
+            "Need complaint support",
+            "Unsatisfied with service"
+        ],
+        "answer": "We are sorry for your experience. Please contact the institute directly so our support team can assist you properly and resolve your concerns.",
+        "category": "escalation",
+        "tags": [
+            "complaint",
+            "support",
+            "resolution"
+        ]
+    },
+
+    {
+        "intent": "high_priority_lead",
+        "question_variants": [
+            "I want admission today",
+            "Ready to join",
+            "Need urgent admission",
+            "Can I join immediately"
+        ],
+        "answer": "Great! Our admission counselors can help you complete the admission process quickly. Please contact the admission team immediately for fast enrollment assistance.",
+        "category": "escalation",
+        "tags": [
+            "urgent_lead",
+            "admission",
+            "conversion"
+        ]
+    }
+]

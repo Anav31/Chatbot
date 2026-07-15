@@ -1,0 +1,134 @@
+[
+    {
+        "intent": "ccc_overview",
+        "question_variants": [
+            "What is CCC course",
+            "Tell me about CCC + AI",
+            "Certificate in Computer Concept details",
+            "Computer concept course information"
+        ],
+        "answer": "CCC + AI (Certificate in Computer Concept + Artificial Intelligence) is a beginner-level computer course designed to build computer awareness, Microsoft Office skills, internet usage knowledge, and AI-assisted digital learning capabilities.",
+        "category": "certificate_courses",
+        "tags": [
+            "ccc",
+            "computer_concept",
+            "computer_basics"
+        ]
+    },
+
+    {
+        "intent": "ccc_duration",
+        "question_variants": [
+            "What is CCC duration",
+            "How long is CCC course",
+            "CCC course duration",
+            "Duration of CCC"
+        ],
+        "answer": "The CCC + AI course duration is 3 months with Monday to Saturday classes and 1-hour daily training sessions.",
+        "category": "certificate_courses",
+        "tags": [
+            "duration",
+            "ccc",
+            "batch_timing"
+        ]
+    },
+
+    {
+        "intent": "ccc_eligibility",
+        "question_variants": [
+            "Who can join CCC",
+            "Eligibility for CCC",
+            "Can beginners join CCC",
+            "Can school students join CCC"
+        ],
+        "answer": "Anyone interested in learning computer basics can join the CCC + AI course. It is especially suitable for beginners, school students, and individuals starting computer education.",
+        "category": "certificate_courses",
+        "tags": [
+            "eligibility",
+            "beginners",
+            "students"
+        ]
+    },
+
+    {
+        "intent": "ccc_learning_topics",
+        "question_variants": [
+            "What will I learn in CCC",
+            "CCC syllabus",
+            "Topics covered in CCC",
+            "What is taught in CCC course"
+        ],
+        "answer": "The CCC + AI course includes operating systems, computer fundamentals, Microsoft Word, spreadsheets, internet usage, web browsers, email communication, presentations, and AI-assisted computer learning concepts.",
+        "category": "certificate_courses",
+        "tags": [
+            "syllabus",
+            "microsoft_office",
+            "internet"
+        ]
+    },
+
+    {
+        "intent": "ccc_job_opportunities",
+        "question_variants": [
+            "Jobs after CCC",
+            "Career opportunities after CCC",
+            "Can I get a job after CCC"
+        ],
+        "answer": "After completing CCC + AI, students can work as computer operators, data entry operators, front office executives, customer support assistants, and help desk operators.",
+        "category": "certificate_courses",
+        "tags": [
+            "jobs",
+            "career",
+            "computer_operator"
+        ]
+    },
+
+    {
+        "intent": "ccc_job_sectors",
+        "question_variants": [
+            "Which sectors hire after CCC",
+            "Job sectors after CCC",
+            "Where can I work after CCC"
+        ],
+        "answer": "CCC + AI students can work in sectors such as Information Technology, Healthcare, Banking, Retail, Hospitality, Manufacturing, Public Administration, Logistics, and Marketing.",
+        "category": "certificate_courses",
+        "tags": [
+            "job_sector",
+            "industries",
+            "employment"
+        ]
+    },
+
+    {
+        "intent": "ccc_learning_mode",
+        "question_variants": [
+            "Is CCC available online",
+            "Can I study CCC online",
+            "CCC learning mode",
+            "Online and offline CCC classes"
+        ],
+        "answer": "CCC + AI is available through both online and offline learning modes at DOT-NET Institute.",
+        "category": "certificate_courses",
+        "tags": [
+            "online",
+            "offline",
+            "learning_mode"
+        ]
+    },
+
+    {
+        "intent": "ccc_course_benefits",
+        "question_variants": [
+            "Why should I join CCC",
+            "Benefits of CCC course",
+            "Advantages of CCC + AI"
+        ],
+        "answer": "CCC + AI helps students develop computer awareness, digital literacy, internet skills, office productivity knowledge, and foundational computer application capabilities for future career growth.",
+        "category": "certificate_courses",
+        "tags": [
+            "benefits",
+            "digital_skills",
+            "career_growth"
+        ]
+    }
+]

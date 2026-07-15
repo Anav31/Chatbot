@@ -1,0 +1,134 @@
+[
+    {
+        "intent": "basic_english_overview",
+        "question_variants": [
+            "What is Basic English course",
+            "Tell me about Basic English",
+            "Basic English course details",
+            "English speaking course for beginners"
+        ],
+        "answer": "Basic English is a beginner-friendly communication course designed to improve grammar, vocabulary, reading, writing, speaking, and listening skills through practical learning sessions.",
+        "category": "english_courses",
+        "tags": [
+            "basic_english",
+            "spoken_english",
+            "communication"
+        ]
+    },
+
+    {
+        "intent": "basic_english_duration",
+        "question_variants": [
+            "What is Basic English duration",
+            "How long is Basic English course",
+            "Basic English course duration",
+            "Timing of Basic English course"
+        ],
+        "answer": "The Basic English course duration is 3 months with Monday to Friday classes and 1-hour daily training sessions.",
+        "category": "english_courses",
+        "tags": [
+            "duration",
+            "timing",
+            "batch_timing"
+        ]
+    },
+
+    {
+        "intent": "basic_english_fees",
+        "question_variants": [
+            "What are Basic English fees",
+            "Basic English course fees",
+            "How much does Basic English course cost"
+        ],
+        "answer": "The Basic English course fee is Rs. 3500/- at DOT-NET Institute.",
+        "category": "english_courses",
+        "tags": [
+            "fees",
+            "payment",
+            "course_fee"
+        ]
+    },
+
+    {
+        "intent": "basic_english_eligibility",
+        "question_variants": [
+            "Who can join Basic English",
+            "Eligibility for Basic English",
+            "Can school students join Basic English",
+            "Who should learn Basic English"
+        ],
+        "answer": "Basic English is suitable for school students, housewives, computer students, beginners, and individuals planning to study abroad or improve communication skills.",
+        "category": "english_courses",
+        "tags": [
+            "eligibility",
+            "students",
+            "beginners"
+        ]
+    },
+
+    {
+        "intent": "basic_english_learning_topics",
+        "question_variants": [
+            "What will I learn in Basic English",
+            "Basic English syllabus",
+            "Topics covered in Basic English",
+            "What is taught in Basic English course"
+        ],
+        "answer": "The Basic English course includes grammar practice, vocabulary building, reading and writing exercises, group discussions, revision sessions, speaking practice, and communication skill development.",
+        "category": "english_courses",
+        "tags": [
+            "grammar",
+            "vocabulary",
+            "communication"
+        ]
+    },
+
+    {
+        "intent": "basic_english_schedule",
+        "question_variants": [
+            "What is the weekly schedule of Basic English",
+            "Basic English class schedule",
+            "Which topics are taught daily in Basic English"
+        ],
+        "answer": "The Basic English course schedule includes grammar classes on Monday and Tuesday, word power on Wednesday, reading and writing practice on Thursday, and group discussion, revision, and tests on Friday.",
+        "category": "english_courses",
+        "tags": [
+            "schedule",
+            "weekly_plan",
+            "classes"
+        ]
+    },
+
+    {
+        "intent": "basic_english_benefits",
+        "question_variants": [
+            "Benefits of Basic English",
+            "Why should I join Basic English",
+            "Advantages of Basic English course"
+        ],
+        "answer": "Basic English helps improve confidence, communication ability, personality development, career growth, technology learning, travel communication, and overall knowledge enhancement.",
+        "category": "english_courses",
+        "tags": [
+            "benefits",
+            "confidence",
+            "career_growth"
+        ]
+    },
+
+    {
+        "intent": "basic_english_learning_mode",
+        "question_variants": [
+            "Is Basic English available online",
+            "Can I study Basic English online",
+            "Basic English learning mode",
+            "Online and offline Basic English classes"
+        ],
+        "answer": "Basic English classes are available through both online and offline learning modes at DOT-NET Institute.",
+        "category": "english_courses",
+        "tags": [
+            "online",
+            "offline",
+            "learning_mode"
+        ]
+    }
+]

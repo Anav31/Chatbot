@@ -1,0 +1,204 @@
+[
+    {
+        "intent": "dotnet_overview",
+        "question_variants": [
+            "What is DOT-NET Institute",
+            "Tell me about DOT-NET Institute",
+            "Institute overview",
+            "About DOT-NET Institute"
+        ],
+        "answer": "DOT-NET Institute is a professional computer education and career training institute with more than 25 years of excellence in technical and professional education. The institute provides AI-powered professional, diploma, certificate, and English courses with practical training, industry-focused learning, and placement assistance.",
+        "category": "institute_info",
+        "tags": [
+            "about",
+            "overview",
+            "dotnet"
+        ]
+    },
+
+    {
+        "intent": "dotnet_courses",
+        "question_variants": [
+            "Which courses are available at DOT-NET",
+            "Courses offered by DOT-NET Institute",
+            "What courses do you provide",
+            "Available courses"
+        ],
+        "answer": "DOT-NET Institute offers Professional Courses, Advanced Diploma Courses, Diploma Courses, Certificate Courses, and English Communication Courses integrated with Artificial Intelligence and practical industry-focused training.",
+        "category": "institute_info",
+        "tags": [
+            "courses",
+            "training",
+            "education"
+        ]
+    },
+
+    {
+        "intent": "dotnet_learning_modes",
+        "question_variants": [
+            "What learning modes are available",
+            "Do you provide online classes",
+            "Can I study online",
+            "Online and offline classes"
+        ],
+        "answer": "DOT-NET Institute provides Offline Mode, Online Live Mode, Recorded Learning Mode, and Hybrid Learning options for students.",
+        "category": "institute_info",
+        "tags": [
+            "online",
+            "offline",
+            "hybrid"
+        ]
+    },
+
+    {
+        "intent": "dotnet_why_choose",
+        "question_variants": [
+            "Why should I choose DOT-NET Institute",
+            "Benefits of DOT-NET Institute",
+            "Why join DOT-NET",
+            "What makes DOT-NET different"
+        ],
+        "answer": "DOT-NET Institute provides industry-aligned training, AI-enhanced learning, practical projects, portfolio development, communication skill training, personality grooming, interview preparation, internships, placement assistance, and expert faculty support.",
+        "category": "institute_info",
+        "tags": [
+            "benefits",
+            "placements",
+            "training"
+        ]
+    },
+
+    {
+        "intent": "dotnet_ai_learning",
+        "question_variants": [
+            "Does DOT-NET teach AI",
+            "AI integrated courses",
+            "Artificial Intelligence training at DOT-NET",
+            "Do courses include AI"
+        ],
+        "answer": "Yes, DOT-NET Institute integrates Artificial Intelligence tools and AI-enhanced learning concepts into multiple professional, diploma, and certificate courses to prepare students for modern industry requirements.",
+        "category": "institute_info",
+        "tags": [
+            "ai",
+            "artificial_intelligence",
+            "technology"
+        ]
+    },
+
+    {
+        "intent": "dotnet_placements",
+        "question_variants": [
+            "Do you provide placements",
+            "Placement support available",
+            "Will I get job assistance",
+            "Placement assistance at DOT-NET"
+        ],
+        "answer": "Yes, DOT-NET Institute provides placement assistance, interview preparation, portfolio development, communication training, internships, and career guidance to help students secure job opportunities.",
+        "category": "institute_info",
+        "tags": [
+            "placements",
+            "career_support",
+            "jobs"
+        ]
+    },
+
+    {
+        "intent": "dotnet_statistics",
+        "question_variants": [
+            "How many students enrolled",
+            "DOT-NET Institute statistics",
+            "Student success ratio",
+            "Institute performance"
+        ],
+        "answer": "DOT-NET Institute has trained thousands of students with high student pass-out rates, successful placements, and strong career development outcomes across multiple industries.",
+        "category": "institute_info",
+        "tags": [
+            "students",
+            "success",
+            "statistics"
+        ]
+    },
+
+    {
+        "intent": "dotnet_soft_skills",
+        "question_variants": [
+            "Do you teach communication skills",
+            "Soft skills training available",
+            "Personality development classes",
+            "Interview preparation support"
+        ],
+        "answer": "Yes, DOT-NET Institute provides communication skill training, soft skills development, personality grooming, English language support, interview preparation, and professional development sessions.",
+        "category": "institute_info",
+        "tags": [
+            "soft_skills",
+            "communication",
+            "personality_development"
+        ]
+    },
+
+    {
+        "intent": "dotnet_learn_and_earn",
+        "question_variants": [
+            "What is Learn and Earn program",
+            "Learn and Earn campaign",
+            "Can students earn while learning",
+            "DOT-NET Learn and Earn"
+        ],
+        "answer": "DOT-NET Institute offers a Learn and Earn campaign designed to help students develop professional skills while exploring earning opportunities, freelancing exposure, and career growth programs.",
+        "category": "institute_info",
+        "tags": [
+            "learn_and_earn",
+            "freelancing",
+            "career_growth"
+        ]
+    },
+
+    {
+        "intent": "dotnet_contact_information",
+        "question_variants": [
+            "What is DOT-NET contact number",
+            "Institute contact details",
+            "How can I contact DOT-NET",
+            "Admission coordinator details"
+        ],
+        "answer": "DOT-NET Institute is located at C-9 Block-C, Behind Bank of Baroda, Dilshad Colony, Dilshad Garden, Delhi – 110095. Contact numbers include 011-40040815, 9555871895, 8130418323, 9871876405, and 9667743781. Email: info@dotnetinstitute.co.in.",
+        "category": "institute_info",
+        "tags": [
+            "contact",
+            "address",
+            "phone"
+        ]
+    },
+
+    {
+        "intent": "dotnet_app_information",
+        "question_variants": [
+            "Does DOT-NET have an app",
+            "Can I study from mobile app",
+            "DOT-NET app details",
+            "Online learning app"
+        ],
+        "answer": "Yes, DOT-NET Institute provides a mobile learning app through Google Play where students can access online learning content and course resources.",
+        "category": "institute_info",
+        "tags": [
+            "mobile_app",
+            "online_learning",
+            "app"
+        ]
+    },
+
+    {
+        "intent": "dotnet_training_environment",
+        "question_variants": [
+            "What is the training environment at DOT-NET",
+            "How does DOT-NET teach students",
+            "Training process at DOT-NET"
+        ],
+        "answer": "DOT-NET Institute focuses on practical, real-world learning through hands-on tasks, modular assessments, portfolio development, case studies, AI-enhanced learning, and industry-oriented training methods.",
+        "category": "institute_info",
+        "tags": [
+            "training",
+            "practical_learning",
+            "industry_training"
+        ]
+    }
+]

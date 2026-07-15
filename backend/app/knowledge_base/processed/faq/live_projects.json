@@ -1,0 +1,22 @@
+[
+    {
+        "intent": "live_projects_information",
+        "question_variants": [
+            "Do you provide live projects",
+            "Live project opportunities",
+            "Real world projects included",
+            "Will I work on live projects",
+            "Industry projects available",
+            "Practical projects included",
+            "Project based learning available"
+        ],
+        "answer": "Live projects, practical assignments, and project-based learning opportunities may vary depending on the selected course. Students are encouraged to contact the institute directly for detailed information regarding current project opportunities.",
+        "category": "faq",
+        "tags": [
+            "live_projects",
+            "industry_projects",
+            "practical_training",
+            "projects"
+        ]
+    }
+]

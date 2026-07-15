@@ -1,0 +1,182 @@
+[
+    {
+        "intent": "pdgd_overview",
+        "question_variants": [
+            "What is PDGD + AI",
+            "Tell me about Graphic Designing + AI",
+            "Professional Diploma in Graphic Designing details",
+            "Graphic designing course information"
+        ],
+        "answer": "PDGD + AI (Professional Diploma in Graphic Designing + Artificial Intelligence) is a professional career-oriented course focused on graphic designing, branding, motion graphics, AI-powered design tools, digital creativity, and portfolio development.",
+        "category": "professional_courses",
+        "tags": [
+            "graphic_designing",
+            "ai",
+            "branding"
+        ]
+    },
+
+    {
+        "intent": "pdgd_duration",
+        "question_variants": [
+            "What is Graphic Designing duration",
+            "How long is PDGD + AI course",
+            "Graphic Designing course duration",
+            "Timing of Graphic Designing course"
+        ],
+        "answer": "The PDGD + AI course duration is 12 months with classroom and hybrid learning modes. Classes are conducted 5 days a week with 2-hour sessions.",
+        "category": "professional_courses",
+        "tags": [
+            "duration",
+            "batch_timing",
+            "hybrid_learning"
+        ]
+    },
+
+    {
+        "intent": "pdgd_eligibility",
+        "question_variants": [
+            "Who can join Graphic Designing",
+            "Eligibility for PDGD + AI",
+            "Can beginners join Graphic Designing",
+            "Who should learn Graphic Designing"
+        ],
+        "answer": "Students from any stream who have completed 10th, 12th, graduation, or working professionals interested in creative design careers can join the PDGD + AI course.",
+        "category": "professional_courses",
+        "tags": [
+            "eligibility",
+            "students",
+            "professionals"
+        ]
+    },
+
+    {
+        "intent": "pdgd_learning_topics",
+        "question_variants": [
+            "What will I learn in Graphic Designing",
+            "PDGD syllabus",
+            "Topics covered in Graphic Designing",
+            "What is taught in PDGD + AI"
+        ],
+        "answer": "The PDGD + AI course includes graphic designing fundamentals, Photoshop, branding, UI design, motion graphics, AI-powered designing tools, Google Workspace productivity tools, digital marketing concepts, portfolio development, and professional communication skills.",
+        "category": "professional_courses",
+        "tags": [
+            "photoshop",
+            "motion_graphics",
+            "ui_design"
+        ]
+    },
+
+    {
+        "intent": "pdgd_modules",
+        "question_variants": [
+            "How many modules are in Graphic Designing",
+            "Graphic Designing phases",
+            "Course structure of PDGD + AI"
+        ],
+        "answer": "The PDGD + AI course contains multiple structured phases including digital foundations, core design tools, advanced graphic designing, AI specialization, digital marketing, productivity tools, internships, portfolio submission, and final certification.",
+        "category": "professional_courses",
+        "tags": [
+            "modules",
+            "phases",
+            "course_structure"
+        ]
+    },
+
+    {
+        "intent": "pdgd_job_roles",
+        "question_variants": [
+            "Jobs after Graphic Designing",
+            "Career opportunities in Graphic Designing",
+            "What job roles can I get after PDGD + AI"
+        ],
+        "answer": "After completing PDGD + AI, students can work as graphic designers, brand designers, social media designers, motion graphic artists, AI content creators, freelance designers, DTP operators, and layout designers.",
+        "category": "professional_courses",
+        "tags": [
+            "jobs",
+            "career",
+            "freelancing"
+        ]
+    },
+
+    {
+        "intent": "pdgd_salary",
+        "question_variants": [
+            "Salary after Graphic Designing",
+            "Graphic Designing salary package",
+            "How much can I earn after PDGD + AI"
+        ],
+        "answer": "Freshers after completing PDGD + AI can expect salaries between ₹15,000 to ₹25,000 per month, while experienced professionals can earn between ₹40,000 to ₹80,000 per month depending on skills and experience.",
+        "category": "professional_courses",
+        "tags": [
+            "salary",
+            "income",
+            "career_growth"
+        ]
+    },
+
+    {
+        "intent": "pdgd_internship",
+        "question_variants": [
+            "Does Graphic Designing provide internship",
+            "Internship in PDGD + AI",
+            "Will I get internship opportunities"
+        ],
+        "answer": "Yes, the PDGD + AI course includes internships, portfolio building, practical projects, and real-world design training.",
+        "category": "professional_courses",
+        "tags": [
+            "internship",
+            "portfolio",
+            "practical_training"
+        ]
+    },
+
+    {
+        "intent": "pdgd_placements",
+        "question_variants": [
+            "Does Graphic Designing provide placements",
+            "Placement support in PDGD + AI",
+            "Will I get job assistance"
+        ],
+        "answer": "Yes, DOT-NET Institute provides placement assistance, interview preparation, portfolio guidance, career support, and job-oriented training in the PDGD + AI course.",
+        "category": "professional_courses",
+        "tags": [
+            "placements",
+            "career_support",
+            "job_assistance"
+        ]
+    },
+
+    {
+        "intent": "pdgd_learning_mode",
+        "question_variants": [
+            "Is Graphic Designing available online",
+            "Can I study Graphic Designing online",
+            "Graphic Designing learning mode",
+            "Online and offline Graphic Designing classes"
+        ],
+        "answer": "PDGD + AI is available through classroom, online, and hybrid learning modes at DOT-NET Institute.",
+        "category": "professional_courses",
+        "tags": [
+            "online",
+            "offline",
+            "hybrid"
+        ]
+    },
+
+    {
+        "intent": "pdgd_course_benefits",
+        "question_variants": [
+            "Why should I join Graphic Designing",
+            "Benefits of PDGD + AI",
+            "Advantages of Graphic Designing course"
+        ],
+        "answer": "PDGD + AI helps students build professional creative skills, AI-enhanced design expertise, portfolio development, freelancing capabilities, branding knowledge, communication confidence, and strong career opportunities.",
+        "category": "professional_courses",
+        "tags": [
+            "benefits",
+            "creative_skills",
+            "career_growth"
+        ]
+    }
+]

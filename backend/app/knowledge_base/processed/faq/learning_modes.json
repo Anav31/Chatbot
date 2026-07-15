@@ -1,0 +1,49 @@
+[
+    {
+        "intent": "online_classes",
+        "question_variants": [
+            "Do you provide online classes",
+            "Can I study online",
+            "Online learning available"
+        ],
+        "answer": "Yes, DOT-NET Institute provides online live classes, recorded learning, offline classes, and hybrid learning modes.",
+        "category": "faq",
+        "tags": [
+            "online",
+            "offline",
+            "hybrid"
+        ]
+    },
+
+    {
+        "intent": "class_timings",
+        "question_variants": [
+            "What are class timings",
+            "Daily class duration",
+            "Batch timings"
+        ],
+        "answer": "Class timings vary according to the course and batch type. Most courses provide weekday batches with 1-hour or 2-hour daily sessions.",
+        "category": "faq",
+        "tags": [
+            "timings",
+            "batches",
+            "schedule"
+        ]
+    },
+
+    {
+        "intent": "recorded_classes",
+        "question_variants": [
+            "Do you provide recorded classes",
+            "Recorded learning available",
+            "Can I watch recorded sessions"
+        ],
+        "answer": "Yes, DOT-NET Institute provides recorded learning support for selected online courses and training programs.",
+        "category": "faq",
+        "tags": [
+            "recorded_classes",
+            "online_learning",
+            "videos"
+        ]
+    }
+]

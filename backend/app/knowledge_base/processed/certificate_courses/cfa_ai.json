@@ -1,0 +1,134 @@
+[
+    {
+        "intent": "cfa_overview",
+        "question_variants": [
+            "What is CFA course",
+            "Tell me about CFA + AI",
+            "Certificate in Financial Accounting details",
+            "Financial accounting course information"
+        ],
+        "answer": "CFA + AI (Certificate in Financial Accounting + Artificial Intelligence) is a beginner-level accounting course designed for commerce students to learn computerized accounting, office automation, Tally ERP, banking basics, and AI-assisted accounting skills.",
+        "category": "certificate_courses",
+        "tags": [
+            "cfa",
+            "financial_accounting",
+            "tally"
+        ]
+    },
+
+    {
+        "intent": "cfa_duration",
+        "question_variants": [
+            "What is CFA duration",
+            "How long is CFA course",
+            "CFA course duration",
+            "Duration of CFA"
+        ],
+        "answer": "The CFA + AI course duration is 3 months with Monday to Saturday classes and 1-hour daily training sessions.",
+        "category": "certificate_courses",
+        "tags": [
+            "duration",
+            "cfa",
+            "batch_timing"
+        ]
+    },
+
+    {
+        "intent": "cfa_eligibility",
+        "question_variants": [
+            "Who can join CFA",
+            "Eligibility for CFA",
+            "Can commerce students join CFA",
+            "Is CFA for commerce students"
+        ],
+        "answer": "CFA + AI is specially designed for commerce stream students who want to build computer accounting and financial management skills.",
+        "category": "certificate_courses",
+        "tags": [
+            "eligibility",
+            "commerce_students",
+            "accounting"
+        ]
+    },
+
+    {
+        "intent": "cfa_learning_topics",
+        "question_variants": [
+            "What will I learn in CFA",
+            "CFA syllabus",
+            "Topics covered in CFA",
+            "What is taught in CFA course"
+        ],
+        "answer": "The CFA + AI course includes computer fundamentals, office automation, Tally ERP, computerized accounting, banking operations, and AI-assisted accounting tools.",
+        "category": "certificate_courses",
+        "tags": [
+            "syllabus",
+            "tally",
+            "computerized_accounting"
+        ]
+    },
+
+    {
+        "intent": "cfa_job_opportunities",
+        "question_variants": [
+            "Jobs after CFA",
+            "Career opportunities after CFA",
+            "Can I get a job after CFA"
+        ],
+        "answer": "After completing CFA + AI, students can work as account executives, inventory clerks, Tally operators, billing clerks, and data entry operators.",
+        "category": "certificate_courses",
+        "tags": [
+            "jobs",
+            "career",
+            "accounting_jobs"
+        ]
+    },
+
+    {
+        "intent": "cfa_job_sectors",
+        "question_variants": [
+            "Which sectors hire after CFA",
+            "Job sectors after CFA",
+            "Where can I work after CFA"
+        ],
+        "answer": "CFA + AI students can work in sectors such as Information Technology, Banking, Healthcare, Retail, Manufacturing, Hospitality, Transport, Administration, and Financial Services.",
+        "category": "certificate_courses",
+        "tags": [
+            "job_sector",
+            "industries",
+            "employment"
+        ]
+    },
+
+    {
+        "intent": "cfa_learning_mode",
+        "question_variants": [
+            "Is CFA available online",
+            "Can I study CFA online",
+            "CFA learning mode",
+            "Online and offline CFA classes"
+        ],
+        "answer": "CFA + AI is available through both online and offline learning modes at DOT-NET Institute.",
+        "category": "certificate_courses",
+        "tags": [
+            "online",
+            "offline",
+            "learning_mode"
+        ]
+    },
+
+    {
+        "intent": "cfa_course_benefits",
+        "question_variants": [
+            "Why should I join CFA",
+            "Benefits of CFA course",
+            "Advantages of CFA + AI"
+        ],
+        "answer": "CFA + AI helps commerce students develop practical accounting knowledge, computerized accounting skills, Tally expertise, and job-ready financial management capabilities.",
+        "category": "certificate_courses",
+        "tags": [
+            "benefits",
+            "career_growth",
+            "accounting_skills"
+        ]
+    }
+]

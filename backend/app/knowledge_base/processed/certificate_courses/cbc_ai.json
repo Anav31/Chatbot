@@ -1,0 +1,134 @@
+[
+    {
+        "intent": "cbc_overview",
+        "question_variants": [
+            "What is CBC course",
+            "Tell me about CBC + AI",
+            "Certificate in Basic Computer details",
+            "Basic computer course information"
+        ],
+        "answer": "CBC + AI (Certificate in Basic Computer + Artificial Intelligence) is a beginner-level computer course designed for children and beginners to learn computer basics, Microsoft Office, internet usage, and AI-assisted digital skills.",
+        "category": "certificate_courses",
+        "tags": [
+            "cbc",
+            "basic_computer",
+            "ai"
+        ]
+    },
+
+    {
+        "intent": "cbc_duration",
+        "question_variants": [
+            "What is CBC duration",
+            "How long is CBC course",
+            "CBC course duration",
+            "Duration of CBC"
+        ],
+        "answer": "The CBC + AI course duration is 3 months with Monday to Saturday classes and 1-hour daily training sessions.",
+        "category": "certificate_courses",
+        "tags": [
+            "duration",
+            "cbc",
+            "batch_timing"
+        ]
+    },
+
+    {
+        "intent": "cbc_eligibility",
+        "question_variants": [
+            "Who can join CBC",
+            "Eligibility for CBC",
+            "Can school students join CBC",
+            "Is CBC for beginners"
+        ],
+        "answer": "CBC + AI is suitable for beginners, children, and students up to 8th class who want to learn basic computer applications and digital skills.",
+        "category": "certificate_courses",
+        "tags": [
+            "eligibility",
+            "children",
+            "beginners"
+        ]
+    },
+
+    {
+        "intent": "cbc_learning_topics",
+        "question_variants": [
+            "What will I learn in CBC",
+            "CBC syllabus",
+            "Topics covered in CBC",
+            "What is taught in CBC course"
+        ],
+        "answer": "The CBC + AI course includes computer fundamentals, Microsoft Office, internet usage, basic computer applications, digital awareness, and AI-assisted learning concepts.",
+        "category": "certificate_courses",
+        "tags": [
+            "syllabus",
+            "microsoft_office",
+            "computer_basics"
+        ]
+    },
+
+    {
+        "intent": "cbc_job_opportunities",
+        "question_variants": [
+            "Jobs after CBC",
+            "Career opportunities after CBC",
+            "Can I get a job after CBC"
+        ],
+        "answer": "After completing CBC + AI, students can apply for roles such as computer operator, data entry operator, front office executive, customer support assistant, and help desk operator.",
+        "category": "certificate_courses",
+        "tags": [
+            "jobs",
+            "career",
+            "computer_operator"
+        ]
+    },
+
+    {
+        "intent": "cbc_job_sectors",
+        "question_variants": [
+            "Which sectors hire after CBC",
+            "Job sectors after CBC",
+            "Where can I work after CBC"
+        ],
+        "answer": "CBC + AI students can work in sectors such as Information Technology, Banking, Healthcare, Retail, Hospitality, Public Administration, Marketing, Logistics, and Customer Support.",
+        "category": "certificate_courses",
+        "tags": [
+            "job_sector",
+            "industries",
+            "employment"
+        ]
+    },
+
+    {
+        "intent": "cbc_learning_mode",
+        "question_variants": [
+            "Is CBC available online",
+            "Can I study CBC online",
+            "CBC learning mode",
+            "Online and offline CBC classes"
+        ],
+        "answer": "CBC + AI is available through both online and offline learning modes at DOT-NET Institute.",
+        "category": "certificate_courses",
+        "tags": [
+            "online",
+            "offline",
+            "learning_mode"
+        ]
+    },
+
+    {
+        "intent": "cbc_course_benefits",
+        "question_variants": [
+            "Why should I join CBC",
+            "Benefits of CBC course",
+            "Advantages of CBC + AI"
+        ],
+        "answer": "CBC + AI helps students build strong computer awareness, improve digital literacy, develop practical computer skills, and prepare for future technology-based learning and careers.",
+        "category": "certificate_courses",
+        "tags": [
+            "benefits",
+            "digital_skills",
+            "career_growth"
+        ]
+    }
+]

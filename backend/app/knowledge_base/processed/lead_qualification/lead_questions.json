@@ -1,0 +1,88 @@
+[
+    {
+        "intent": "ask_student_name",
+        "question_variants": [
+            "start admission inquiry",
+            "course inquiry",
+            "want admission",
+            "interested in course"
+        ],
+        "answer": "Sure! May I know your name?",
+        "category": "lead_generation",
+        "tags": [
+            "lead",
+            "name",
+            "student"
+        ]
+    },
+
+    {
+        "intent": "ask_student_education",
+        "question_variants": [
+            "name_provided"
+        ],
+        "answer": "Please tell me your current qualification or education background.",
+        "category": "lead_generation",
+        "tags": [
+            "education",
+            "qualification",
+            "student"
+        ]
+    },
+
+    {
+        "intent": "ask_student_interest",
+        "question_variants": [
+            "education_provided"
+        ],
+        "answer": "Which field are you interested in? For example: Digital Marketing, Graphic Designing, Accounting, AI, Computer Courses, English, etc.",
+        "category": "lead_generation",
+        "tags": [
+            "interest",
+            "career",
+            "courses"
+        ]
+    },
+
+    {
+        "intent": "ask_student_mode",
+        "question_variants": [
+            "interest_provided"
+        ],
+        "answer": "Which learning mode do you prefer: Online, Offline, or Hybrid?",
+        "category": "lead_generation",
+        "tags": [
+            "learning_mode",
+            "online",
+            "offline"
+        ]
+    },
+
+    {
+        "intent": "ask_student_contact",
+        "question_variants": [
+            "mode_provided"
+        ],
+        "answer": "Please share your contact number so our counselors can guide you further regarding admission and course details.",
+        "category": "lead_generation",
+        "tags": [
+            "contact",
+            "lead",
+            "phone"
+        ]
+    },
+
+    {
+        "intent": "lead_completed",
+        "question_variants": [
+            "contact_provided"
+        ],
+        "answer": "Thank you! Our admission team will contact you soon with complete course guidance and admission details.",
+        "category": "lead_generation",
+        "tags": [
+            "completed",
+            "lead",
+            "admission"
+        ]
+    }
+]

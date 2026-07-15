@@ -1,0 +1,21 @@
+[ 
+    {
+        "intent": "ai_tools_information",
+        "question_variants": [
+            "Which AI tools are included",
+            "What AI tools are taught",
+            "AI software included",
+            "Which artificial intelligence tools are covered",
+            "What AI platforms will I learn",
+            "AI applications taught in courses"
+        ],
+        "answer": "AI tools and platforms may vary depending on the selected course and curriculum updates. For the latest information regarding AI tools, software, and practical training modules, students are advised to contact the institute directly.",
+        "category": "faq",
+        "tags": [
+            "ai_tools",
+            "software",
+            "artificial_intelligence",
+            "technology"
+        ]
+    }
+]

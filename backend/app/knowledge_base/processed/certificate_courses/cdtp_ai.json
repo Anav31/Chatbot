@@ -1,0 +1,134 @@
+[
+    {
+        "intent": "cdtp_overview",
+        "question_variants": [
+            "What is CDTP course",
+            "Tell me about CDTP + AI",
+            "Certificate in Desktop Publishing details",
+            "Desktop publishing course information"
+        ],
+        "answer": "CDTP + AI (Certificate in Desktop Publishing + Artificial Intelligence) is a beginner-level graphic designing course focused on page designing, image editing, desktop publishing software, visual creativity, and AI-assisted design tools.",
+        "category": "certificate_courses",
+        "tags": [
+            "cdtp",
+            "desktop_publishing",
+            "graphic_designing"
+        ]
+    },
+
+    {
+        "intent": "cdtp_duration",
+        "question_variants": [
+            "What is CDTP duration",
+            "How long is CDTP course",
+            "CDTP course duration",
+            "Duration of CDTP"
+        ],
+        "answer": "The CDTP + AI course is available in two formats: 3 months short-term batch with 2-hour daily classes and 6 months long-term batch with 1-hour daily classes from Monday to Saturday.",
+        "category": "certificate_courses",
+        "tags": [
+            "duration",
+            "cdtp",
+            "batch_timing"
+        ]
+    },
+
+    {
+        "intent": "cdtp_eligibility",
+        "question_variants": [
+            "Who can join CDTP",
+            "Eligibility for CDTP",
+            "Can beginners join CDTP",
+            "Can 10th pass students join CDTP"
+        ],
+        "answer": "Students from any stream who have completed 10th or 12th can join the CDTP + AI course to build beginner-level graphic designing and desktop publishing skills.",
+        "category": "certificate_courses",
+        "tags": [
+            "eligibility",
+            "beginners",
+            "graphic_designing"
+        ]
+    },
+
+    {
+        "intent": "cdtp_learning_topics",
+        "question_variants": [
+            "What will I learn in CDTP",
+            "CDTP syllabus",
+            "Topics covered in CDTP",
+            "What is taught in CDTP course"
+        ],
+        "answer": "The CDTP + AI course includes operating systems, computer fundamentals, keyboard skills, desktop publishing, Adobe Photoshop, CorelDRAW, page designing, image editing, and AI-assisted design concepts.",
+        "category": "certificate_courses",
+        "tags": [
+            "syllabus",
+            "photoshop",
+            "coreldraw"
+        ]
+    },
+
+    {
+        "intent": "cdtp_job_opportunities",
+        "question_variants": [
+            "Jobs after CDTP",
+            "Career opportunities after CDTP",
+            "Can I get a job after CDTP"
+        ],
+        "answer": "After completing CDTP + AI, students can work as Photoshop editors, DTP operators, page layout designers, computer operators, and freelance graphic designers.",
+        "category": "certificate_courses",
+        "tags": [
+            "jobs",
+            "career",
+            "freelancing"
+        ]
+    },
+
+    {
+        "intent": "cdtp_job_sectors",
+        "question_variants": [
+            "Which sectors hire after CDTP",
+            "Job sectors after CDTP",
+            "Where can I work after CDTP"
+        ],
+        "answer": "CDTP + AI students can work in advertising agencies, media companies, print industries, visual media, Information Technology, retail businesses, and marketing sectors.",
+        "category": "certificate_courses",
+        "tags": [
+            "job_sector",
+            "media",
+            "advertising"
+        ]
+    },
+
+    {
+        "intent": "cdtp_learning_mode",
+        "question_variants": [
+            "Is CDTP available online",
+            "Can I study CDTP online",
+            "CDTP learning mode",
+            "Online and offline CDTP classes"
+        ],
+        "answer": "CDTP + AI is available through both online and offline learning modes at DOT-NET Institute.",
+        "category": "certificate_courses",
+        "tags": [
+            "online",
+            "offline",
+            "learning_mode"
+        ]
+    },
+
+    {
+        "intent": "cdtp_course_benefits",
+        "question_variants": [
+            "Why should I join CDTP",
+            "Benefits of CDTP course",
+            "Advantages of CDTP + AI"
+        ],
+        "answer": "CDTP + AI helps students develop creative design skills, desktop publishing expertise, freelancing opportunities, portfolio development, communication skills, and professional confidence.",
+        "category": "certificate_courses",
+        "tags": [
+            "benefits",
+            "portfolio",
+            "creative_skills"
+        ]
+    }
+]

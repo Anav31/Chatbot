@@ -1,0 +1,75 @@
+from fastapi import APIRouter
+
+from app.api.controllers.lead_controller import (
+
+    create_lead,
+
+    get_all_leads,
+
+    get_lead_by_id,
+
+    update_lead_status,
+
+    get_dashboard_metrics
+)
+
+from app.database.schemas.lead_schema import (
+
+    LeadCreateRequest,
+
+    LeadStatusUpdateRequest
+)
+
+router = APIRouter(
+
+    prefix="/leads",
+
+    tags=["Leads"]
+)
+
+
+@router.post("/")
+def add_lead(
+    request: LeadCreateRequest
+):
+
+    return create_lead(
+        request
+    )
+
+
+@router.get("/")
+def fetch_leads():
+
+    return get_all_leads()
+
+@router.get("/dashboard/metrics")
+def dashboard_metrics():
+
+    return get_dashboard_metrics()
+
+
+@router.get("/{lead_id}")
+def fetch_lead(
+    lead_id: int
+):
+
+    return get_lead_by_id(
+        lead_id
+    )
+
+
+@router.put("/{lead_id}")
+def change_lead_status(
+
+    lead_id: int,
+
+    request: LeadStatusUpdateRequest
+):
+
+    return update_lead_status(
+
+        lead_id,
+
+        request
+    )

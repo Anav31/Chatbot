@@ -1,0 +1,134 @@
+[
+    {
+        "intent": "advanced_english_overview",
+        "question_variants": [
+            "What is Advanced English course",
+            "Tell me about Advanced English",
+            "Advanced English course details",
+            "Advanced spoken English course"
+        ],
+        "answer": "Advanced English is a professional communication course designed to improve fluency, professional speaking skills, grammar, vocabulary, reading, writing, and communication abilities for academic, career, and social growth.",
+        "category": "english_courses",
+        "tags": [
+            "advanced_english",
+            "spoken_english",
+            "communication"
+        ]
+    },
+
+    {
+        "intent": "advanced_english_duration",
+        "question_variants": [
+            "What is Advanced English duration",
+            "How long is Advanced English course",
+            "Advanced English course duration",
+            "Timing of Advanced English course"
+        ],
+        "answer": "The Advanced English course duration is 6 months with Monday to Friday classes and 1-hour daily training sessions.",
+        "category": "english_courses",
+        "tags": [
+            "duration",
+            "timing",
+            "batch_timing"
+        ]
+    },
+
+    {
+        "intent": "advanced_english_fees",
+        "question_variants": [
+            "What are Advanced English fees",
+            "Advanced English course fees",
+            "How much does Advanced English course cost"
+        ],
+        "answer": "The Advanced English course fee is Rs. 6500/- at DOT-NET Institute.",
+        "category": "english_courses",
+        "tags": [
+            "fees",
+            "payment",
+            "course_fee"
+        ]
+    },
+
+    {
+        "intent": "advanced_english_eligibility",
+        "question_variants": [
+            "Who can join Advanced English",
+            "Eligibility for Advanced English",
+            "Can professionals join Advanced English",
+            "Who should learn Advanced English"
+        ],
+        "answer": "Advanced English is suitable for school students, professionals, housewives, computer students, and individuals planning to study abroad or improve professional communication skills.",
+        "category": "english_courses",
+        "tags": [
+            "eligibility",
+            "professionals",
+            "students"
+        ]
+    },
+
+    {
+        "intent": "advanced_english_learning_topics",
+        "question_variants": [
+            "What will I learn in Advanced English",
+            "Advanced English syllabus",
+            "Topics covered in Advanced English",
+            "What is taught in Advanced English course"
+        ],
+        "answer": "The Advanced English course includes advanced grammar, vocabulary building, reading and writing practice, group discussions, communication skills, personality development, and fluency improvement sessions.",
+        "category": "english_courses",
+        "tags": [
+            "grammar",
+            "vocabulary",
+            "fluency"
+        ]
+    },
+
+    {
+        "intent": "advanced_english_schedule",
+        "question_variants": [
+            "What is the weekly schedule of Advanced English",
+            "Advanced English class schedule",
+            "Which topics are taught daily in Advanced English"
+        ],
+        "answer": "The Advanced English course schedule includes grammar classes on Monday and Tuesday, word power on Wednesday, reading and writing practice on Thursday, and group discussion, revision, and tests on Friday.",
+        "category": "english_courses",
+        "tags": [
+            "schedule",
+            "weekly_plan",
+            "classes"
+        ]
+    },
+
+    {
+        "intent": "advanced_english_benefits",
+        "question_variants": [
+            "Benefits of Advanced English",
+            "Why should I join Advanced English",
+            "Advantages of Advanced English course"
+        ],
+        "answer": "Advanced English helps improve confidence, personality development, career growth, communication fluency, travel communication, technology learning, and professional interaction skills.",
+        "category": "english_courses",
+        "tags": [
+            "benefits",
+            "confidence",
+            "career_growth"
+        ]
+    },
+
+    {
+        "intent": "advanced_english_learning_mode",
+        "question_variants": [
+            "Is Advanced English available online",
+            "Can I study Advanced English online",
+            "Advanced English learning mode",
+            "Online and offline Advanced English classes"
+        ],
+        "answer": "Advanced English classes are available through both online and offline learning modes at DOT-NET Institute.",
+        "category": "english_courses",
+        "tags": [
+            "online",
+            "offline",
+            "learning_mode"
+        ]
+    }
+]

@@ -1,0 +1,63 @@
+[
+    {
+    "intent": "placement_support",
+    "question_variants": [
+        "Do you provide placements",
+        "Placement assistance available",
+        "Will I get job support",
+        "Do you provide placement support",
+        "Will I get placement after course completion",
+        "Are placements available",
+        "Do courses include placements",
+        "Can I get a job after completing the course",
+        "Will you help me get a job",
+        "Job assistance available",
+        "Career support available",
+        "Placement opportunities",
+        "Do you provide career counseling",
+        "Career guidance available",
+        "Will I receive interview preparation"
+    ],
+    "answer": "Yes, DOT-NET Institute provides placement assistance, interview preparation, resume guidance, portfolio development, career counseling, and job-oriented support to help students prepare for employment opportunities.",
+    "category": "faq",
+    "tags": [
+        "placements",
+        "career_support",
+        "career_guidance",
+        "jobs",
+        "interview_preparation"
+    ]
+},
+
+    {
+        "intent": "internship_support",
+        "question_variants": [
+            "Do you provide internships",
+            "Internship opportunities available",
+            "Will I get internship support"
+        ],
+        "answer": "Yes, multiple professional and advanced courses include internships, practical projects, and industry-oriented training opportunities.",
+        "category": "faq",
+        "tags": [
+            "internships",
+            "projects",
+            "training"
+        ]
+    },
+
+    {
+        "intent": "portfolio_support",
+        "question_variants": [
+            "Will I build portfolio",
+            "Portfolio development support",
+            "Do courses include portfolio building"
+        ],
+        "answer": "Yes, DOT-NET Institute includes portfolio development, practical assignments, and project-based learning in multiple AI-powered courses.",
+        "category": "faq",
+        "tags": [
+            "portfolio",
+            "projects",
+            "practical_learning"
+        ]
+    }
+]

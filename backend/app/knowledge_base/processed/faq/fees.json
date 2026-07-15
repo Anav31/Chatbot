@@ -1,0 +1,47 @@
+[
+    {
+        "intent": "course_fees",
+        "question_variants": [
+            "What are course fees",
+            "Fees structure",
+            "Course pricing details",
+            "What are the fees for ADCA",
+            "What are the fees for PDDM",
+            "What are the fees for DCA",
+            "How much does the course cost",
+            "Course fee details",
+            "What is the total fee",
+            "Fee information",
+            "Can I pay fees in installments",
+            "Installment facility available",
+            "Do you offer EMI options",
+            "Can fees be paid monthly",
+            "Payment options available"
+        ],
+        "answer": "Course fees vary according to the course type, duration, and learning mode. For accurate fee details, installment options, EMI availability, and current offers, students are advised to contact the admission coordinators directly.",
+        "category": "faq",
+        "tags": [
+            "fees",
+            "payment",
+            "pricing",
+            "installments",
+            "emi"
+        ]
+    },
+
+    {
+        "intent": "affordable_training",
+        "question_variants": [
+            "Are courses affordable",
+            "Affordable fees available",
+            "Budget-friendly courses"
+        ],
+        "answer": "DOT-NET Institute aims to provide affordable professional, diploma, and certificate training programs for students and working professionals.",
+        "category": "faq",
+        "tags": [
+            "affordable",
+            "budget",
+            "fees"
+        ]
+    }
+]
