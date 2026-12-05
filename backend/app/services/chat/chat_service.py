@@ -1,5 +1,5 @@
 from email.mime import message
-
+from app.core.config.settings import settings
 from app.services.kb_loader import (
     KBLoader
 )
@@ -30,7 +30,7 @@ class ChatService:
 
     # LOAD PRODUCTION KB
     loader = KBLoader(
-        r"D:\Projects and Works\Projects from Papa\New Chatbot\Dotnet AI Chatbot\backend\app\knowledge_base\processed"
+        str(settings.KB_PATH)
     )
 
     knowledge_base = (

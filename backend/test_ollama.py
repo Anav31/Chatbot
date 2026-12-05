@@ -1,12 +1,16 @@
-import requests
+from app.services.llm.ollama_service import OllamaService
 
-response = requests.post(
-    "http://localhost:11434/api/generate",
-    json={
-        "model": "phi3:mini",
-        "prompt": "What is Artificial Intelligence?",
-        "stream": False
-    }
-)
 
-print(response.json()["response"])
+if __name__ == "__main__":
+
+    response = OllamaService.generate_response(
+        "What is Artificial Intelligence?"
+    )
+
+    if not response:
+        raise RuntimeError("Ollama inference failed.")
+
+    print("Model:", OllamaService.MODEL_NAME)
+    print("API URL:", OllamaService.API_URL)
+    print("Inference successful: True")
+    print("Response:", response)

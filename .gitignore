@@ -1,29 +1,42 @@
-# Python
+# Sensitive environment variables
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+venv_old/
+.venv/
+env/
+
+# Python generated files
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
+.pytest_cache/
+
+# Local database files
 *.db
 *.sqlite3
-.venv/
-venv/
 
-# Environment
-.env
-
-# Node
+# Frontend dependencies and build files
 node_modules/
-
-# React
 dist/
 build/
 
-# VS Code
-.vscode/
-
-# Logs
+# Application logs
 *.log
+logs/
 
-# OS
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
 .DS_Store
 Thumbs.db
+
+# Test and coverage files
+.coverage
+htmlcov/

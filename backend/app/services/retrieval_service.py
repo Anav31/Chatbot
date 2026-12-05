@@ -1,5 +1,5 @@
 import numpy as np
-
+from app.core.config.settings import settings
 from sentence_transformers import SentenceTransformer
 
 from sklearn.metrics.pairwise import cosine_similarity
@@ -43,7 +43,7 @@ class RetrievalService:
         print(f"\nValid KB Documents: {len(self.documents)}")
 
         self.model = SentenceTransformer(
-            "all-MiniLM-L6-v2"
+            settings.EMBEDDING_MODEL
         )
 
         # GENERATE EMBEDDINGS

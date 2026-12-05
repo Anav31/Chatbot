@@ -1,10 +1,12 @@
 from sentence_transformers import SentenceTransformer
 
+from app.core.config.settings import settings
+
 
 class EmbeddingService:
 
     model = SentenceTransformer(
-        "all-MiniLM-L6-v2"
+        settings.EMBEDDING_MODEL
     )
 
     @staticmethod
