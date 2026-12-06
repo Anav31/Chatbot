@@ -154,12 +154,6 @@ class ChatService:
                 ]
             )
 
-            print(
-                "CURRENT COURSE:",
-                ChatService.session_courses[
-                    session_id
-                ]
-            )
 
     @staticmethod
     def is_course_followup(
@@ -239,11 +233,6 @@ class ChatService:
             f"{course}"
         )
 
-        print(
-            f"COURSE QUERY: "
-            f"{enhanced_query}"
-        )
-
         return enhanced_query
 
     @staticmethod
@@ -260,37 +249,17 @@ class ChatService:
     
     @staticmethod
     def update_session_context(
-
         session_id: str,
-
         matched_item: dict,
-
         user_message: str
     ):
 
-        ChatService.session_contexts[
-            session_id
-        ] = {
+        ChatService.session_contexts[session_id] = {
 
-            "last_intent":
-                matched_item.get(
-                    "intent"
-                ),
+            "last_intent": matched_item.get("intent"),
 
-            "last_answer":
-                matched_item.get(
-                    "answer"
-                ),
-
-            "last_message":
-                user_message
+            "last_answer": matched_item.get("answer")
         }
-
-        print("\nSESSION CONTEXT UPDATED")
-        print(
-            ChatService.session_contexts
-        )
-        print("\n")
         
     @staticmethod
     def process_lead_collection(
@@ -456,18 +425,8 @@ class ChatService:
                     ]
                 )
             )
-            ChatService.completed_sessions[
-                session_id
-            ] = {
-
-                "lead_id":
-                    lead.lead_id,
-
-                "full_name":
-                    session["full_name"],
-
-                "phone_number":
-                    session["phone_number"]
+            ChatService.completed_sessions[session_id] = {
+                "lead_id": lead.lead_id
             }
 
             del ChatService.lead_collection_sessions[
@@ -806,11 +765,6 @@ class ChatService:
             f"{last_intent}"
         )
 
-        print(
-            f"ENHANCED QUERY: "
-            f"{enhanced_message}"
-        )
-
         return enhanced_message
         
     @staticmethod
@@ -983,6 +937,18 @@ class ChatService:
 
         try:
 
+            response_type = response.get(
+                "response_type",
+                "unknown"
+            )
+
+            if response_type in {
+                "lead_collection",
+                "lead_created"
+            }:
+
+                message = "[LEAD_COLLECTION_MESSAGE]"
+
             ChatHistoryService.save_chat(
 
                 user_message=message,
@@ -992,10 +958,7 @@ class ChatService:
                     ""
                 ),
 
-                response_type=response.get(
-                    "response_type",
-                    "unknown"
-                ),
+                response_type=response_type,
 
                 confidence=response.get(
                     "confidence",
@@ -1007,9 +970,8 @@ class ChatService:
 
             print(
                 f"Chat history save failed: "
-                f"{error}"
+                f"{type(error).__name__}"
             )
-
     @staticmethod
     def requires_rag_response(
         message: str
@@ -1075,15 +1037,6 @@ class ChatService:
         message: str,
         session_id: str
     ):
-        print("\n")
-        print("=" * 50)
-        print("ACTIVE LEAD SESSIONS")
-        print(
-            ChatService
-            .lead_collection_sessions
-        )
-        print("=" * 50)
-        print("\n")
         
         if (
             ChatService
@@ -1313,8 +1266,6 @@ class ChatService:
                 "bot_response":
                     (
                         f"Thank you, "
-                        f"{completed_lead['full_name']}.\n\n"
-
                         "Your details have already "
                         "been submitted to our "
                         "counseling team.\n\n"
@@ -1466,11 +1417,6 @@ class ChatService:
 
                     message
                 )
-
-            print(
-                "SESSION CONTEXTS:",
-                ChatService.session_contexts
-            )
 
             ChatService.update_course_context(
 

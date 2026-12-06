@@ -1,8 +1,9 @@
 from app.services.llm.ollama_service import (
     OllamaService
 )
-
-
+from app.core.security.privacy import (
+    redact_personal_data
+)
 class RagService:
 
     @staticmethod
@@ -24,7 +25,7 @@ class RagService:
                 "that from the available information. "
                 "Please contact a counselor for further guidance."
             )
-
+        question = redact_personal_data(question)
         prompt = f"""
 You are a professional admission counselor of DOT-NET Institute.
 
