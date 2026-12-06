@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 from dotenv import load_dotenv
-
+from urllib.parse import urlsplit
 
 # Backend root directory
 BASE_DIR = Path(__file__).resolve().parents[3]
@@ -62,5 +62,43 @@ class Settings:
                 "DATABASE_URL environment variable is missing."
             )
 
+        if (
+            len(self.ADMIN_API_KEY) < 32
+            or self.ADMIN_API_KEY == "your_secure_admin_api_key"
+        ):
+            raise RuntimeError(
+                "A secure ADMIN_API_KEY must be configured."
+            )
+
+        if not self.ALLOWED_ORIGINS:
+            raise RuntimeError(
+                "At least one allowed origin must be configured."
+            )
+
+        for origin in self.ALLOWED_ORIGINS:
+
+            parsed = urlsplit(origin)
+
+            if (
+                "*" in origin
+                or parsed.scheme not in ("http", "https")
+                or not parsed.hostname
+                or parsed.path
+                or parsed.query
+                or parsed.fragment
+                or parsed.username is not None
+                or parsed.password is not None
+            ):
+                raise RuntimeError(
+                    "Invalid CORS origin configuration."
+                )
+
+            if (
+                self.APP_ENV.lower() == "production"
+                and parsed.scheme != "https"
+            ):
+                raise RuntimeError(
+                    "Production CORS origins must use HTTPS."
+                )
 
 settings = Settings()

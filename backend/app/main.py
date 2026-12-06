@@ -28,9 +28,13 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.ALLOWED_ORIGINS,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"]
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT"],
+    allow_headers=[
+        "Content-Type",
+        "X-Admin-API-Key"
+    ],
+    max_age=600
 )
 
 
