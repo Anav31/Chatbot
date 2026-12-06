@@ -147,11 +147,9 @@ with patch(
     response = client.post(
         "/leads/",
         json={
-            "full_name": "Security Test",
+            "full_name": "Test User",
             "phone_number": "9876543210",
-            "course_interest": "Python",
-            "qualification": "Graduate",
-            "career_goal": "Developer"
+            "course_interest": "Digital Marketing"
         }
     )
 

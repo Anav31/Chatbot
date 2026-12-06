@@ -40,3 +40,6 @@ Thumbs.db
 # Test and coverage files
 .coverage
 htmlcov/
+
+# Generated chatbot test reports
+backend/chatbot_test_results_*.csv

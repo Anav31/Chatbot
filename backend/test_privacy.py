@@ -1,9 +1,7 @@
 
 from unittest.mock import patch, MagicMock
 from types import SimpleNamespace
-from contextlib import redirect_stdout
-from io import StringIO
-
+from unittest import TestCase
 from app.core.security.privacy import redact_personal_data
 from app.services.chat.chat_service import ChatService
 from app.services.chat.chat_history_service import ChatHistoryService
@@ -110,8 +108,7 @@ with patch.object(
         mock_history.call_args.kwargs["user_message"]
         == "[LEAD_COLLECTION_MESSAGE]"
     )
-
-
+    
 print("\n--- Session Data Minimization ---")
 
 ChatService.update_session_context(
@@ -191,30 +188,34 @@ with patch(
         and "[EMAIL_REDACTED]" in prompt
     )
 
-
 print("\n--- Sensitive Logging Protection ---")
-
-output = StringIO()
 
 with patch.object(
     ChatHistoryService,
     "save_chat",
-    side_effect=RuntimeError(f"Sensitive data: {PHONE}")
+    side_effect=RuntimeError(
+        f"Sensitive data: {PHONE} {EMAIL}"
+    )
 ):
-
-    with redirect_stdout(output):
+    with TestCase().assertLogs(
+        "app.services.chat.chat_service",
+        level="ERROR"
+    ) as captured_logs:
 
         ChatService.save_chat_history(
             PHONE,
             {"response_type": "lead_collection"}
         )
 
+log_output = "\n".join(captured_logs.output)
+
 check(
     "Exception logs do not expose personal data",
-    PHONE not in output.getvalue()
-    and "RuntimeError" in output.getvalue()
+    PHONE not in log_output
+    and EMAIL not in log_output
+    and "RuntimeError" in log_output
+    and "Sensitive data:" not in log_output
 )
-
 
 # Cleanup test session data
 

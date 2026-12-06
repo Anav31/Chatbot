@@ -1012,7 +1012,7 @@ class ChatService:
 
             logger.error(
                 "Chat history save failed: %s",
-                type(re.error).__name__
+                type(error).__name__
             )
             
     @staticmethod
