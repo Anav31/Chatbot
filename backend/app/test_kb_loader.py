@@ -1,8 +1,6 @@
 from app.services.kb_loader import KBLoader
-
-loader = KBLoader(
-    r"D:\Projects and Works\Projects from Papa\New Chatbot\Dotnet AI Chatbot\backend\app\knowledge_base\processed"
-)
+from app.core.config.settings import settings
+loader = KBLoader(str(settings.KB_PATH))
 
 documents = loader.load_all_kb()
 
