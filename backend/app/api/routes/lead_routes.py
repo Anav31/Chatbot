@@ -1,4 +1,5 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Path
+from typing import Annotated
 
 from app.core.security.admin_auth import require_admin
 
@@ -47,16 +48,17 @@ def dashboard_metrics():
     "/{lead_id}",
     dependencies=[Depends(require_admin)]
 )
-def fetch_lead(lead_id: int):
+def fetch_lead(
+    lead_id: Annotated[int, Path(gt=0)]
+):
     return get_lead_by_id(lead_id)
-
 
 @router.put(
     "/{lead_id}",
     dependencies=[Depends(require_admin)]
 )
 def change_lead_status(
-    lead_id: int,
+    lead_id: Annotated[int, Path(gt=0)],
     request: LeadStatusUpdateRequest
 ):
     return update_lead_status(

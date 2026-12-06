@@ -1,6 +1,6 @@
 from app.database.database import SessionLocal
 from app.database.models.lead_model import Lead
-
+from app.database.schemas.lead_schema import InternalLeadCreateRequest
 
 class LeadService:
 
@@ -12,22 +12,20 @@ class LeadService:
         qualification=None,
         career_goal=None
     ):
+        validated = InternalLeadCreateRequest(
+            full_name=full_name,
+            phone_number=phone_number,
+            course_interest=course_interest,
+            qualification=qualification,
+            career_goal=career_goal
+        )
 
         db = SessionLocal()
 
         try:
 
             lead = Lead(
-
-                full_name=full_name,
-
-                phone_number=phone_number,
-
-                course_interest=course_interest,
-
-                qualification=qualification,
-
-                career_goal=career_goal
+                **validated.model_dump()
             )
 
             db.add(lead)

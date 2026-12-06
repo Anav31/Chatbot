@@ -67,7 +67,6 @@ function ChatWindow() {
                 ]
             );
             setIsTyping(true);
-            console.log("Session ID:", sessionId);
             console.log("Message:", message);
             try {
                 const response = await sendMessage(sessionId, message);

@@ -14,15 +14,18 @@ from app.api.routes.lead_routes import (
 from app.api.routes.analytics_routes import (
     router as analytics_router
 )
-
+from app.core.security.request_protection import (
+    RequestProtectionMiddleware
+)
 
 # Application initialization
 
 app = FastAPI(
     debug=settings.DEBUG
 )
-
-
+app.add_middleware(
+    RequestProtectionMiddleware
+)
 # CORS configuration
 
 app.add_middleware(

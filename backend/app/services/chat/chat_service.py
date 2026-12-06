@@ -26,6 +26,10 @@ from app.services.llm.rag_service import (
     RagService
 )
 
+from pydantic import ValidationError, TypeAdapter
+
+from app.database.schemas.lead_schema import InternalLeadCreateRequest
+
 class ChatService:
 
     # LOAD PRODUCTION KB
@@ -277,6 +281,56 @@ class ChatService:
         )
 
         state = session["state"]
+        message = message.strip()
+
+        field_mapping = {
+            "awaiting_name": (
+                "full_name",
+                "Please enter a name between 2 and 100 characters."
+            ),
+            "awaiting_phone": (
+                "phone_number",
+                "Please enter a valid 10-digit Indian mobile number."
+            ),
+            "awaiting_qualification": (
+                "qualification",
+                "Please enter a qualification within 150 characters."
+            ),
+            "awaiting_career_goal": (
+                "career_goal",
+                "Please enter a career goal within 200 characters."
+            ),
+            "awaiting_course": (
+                "course_interest",
+                "Please enter a course name within 150 characters."
+            )
+        }
+
+        if state in field_mapping:
+
+            field_name, error_message = field_mapping[state]
+
+            field = InternalLeadCreateRequest.model_fields[
+                field_name
+            ]
+
+            try:
+                adapter = TypeAdapter(
+                    field.rebuild_annotation()
+                )
+
+                message = adapter.validate_python(
+                    message,
+                    strict=True
+                )
+
+            except ValidationError:
+
+                return {
+                    "success": False,
+                    "response_type": "lead_collection",
+                    "bot_response": error_message
+                }
 
         if state == "awaiting_name":
 
@@ -299,20 +353,6 @@ class ChatService:
 
         elif state == "awaiting_phone":
 
-            if not ChatService.is_valid_phone(
-                message
-            ):
-
-                return {
-
-                    "success": False,
-
-                    "response_type":
-                        "lead_collection",
-
-                    "bot_response":
-                        "Please enter a valid 10-digit mobile number."
-                }
 
             session["phone_number"] = (
                 message

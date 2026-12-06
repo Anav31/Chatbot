@@ -54,6 +54,22 @@ class Settings:
         if origin.strip()
     ]
 
+    MAX_REQUEST_SIZE = int(
+        os.getenv("MAX_REQUEST_SIZE", "16384")
+    )
+
+    CHAT_RATE_LIMIT = int(
+        os.getenv("CHAT_RATE_LIMIT", "15")
+    )
+
+    LEAD_RATE_LIMIT = int(
+        os.getenv("LEAD_RATE_LIMIT", "5")
+    )
+
+    RATE_LIMIT_WINDOW = int(
+        os.getenv("RATE_LIMIT_WINDOW", "60")
+    )
+
     # Configuration Validation
     def __init__(self):
 
@@ -73,6 +89,16 @@ class Settings:
         if not self.ALLOWED_ORIGINS:
             raise RuntimeError(
                 "At least one allowed origin must be configured."
+            )
+
+        if min(
+            self.MAX_REQUEST_SIZE,
+            self.CHAT_RATE_LIMIT,
+            self.LEAD_RATE_LIMIT,
+            self.RATE_LIMIT_WINDOW
+        ) <= 0:
+            raise RuntimeError(
+                "Request security limits must be positive."
             )
 
         for origin in self.ALLOWED_ORIGINS:
