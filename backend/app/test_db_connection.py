@@ -26,4 +26,4 @@ except Exception as error:
         "\nDATABASE CONNECTION FAILED\n"
     )
 
-    print(error)
+    print(type(error).__name__)

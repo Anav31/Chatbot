@@ -2,7 +2,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config.settings import settings
-
+from app.core.logging.logging_config import configure_logging
+configure_logging()
 from app.api.routes.chat_routes import (
     router as chat_router
 )
@@ -17,16 +18,30 @@ from app.api.routes.analytics_routes import (
 from app.core.security.request_protection import (
     RequestProtectionMiddleware
 )
+from fastapi.exceptions import RequestValidationError
 
+from app.core.security.exception_handlers import (
+    validation_exception_handler,
+    SecureExceptionMiddleware
+)
 # Application initialization
 
 app = FastAPI(
     debug=settings.DEBUG
 )
+
+app.add_exception_handler(
+    RequestValidationError,
+    validation_exception_handler
+)
+
 app.add_middleware(
     RequestProtectionMiddleware
 )
-# CORS configuration
+
+app.add_middleware(
+    SecureExceptionMiddleware
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -39,7 +54,6 @@ app.add_middleware(
     ],
     max_age=600
 )
-
 
 # Routes
 

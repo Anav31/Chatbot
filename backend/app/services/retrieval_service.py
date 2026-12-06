@@ -1,9 +1,10 @@
 import numpy as np
 from app.core.config.settings import settings
 from sentence_transformers import SentenceTransformer
-
 from sklearn.metrics.pairwise import cosine_similarity
+import logging
 
+logger = logging.getLogger(__name__)
 
 class RetrievalService:
 
@@ -40,7 +41,10 @@ class RetrievalService:
 
                 self.texts.append(combined_text)
 
-        print(f"\nValid KB Documents: {len(self.documents)}")
+        logger.info(
+            "Valid knowledge base documents: %d",
+            len(self.documents)
+        )
 
         self.model = SentenceTransformer(
             settings.EMBEDDING_MODEL
@@ -67,7 +71,7 @@ class RetrievalService:
         # SAFETY CHECK
         if len(self.embeddings) == 0:
 
-            print("No embeddings available.")
+            logger.warning("No embeddings available.")
 
             return []
 

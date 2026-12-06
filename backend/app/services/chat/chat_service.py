@@ -29,7 +29,9 @@ from app.services.llm.rag_service import (
 from pydantic import ValidationError, TypeAdapter
 
 from app.database.schemas.lead_schema import InternalLeadCreateRequest
+import logging
 
+logger = logging.getLogger(__name__)
 class ChatService:
 
     # LOAD PRODUCTION KB
@@ -41,9 +43,9 @@ class ChatService:
         loader.load_all_kb()
     )
 
-    print(
-        f"\nTotal Loaded Documents: "
-        f"{len(knowledge_base)}"
+    logger.info(
+        "Total loaded documents: %d",
+        len(knowledge_base)
     )
 
     embeddings = []
@@ -1008,10 +1010,11 @@ class ChatService:
 
         except Exception as error:
 
-            print(
-                f"Chat history save failed: "
-                f"{type(error).__name__}"
+            logger.error(
+                "Chat history save failed: %s",
+                type(re.error).__name__
             )
+            
     @staticmethod
     def requires_rag_response(
         message: str

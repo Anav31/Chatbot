@@ -1,6 +1,8 @@
 import os
 import json
+import logging
 
+logger = logging.getLogger(__name__)
 
 class KBLoader:
 
@@ -43,16 +45,28 @@ class KBLoader:
                                     all_documents.extend(data["data"])
 
                                 else:
-                                    print(f"Skipping invalid dict format: {file}")
+                                    logger.warning(
+                                        "Skipping invalid dict format: %s",
+                                        file
+                                    )
 
                             else:
 
-                                print(f"Skipping unsupported format: {file}")
+                                logger.warning(
+                                    "Skipping unsupported format: %s",
+                                    file
+                                )
 
                     except Exception as e:
 
-                        print(f"Error loading {file}: {e}")
+                        logger.error(
+                            "Knowledge base document loading failed: %s",
+                            type(e).__name__
+                        )
 
-        print(f"\nTotal Loaded Documents: {len(all_documents)}")
+        logger.info(
+            "Total loaded documents: %d",
+            len(all_documents)
+        )
 
         return all_documents

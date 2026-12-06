@@ -67,7 +67,6 @@ function ChatWindow() {
                 ]
             );
             setIsTyping(true);
-            console.log("Message:", message);
             try {
                 const response = await sendMessage(sessionId, message);
                 setIsTyping(false);
@@ -96,11 +95,9 @@ function ChatWindow() {
                     ]
                 );
 
-            } catch (error) {
+            } catch {
 
-                console.error(
-                    error
-                );
+                console.error("Chat request failed.");
 
                 setIsTyping(
                     false

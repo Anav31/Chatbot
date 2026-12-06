@@ -37,9 +37,6 @@ class FAISSService:
             top_k
         )
 
-        print("\nDISTANCES:", distances)
-        print("INDICES:", indices)
-
         results = []
 
         for i in range(top_k):

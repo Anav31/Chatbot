@@ -36,6 +36,12 @@ class LeadService:
 
             return lead
 
+        except Exception:
+
+            db.rollback()
+
+            raise
+
         finally:
 
             db.close()
@@ -107,6 +113,12 @@ class LeadService:
             )
 
             return lead
+
+        except Exception:
+
+            db.rollback()
+
+            raise
 
         finally:
 

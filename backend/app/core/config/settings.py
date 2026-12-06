@@ -69,6 +69,9 @@ class Settings:
     RATE_LIMIT_WINDOW = int(
         os.getenv("RATE_LIMIT_WINDOW", "60")
     )
+    LOG_LEVEL = os.getenv(
+        "LOG_LEVEL", "INFO"
+    ).strip().upper()
 
     # Configuration Validation
     def __init__(self):
@@ -99,6 +102,24 @@ class Settings:
         ) <= 0:
             raise RuntimeError(
                 "Request security limits must be positive."
+            )
+
+        if self.LOG_LEVEL not in {
+            "INFO",
+            "WARNING",
+            "ERROR",
+            "CRITICAL"
+        }:
+            raise RuntimeError(
+                "Invalid LOG_LEVEL configuration."
+            )
+
+        if (
+            self.APP_ENV.lower() == "production"
+            and self.DEBUG
+        ):
+            raise RuntimeError(
+                "Debug mode is not permitted in production."
             )
 
         for origin in self.ALLOWED_ORIGINS:

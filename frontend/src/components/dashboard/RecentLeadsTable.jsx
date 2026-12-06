@@ -34,13 +34,9 @@ function RecentLeadsTable() {
 
             }
 
-            catch (error) {
+            catch {
 
-                console.error(
-
-                    error
-
-                );
+                console.error("Failed to retrieve recent leads.");
 
             }
 
