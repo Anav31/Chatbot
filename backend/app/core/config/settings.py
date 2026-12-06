@@ -23,6 +23,8 @@ class Settings:
     # Database Configuration
     DATABASE_URL = os.getenv("DATABASE_URL")
 
+    ADMIN_API_KEY = os.getenv("ADMIN_API_KEY", "")
+
     # Ollama Configuration
     OLLAMA_BASE_URL = os.getenv(
         "OLLAMA_BASE_URL",
