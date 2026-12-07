@@ -30,7 +30,7 @@ from pydantic import ValidationError, TypeAdapter
 
 from app.database.schemas.lead_schema import InternalLeadCreateRequest
 import logging
-
+from app.core.session.session_manager import session_manager
 logger = logging.getLogger(__name__)
 class ChatService:
 
@@ -106,10 +106,10 @@ class ChatService:
     MEDIUM_CONFIDENCE = 1.25
     LOW_CONFIDENCE = 1.6
 
-    lead_collection_sessions = {}
-    session_contexts = {}
-    session_courses = {}
-    completed_sessions = {}
+    lead_collection_sessions = session_manager.lead_collection_sessions
+    session_contexts = session_manager.session_contexts
+    session_courses = session_manager.session_courses
+    completed_sessions = session_manager.completed_sessions
 
     @staticmethod
     def update_course_context(

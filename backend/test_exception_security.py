@@ -8,7 +8,7 @@ from app.core.config.settings import settings, Settings
 from app.core.logging.logging_config import configure_logging
 from app.services.leads.lead_service import LeadService
 from app.services.chat.chat_service import ChatService
-
+from app.core.session.session_manager import session_manager
 results = []
 
 
@@ -31,7 +31,7 @@ origin = settings.ALLOWED_ORIGINS[0]
 sensitive_data = "PRIVATE_TEST_SECRET_123"
 
 valid_chat = {
-    "session_id": "exception-test-session",
+    "session_id": session_manager.create_session(),
     "message": "Tell me about AI courses"
 }
 

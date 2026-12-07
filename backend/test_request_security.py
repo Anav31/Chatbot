@@ -15,7 +15,7 @@ from app.database.schemas.lead_schema import (
 
 from app.services.chat.chat_service import ChatService
 from app.services.leads.lead_service import LeadService
-
+from app.core.session.session_manager import session_manager
 results = []
 
 
@@ -39,7 +39,7 @@ def rejected(model, **data):
 
 
 valid_chat = {
-    "session_id": "security-test-session",
+    "session_id": session_manager.create_session(),
     "message": "Tell me about AI courses"
 }
 
@@ -67,8 +67,8 @@ for name, changes in [
     ("Oversized message rejected", {"message": "a" * 2001}),
     ("Invalid message type rejected", {"message": 123}),
     ("Empty session ID rejected", {"session_id": ""}),
-    ("Oversized session ID rejected", {"session_id": "a" * 129}),
-    ("Invalid session characters rejected", {"session_id": "abc/123"}),
+    ("Oversized session ID rejected", {"session_id": "a" * 44}),
+    ("Invalid session characters rejected", {"session_id": "a" * 42 + "/"}),
     ("Unexpected chat field rejected", {"unexpected": True})
 ]:
 
@@ -83,7 +83,7 @@ for name, changes in [
 check(
     "Message whitespace normalized",
     ChatRequest(
-        session_id="test-session",
+        session_id=session_manager.create_session(),
         message="  Hello  "
     ).message == "Hello"
 )

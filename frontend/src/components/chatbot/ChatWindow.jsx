@@ -1,7 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import MessageBubble from "./MessageBubble";
 import ChatInput from "./ChatInput";
-import { sendMessage } from "../../services/chatApi";
+import {
+    sendMessage,
+    createSession
+} from "../../services/chatApi";
 
 function ChatWindow() {
     const [messages, setMessages] =
@@ -26,7 +29,8 @@ function ChatWindow() {
 
     const [isTyping, setIsTyping] = useState(false);
     const messagesEndRef = useRef(null);
-    const [sessionId] = useState(crypto.randomUUID());
+    const sessionIdRef = useRef(null);
+    const requestInProgress = useRef(false);
     useEffect(() => {
 
         messagesEndRef
@@ -39,86 +43,80 @@ function ChatWindow() {
 
     }, [messages, isTyping]);
 
-    const handleSend =
-        async (
-            message
-        ) => {
+    const handleSend = async (message) => {
 
-            setMessages(
-                (prev) => [
+        if (requestInProgress.current) return;
 
-                    ...prev,
+        requestInProgress.current = true;
 
+        setMessages((prev) => [
+            ...prev,
+            {
+                sender: "user",
+                message,
+                timestamp: new Date().toLocaleTimeString(
+                    [],
                     {
-                        sender: "user",
-
-                        message,
-
-                        timestamp:
-                            new Date()
-                                .toLocaleTimeString(
-                                    [],
-                                    {
-                                        hour: "2-digit",
-                                        minute: "2-digit"
-                                    }
-                                )
+                        hour: "2-digit",
+                        minute: "2-digit"
                     }
-                ]
-            );
-            setIsTyping(true);
-            try {
-                const response = await sendMessage(sessionId, message);
-                setIsTyping(false);
-
-                setMessages(
-                    (prev) => [
-
-                        ...prev,
-
-                        {
-                            sender: "bot",
-
-                            message:
-                                response.bot_response,
-
-                            timestamp:
-                                new Date()
-                                    .toLocaleTimeString(
-                                        [],
-                                        {
-                                            hour: "2-digit",
-                                            minute: "2-digit"
-                                        }
-                                    )
-                        }
-                    ]
-                );
-
-            } catch {
-
-                console.error("Chat request failed.");
-
-                setIsTyping(
-                    false
-                );
-
-                setMessages(
-                    (prev) => [
-
-                        ...prev,
-
-                        {
-                            sender: "bot",
-
-                            message:
-                                "Unable to connect to the server."
-                        }
-                    ]
-                );
+                )
             }
-        };
+        ]);
 
+        setIsTyping(true);
+
+        try {
+
+            if (!sessionIdRef.current) {
+                sessionIdRef.current = await createSession();
+            }
+
+            const response = await sendMessage(
+                sessionIdRef.current,
+                message
+            );
+
+            setMessages((prev) => [
+                ...prev,
+                {
+                    sender: "bot",
+                    message: response.bot_response,
+                    timestamp: new Date().toLocaleTimeString(
+                        [],
+                        {
+                            hour: "2-digit",
+                            minute: "2-digit"
+                        }
+                    )
+                }
+            ]);
+
+        } catch (error) {
+
+            const expired = error.response?.status === 401;
+
+            if (expired) {
+                sessionIdRef.current = null;
+            }
+
+            setMessages((prev) => [
+                ...prev,
+                {
+                    sender: "bot",
+                    message: expired
+                        ? "Your session has expired. Please send your message again to start a new session."
+                        : "Unable to connect to the server."
+                }
+            ]);
+
+        } finally {
+
+            requestInProgress.current = false;
+            setIsTyping(false);
+
+        }
+    };
         return (
 
         <div className="h-full flex flex-col min-h-0">

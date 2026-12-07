@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 from app.main import app
 from app.core.config.settings import settings
-
+from app.core.session.session_manager import session_manager
 client = TestClient(app, raise_server_exceptions=False)
 
 valid_headers = {
@@ -126,7 +126,7 @@ with patch(
     response = client.post(
         "/chat/",
         json={
-            "session_id": "security-test-session",
+            "session_id": session_manager.create_session(),
             "message": "Hello"
         }
     )

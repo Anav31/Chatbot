@@ -10,8 +10,8 @@ class ChatRequest(BaseModel):
     )
 
     session_id: str = Field(
-        min_length=1,
-        max_length=128,
+        min_length=43,
+        max_length=43,
         pattern=r"^[a-zA-Z0-9_-]+$"
     )
 
