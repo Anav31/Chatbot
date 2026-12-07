@@ -10,17 +10,27 @@ class FAISSService:
 
     def create_index(self, embeddings):
 
-        embeddings = np.array(
-            embeddings
-        ).astype("float32")
+        embeddings = np.asarray(
+            embeddings,
+            dtype=np.float32
+        )
+
+        if (
+            embeddings.ndim != 2
+            or embeddings.shape[0] == 0
+            or embeddings.shape[1] == 0
+        ):
+            raise ValueError(
+                "Invalid or empty embeddings."
+            )
 
         dimension = embeddings.shape[1]
 
-        self.index = faiss.IndexFlatL2(
-            dimension
-        )
+        index = faiss.IndexFlatL2(dimension)
 
-        self.index.add(embeddings)
+        index.add(embeddings)
+
+        self.index = index
 
     def search(
         self,
@@ -28,11 +38,23 @@ class FAISSService:
         top_k=3
     ):
 
-        query_embedding = np.array(
-            [query_embedding]
-        ).astype("float32")
+        index = self.index
 
-        distances, indices = self.index.search(
+        if (
+            index is None
+            or index.ntotal == 0
+            or top_k <= 0
+        ):
+            return []
+
+        top_k = min(top_k, index.ntotal)
+
+        query_embedding = np.asarray(
+            [query_embedding],
+            dtype=np.float32
+        )
+
+        distances, indices = index.search(
             query_embedding,
             top_k
         )
@@ -41,13 +63,12 @@ class FAISSService:
 
         for i in range(top_k):
 
-            best_index = int(
-                indices[0][i]
-            )
+            best_index = int(indices[0][i])
 
-            distance = float(
-                distances[0][i]
-            )
+            if best_index < 0:
+                continue
+
+            distance = float(distances[0][i])
 
             results.append({
                 "index": best_index,

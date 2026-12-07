@@ -56,6 +56,26 @@ class Settings:
         if origin.strip()
     ]
 
+    LLM_CONNECT_TIMEOUT = int(
+        os.getenv("LLM_CONNECT_TIMEOUT", "5")
+    )
+
+    LLM_READ_TIMEOUT = int(
+        os.getenv("LLM_READ_TIMEOUT", "60")
+    )
+
+    LLM_MAX_TOKENS = int(
+        os.getenv("LLM_MAX_TOKENS", "256")
+    )
+
+    LLM_CONTEXT_WINDOW = int(
+        os.getenv("LLM_CONTEXT_WINDOW", "4096")
+    )
+
+    RAG_MAX_CONTEXT_CHARS = int(
+        os.getenv("RAG_MAX_CONTEXT_CHARS", "6000")
+    )
+
     MAX_REQUEST_SIZE = int(
         os.getenv("MAX_REQUEST_SIZE", "16384")
     )
@@ -70,6 +90,9 @@ class Settings:
 
     RATE_LIMIT_WINDOW = int(
         os.getenv("RATE_LIMIT_WINDOW", "60")
+    )
+    LLM_MAX_CONCURRENT_REQUESTS = int(
+        os.getenv("LLM_MAX_CONCURRENT_REQUESTS", "1")
     )
     LOG_LEVEL = os.getenv(
         "LOG_LEVEL", "INFO"
@@ -86,6 +109,22 @@ class Settings:
         }:
             raise RuntimeError(
                 "Invalid APP_ENV configuration."
+            )
+
+        if any(value <= 0 for value in (
+            self.LLM_CONNECT_TIMEOUT,
+            self.LLM_READ_TIMEOUT,
+            self.LLM_MAX_TOKENS,
+            self.LLM_CONTEXT_WINDOW,
+            self.RAG_MAX_CONTEXT_CHARS
+        )):
+            raise ValueError(
+                "LLM and RAG configuration values must be positive."
+            )
+
+        if self.LLM_MAX_TOKENS >= self.LLM_CONTEXT_WINDOW:
+            raise ValueError(
+                "LLM_MAX_TOKENS must be smaller than LLM_CONTEXT_WINDOW."
             )
 
         if not self.DATABASE_URL:
@@ -132,6 +171,11 @@ class Settings:
         ):
             raise RuntimeError(
                 "Debug mode is not permitted in production."
+            )
+
+        if self.LLM_MAX_CONCURRENT_REQUESTS <= 0:
+            raise ValueError(
+                "LLM_MAX_CONCURRENT_REQUESTS must be positive."
             )
 
         for origin in self.ALLOWED_ORIGINS:

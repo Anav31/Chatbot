@@ -4,6 +4,7 @@ from app.services.llm.ollama_service import (
 from app.core.security.privacy import (
     redact_personal_data
 )
+from app.core.config.settings import settings
 class RagService:
 
     @staticmethod
@@ -26,6 +27,9 @@ class RagService:
                 "Please contact a counselor for further guidance."
             )
         question = redact_personal_data(question)
+        context = context.strip()[
+            :settings.RAG_MAX_CONTEXT_CHARS
+        ]
         prompt = f"""
 You are a professional admission counselor of DOT-NET Institute.
 
