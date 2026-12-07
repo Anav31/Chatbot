@@ -13,7 +13,9 @@ load_dotenv(BASE_DIR / ".env", override=False)
 class Settings:
 
     # Application Configuration
-    APP_ENV = os.getenv("APP_ENV", "development")
+    APP_ENV = os.getenv(
+        "APP_ENV", "development"
+    ).strip().lower()
 
     DEBUG = os.getenv("DEBUG", "false").lower() == "true"
 
@@ -76,6 +78,16 @@ class Settings:
     # Configuration Validation
     def __init__(self):
 
+        if self.APP_ENV not in {
+            "development",
+            "testing",
+            "staging",
+            "production"
+        }:
+            raise RuntimeError(
+                "Invalid APP_ENV configuration."
+            )
+
         if not self.DATABASE_URL:
             raise RuntimeError(
                 "DATABASE_URL environment variable is missing."
@@ -115,7 +127,7 @@ class Settings:
             )
 
         if (
-            self.APP_ENV.lower() == "production"
+            self.APP_ENV in {"staging", "production"}
             and self.DEBUG
         ):
             raise RuntimeError(
@@ -141,7 +153,7 @@ class Settings:
                 )
 
             if (
-                self.APP_ENV.lower() == "production"
+                self.APP_ENV in {"staging", "production"}
                 and parsed.scheme != "https"
             ):
                 raise RuntimeError(
