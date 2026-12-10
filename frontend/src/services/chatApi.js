@@ -1,28 +1,73 @@
-import axios from "axios";
+import apiClient from "./apiClient";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const SESSION_PATTERN = /^[a-zA-Z0-9_-]{43}$/;
 
-export const createSession = async () => {
+export const MAX_MESSAGE_LENGTH = 2000;
 
-    const response = await axios.post(
-        `${API_BASE_URL}/chat/session`
+export const createSession = async (signal) => {
+
+    const response = await apiClient.post(
+        "/chat/session",
+        null,
+        { signal }
     );
 
-    return response.data.session_id;
+    const sessionId = response.data?.session_id;
+
+    if (
+        typeof sessionId !== "string" ||
+        !SESSION_PATTERN.test(sessionId)
+    ) {
+        throw new Error("Invalid session response.");
+    }
+
+    return sessionId;
 };
 
 export const sendMessage = async (
     sessionId,
-    message
+    message,
+    signal
 ) => {
 
-    const response = await axios.post(
-        `${API_BASE_URL}/chat/`,
+    if (
+        typeof sessionId !== "string" ||
+        !SESSION_PATTERN.test(sessionId)
+    ) {
+        throw new Error("Invalid session identifier.");
+    }
+
+    if (typeof message !== "string") {
+        throw new Error("Invalid message.");
+    }
+
+    const cleanMessage = message.trim();
+
+    if (
+        !cleanMessage ||
+        cleanMessage.length > MAX_MESSAGE_LENGTH
+    ) {
+        throw new Error("Invalid message length.");
+    }
+
+    const response = await apiClient.post(
+        "/chat/",
         {
             session_id: sessionId,
-            message: message
-        }
+            message: cleanMessage
+        },
+        { signal }
     );
 
-    return response.data;
+    const data = response.data;
+
+    if (
+        !data ||
+        typeof data.bot_response !== "string" ||
+        !data.bot_response.trim()
+    ) {
+        throw new Error("Invalid chatbot response.");
+    }
+
+    return data;
 };

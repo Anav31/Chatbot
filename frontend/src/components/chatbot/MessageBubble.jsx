@@ -2,95 +2,62 @@ import BotAvatar from "./BotAvatar";
 import UserAvatar from "./UserAvatar";
 
 function MessageBubble({
-
-    message,
-
     sender,
-
+    message,
     timestamp
-
 }) {
 
-    const isUser =
-        sender === "user";
+    const isUser = sender === "user";
 
     return (
 
-        <div
-            className={`
+        <div className={`
+            flex items-start gap-2.5
+            ${isUser ? "flex-row-reverse" : ""}
+        `}>
 
-                flex
-                gap-3
-                mb-2
+            {isUser ? <UserAvatar /> : <BotAvatar />}
 
-                ${
-                    isUser
-                        ? "justify-end"
-                        : "justify-start"
-                }
-            `}
-        >
+            <div className={`
+                flex min-w-0 max-w-[85%]
+                flex-col gap-1
+                ${isUser ? "items-end" : "items-start"}
+            `}>
 
-            {
-                !isUser &&
+                <div className={`
+                    min-w-0 max-w-full
+                    whitespace-pre-wrap
+                    wrap-anywhere
+                    rounded-2xl px-4 py-3
+                    text-sm leading-relaxed
 
-                <BotAvatar />
-            }
-
-            <div>
-
-                <div
-                    className={`
-
-                        max-w-[80%]
-                        rounded-xl
-                        px-4
-                        py-3
-                        shadow-md
-
-                        ${
-                            isUser
-
-                            ? "bg-blue-600 text-white"
-
-                            : "bg-white text-gray-800"
-                        }
-                    `}
-                >
+                    ${isUser
+                        ? "rounded-tr-sm bg-blue-600 text-white"
+                        : "rounded-tl-sm border border-slate-200 bg-white text-slate-700 shadow-sm"
+                    }
+                `}>
 
                     {message}
 
                 </div>
 
-                <div
-                    className={`
+                {timestamp && (
 
-                        text-xs
-                        mt-1
+                    <span className="
+                        px-1 text-[10px]
+                        text-slate-500
+                    ">
 
-                        ${
-                            isUser
+                        {timestamp}
 
-                            ? "text-right text-gray-400"
+                    </span>
 
-                            : "text-left text-gray-400"
-                        }
-                    `}
-                >
-
-                    {timestamp}
-
-                </div>
+                )}
 
             </div>
 
-            {
-                isUser &&
-
-                <UserAvatar />
-            }
-
         </div>
+
     );
 }
 

@@ -1,39 +1,50 @@
+import { useState, useRef } from "react";
+
+import ChatIcon from "./ChatIcon";
+
 import {
-    useState,
-    useRef
-} from "react";
+    MAX_MESSAGE_LENGTH
+} from "../../services/chatApi";
+
+import {
+    chatbotConfig
+} from "../../config/chatbotConfig";
 
 function ChatInput({
-
-    onSend
+    onSend,
+    disabled = false
 }) {
 
-    const [message, setMessage] =
-        useState("");
+    const [message, setMessage] = useState("");
 
-    const inputRef =
-        useRef(null);
+    const inputRef = useRef(null);
 
     const handleSend = () => {
 
-        if (
-            !message.trim()
-        ) return;
+        if (disabled || !message.trim()) return;
 
-        onSend(message);
+        const accepted = onSend(message.trim());
 
-        setMessage("");
+        if (accepted) {
 
-        inputRef
-            .current
-            ?.focus();
+            setMessage("");
+
+            inputRef.current?.focus();
+        }
     };
 
     return (
 
-        <div>
+        <div className="space-y-2">
 
-            <div className="flex gap-2">
+            <div className="
+                flex items-end gap-2
+                rounded-xl border
+                border-slate-200 bg-slate-50
+                p-2 focus-within:border-blue-400
+                focus-within:ring-2
+                focus-within:ring-blue-100
+            ">
 
                 <textarea
 
@@ -41,79 +52,95 @@ function ChatInput({
 
                     value={message}
 
-                    onChange={(e) =>
-                        setMessage(
-                            e.target.value
-                        )
+                    maxLength={MAX_MESSAGE_LENGTH}
+
+                    aria-label="Your message"
+
+                    onChange={(event) =>
+                        setMessage(event.target.value)
                     }
 
-                    onKeyDown={(e) => {
+                    onKeyDown={(event) => {
 
                         if (
-
-                            e.key === "Enter"
-
-                            &&
-
-                            !e.shiftKey
+                            event.key === "Enter" &&
+                            !event.shiftKey &&
+                            !event.nativeEvent.isComposing
                         ) {
 
-                            e.preventDefault();
+                            event.preventDefault();
 
                             handleSend();
                         }
                     }}
 
-                    placeholder="Type your message..."
+                    placeholder="Ask your question..."
 
                     rows={2}
 
                     className="
-                        flex-1
-                        border
-                        rounded-lg
-                        px-4
-                        py-2
-                        resize-none
+                        min-w-0 flex-1 resize-none
+                        bg-transparent px-2 py-2
+                        text-sm text-slate-800
+                        placeholder:text-slate-400
                         focus:outline-none
-                        focus:ring-2
-                        focus:ring-blue-500
                     "
                 />
 
                 <button
 
+                    type="button"
+
                     onClick={handleSend}
 
+                    disabled={
+                        disabled || !message.trim()
+                    }
+
+                    aria-label="Send message"
+
                     className="
-                        bg-blue-600
-                        text-white
-                        px-5
-                        rounded-lg
+                        flex h-11 w-11 shrink-0
+                        items-center justify-center
+                        rounded-xl bg-blue-600
+                        text-white transition-colors
                         hover:bg-blue-700
-                        transition
+                        disabled:cursor-not-allowed
+                        disabled:opacity-40
                     "
                 >
 
-                    Send
+                    <ChatIcon name="send" />
 
                 </button>
 
             </div>
 
-            <div
-                className="
-                    text-xs
-                    text-gray-400
-                    mt-2
-                "
-            >
+            <div className="
+                flex justify-between
+                gap-2 text-[10px]
+                text-slate-500
+            ">
 
-                Press Enter to send • Shift + Enter for new line
+                <span>Enter to send</span>
+
+                <span>
+                    {message.length}/{MAX_MESSAGE_LENGTH}
+                </span>
 
             </div>
 
+            <p className="
+                text-center text-[10px]
+                leading-relaxed text-slate-500
+            ">
+
+                {chatbotConfig.disclaimer}
+
+            </p>
+
         </div>
+
     );
 }
 

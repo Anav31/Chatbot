@@ -1,25 +1,20 @@
+import ChatIcon from "./ChatIcon";
+
 function BotAvatar() {
 
     return (
 
-        <div
-            className="
-                w-10
-                h-10
-                rounded-full
-                bg-blue-600
-                text-white
-                flex
-                items-center
-                justify-center
-                font-bold
-                shrink-0
-            "
-        >
+        <div className="
+            flex h-9 w-9 shrink-0
+            items-center justify-center
+            rounded-xl bg-blue-100
+            text-blue-700
+        ">
 
-            AI
+            <ChatIcon name="bot" />
 
         </div>
+
     );
 }
 

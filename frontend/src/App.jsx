@@ -1,35 +1,83 @@
-import ChatWidget from "./components/chatbot/ChatWidget";
+import {
+    BrowserRouter,
+    Routes,
+    Route,
+    Link
+} from "react-router-dom";
+
+import HomePage from "./pages/HomePage";
+import ChatbotPage from "./pages/ChatbotPage";
+
+function NotFoundPage() {
+
+    return (
+
+        <main className="
+            min-h-screen flex flex-col
+            items-center justify-center
+            bg-slate-50 px-6 text-center
+        ">
+
+            <p className="
+                text-6xl font-bold text-blue-600
+            ">
+                404
+            </p>
+
+            <h1 className="
+                mt-4 text-2xl font-bold text-slate-900
+            ">
+                Page not found
+            </h1>
+
+            <p className="mt-3 text-slate-600">
+                The page you requested does not exist.
+            </p>
+
+            <Link
+                to="/"
+                className="
+                    mt-6 rounded-xl bg-slate-900
+                    px-6 py-3 text-white
+                    hover:bg-blue-700
+                "
+            >
+                Return to homepage
+            </Link>
+
+        </main>
+
+    );
+}
 
 function App() {
 
     return (
 
-        <div className="min-h-screen bg-slate-100">
+        <BrowserRouter>
 
-            {/* Website Content */}
+            <Routes>
 
-            <div className="p-10">
+                <Route
+                    path="/"
+                    element={<HomePage />}
+                />
 
-                <h1 className="text-5xl font-bold">
+                <Route
+                    path="/chat"
+                    element={<ChatbotPage />}
+                />
 
-                    DOT-NET Institute
+                <Route
+                    path="*"
+                    element={<NotFoundPage />}
+                />
 
-                </h1>
+            </Routes>
 
-                <p className="mt-4 text-gray-600">
-
-                    Website Demo
-
-                </p>
-
-            </div>
-
-            <ChatWidget />
-
-        </div>
+        </BrowserRouter>
 
     );
-
 }
 
 export default App;
