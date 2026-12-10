@@ -118,6 +118,25 @@ class TestOllamaInference(unittest.TestCase):
             settings.LLM_CONTEXT_WINDOW
         )
 
+        self.assertEqual(
+            arguments["json"]["options"]["temperature"],
+            settings.LLM_TEMPERATURE
+        )
+
+        self.assertEqual(
+            arguments["json"]["keep_alive"],
+            settings.LLM_KEEP_ALIVE
+        )
+
+        self.assertEqual(
+            arguments["json"]["model"],
+            settings.LLM_MODEL
+        )
+
+        self.assertFalse(
+            arguments["json"]["stream"]
+        )
+
     @patch("app.services.llm.ollama_service.requests.post")
     def test_timeout_handling(self, mock_post):
         mock_post.side_effect = requests.exceptions.Timeout
@@ -196,6 +215,86 @@ class TestOllamaInference(unittest.TestCase):
         )
 
 
+    @patch("app.services.llm.ollama_service.requests.post")
+    def test_truncated_generation_rejection(self, mock_post):
+
+        mock_post.return_value = self.mock_response({
+            "response": "This is an incomplete answer",
+            "done": True,
+            "done_reason": "length"
+        })
+
+        self.assertEqual(
+            OllamaService.generate_response("Test"),
+            ""
+        )
+
+        # Verify that inference capacity is recovered.
+
+        mock_post.return_value = self.mock_response({
+            "response": "Complete answer",
+            "done": True,
+            "done_reason": "stop"
+        })
+
+        self.assertEqual(
+            OllamaService.generate_response("Test"),
+            "Complete answer"
+        )
+
+    @patch("app.services.llm.ollama_service.requests.post")
+    def test_incomplete_generation_rejection(self, mock_post):
+
+        mock_post.return_value = self.mock_response({
+            "response": "Partial answer",
+            "done": False
+        })
+
+        self.assertEqual(
+            OllamaService.generate_response("Test"),
+            ""
+        )
+
+    @patch("app.services.llm.ollama_service.requests.post")
+    def test_malformed_response_rejection(self, mock_post):
+
+        invalid_responses = [
+            None,
+            [],
+            "Invalid JSON structure",
+            {},
+            {"response": 123},
+            {"response": "   "}
+        ]
+
+        for data in invalid_responses:
+
+            with self.subTest(data=data):
+
+                mock_post.return_value = (
+                    self.mock_response(data)
+                )
+
+                self.assertEqual(
+                    OllamaService.generate_response("Test"),
+                    ""
+                )
+
+        response = Mock()
+
+        response.json.side_effect = ValueError(
+            "Invalid JSON"
+        )
+
+        mock_post.return_value = response
+
+        self.assertEqual(
+            OllamaService.generate_response("Test"),
+            ""
+        )
+
+
+
 class TestRAGService(unittest.TestCase):
 
     @patch.object(OllamaService, "generate_response")
@@ -251,6 +350,79 @@ class TestRAGService(unittest.TestCase):
         )
 
         self.assertEqual(len(result), 1000)
+
+
+    @patch.object(OllamaService, "generate_response")
+    def test_invalid_context_rejection(self, mock_generate):
+
+        for context in (None, 123, [], "", "   "):
+
+            with self.subTest(context=context):
+
+                result = RagService.generate_answer(
+                    question="Test question",
+                    context=context
+                )
+
+                self.assertEqual(
+                    result,
+                    RagService.FALLBACK_RESPONSE
+                )
+
+        mock_generate.assert_not_called()
+
+    @patch.object(OllamaService, "generate_response")
+    def test_invalid_generated_answer_fallback(
+        self,
+        mock_generate
+    ):
+
+        for answer in (None, 123, [], "", "   "):
+
+            with self.subTest(answer=answer):
+
+                mock_generate.return_value = answer
+
+                result = RagService.generate_answer(
+                    question="Test question",
+                    context="Relevant information. " * 20
+                )
+
+                self.assertEqual(
+                    result,
+                    RagService.FALLBACK_RESPONSE
+                )
+
+                self.assertFalse(
+                    RagService.is_valid_answer(result)
+                )
+
+    def test_rag_answer_classification(self):
+
+        invalid_answers = [
+            None,
+            123,
+            [],
+            "",
+            "   ",
+            RagService.FALLBACK_RESPONSE,
+            f"  {RagService.FALLBACK_RESPONSE}  "
+        ]
+
+        for answer in invalid_answers:
+
+            with self.subTest(answer=answer):
+
+                self.assertFalse(
+                    RagService.is_valid_answer(answer)
+                )
+
+        self.assertTrue(
+            RagService.is_valid_answer(
+                "A valid generated answer."
+            )
+        )
+
 
 
 if __name__ == "__main__":

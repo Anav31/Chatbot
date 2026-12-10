@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 from urllib.parse import urlsplit
-
+import re
 # Backend root directory
 BASE_DIR = Path(__file__).resolve().parents[3]
 
@@ -34,10 +34,8 @@ class Settings:
     )
 
     LLM_MODEL = os.getenv(
-        "LLM_MODEL",
-        "phi3:mini"
+        "LLM_MODEL", "qwen2.5:1.5b"
     )
-
     # Embedding Configuration
     EMBEDDING_MODEL = os.getenv(
         "EMBEDDING_MODEL",
@@ -65,8 +63,16 @@ class Settings:
     )
 
     LLM_MAX_TOKENS = int(
-        os.getenv("LLM_MAX_TOKENS", "256")
+        os.getenv("LLM_MAX_TOKENS", "128")
     )
+
+    LLM_TEMPERATURE = float(
+        os.getenv("LLM_TEMPERATURE", "0.1")
+    )
+
+    LLM_KEEP_ALIVE = os.getenv(
+        "LLM_KEEP_ALIVE", "30m"
+    ).strip()
 
     LLM_CONTEXT_WINDOW = int(
         os.getenv("LLM_CONTEXT_WINDOW", "4096")
@@ -125,6 +131,20 @@ class Settings:
         if self.LLM_MAX_TOKENS >= self.LLM_CONTEXT_WINDOW:
             raise ValueError(
                 "LLM_MAX_TOKENS must be smaller than LLM_CONTEXT_WINDOW."
+            )
+
+        if not 0.0 <= self.LLM_TEMPERATURE <= 1.0:
+            raise ValueError(
+                "LLM_TEMPERATURE must be between 0.0 and 1.0."
+            )
+
+        if not re.fullmatch(
+            r"(?:0|-1|[1-9]\d*[smh])",
+            self.LLM_KEEP_ALIVE
+        ):
+            raise ValueError(
+                "LLM_KEEP_ALIVE must be a valid duration, "
+                "such as 30m, 1h, 0 or -1."
             )
 
         if not self.DATABASE_URL:

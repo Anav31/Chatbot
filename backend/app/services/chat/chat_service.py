@@ -32,6 +32,14 @@ from app.database.schemas.lead_schema import InternalLeadCreateRequest
 import logging
 from app.core.session.session_manager import session_manager
 logger = logging.getLogger(__name__)
+
+from app.services.retrieval.intent_retrieval_service import (
+    IntentRetrievalService
+)
+from app.services.chat.response_router import (
+    ResponseRouter,
+    ResponseRoute
+)
 class ChatService:
 
     # LOAD PRODUCTION KB
@@ -41,6 +49,13 @@ class ChatService:
 
     knowledge_base = (
         loader.load_all_kb()
+    )
+
+    intent_retrieval = IntentRetrievalService(
+        knowledge_base
+    )
+    response_router = ResponseRouter(
+        intent_retrieval
     )
 
     logger.info(
@@ -113,133 +128,94 @@ class ChatService:
 
     @staticmethod
     def update_course_context(
-
         session_id: str,
-
         matched_item: dict
     ):
 
-        intent = (
-            matched_item.get(
-                "intent",
-                ""
-            )
+        intent = matched_item.get(
+            "intent",
+            ""
         )
 
-        course_mapping = {
+        course = (
+            ChatService.intent_retrieval
+            .get_course_from_intent(intent)
+        )
 
-            "pddm_overview":
-                "PDDM + AI",
-
-            "adca_overview":
-                "ADCA + AI",
-
-            "cbc_overview":
-                "CBC + AI",
-
-            "cdtp_overview":
-                "CDTP + AI",
-
-            "dca_overview":
-                "DCA + AI",
-
-            "graphic_designing_overview":
-                "Graphic Designing"
-        }
-
-        if intent in (
-            course_mapping
-        ):
+        if course:
 
             ChatService.session_courses[
                 session_id
-            ] = (
-
-                course_mapping[
-                    intent
-                ]
-            )
-
+            ] = course
 
     @staticmethod
-    def is_course_followup(
-        message: str
-    ):
-
-        keywords = [
-
-            "benefits",
-
-            "placements",
-
-            "placement",
-
-            "placement opportunities",
-
-            "jobs",
-
-            "job opportunities",
-
-            "career opportunities",
-
-            "career",
-
-            "fees",
-
-            "fee",
-
-            "duration",
-
-            "eligibility",
-
-            "certification",
-
-            "internship",
-
-            "internships"
-        ]
-
-        message = (
-            message
-            .lower()
-            .strip()
-        )
-
-        return any(
-
-            keyword in message
-
-            for keyword in keywords
-        )
-    @staticmethod
-    def enhance_course_query(
-
+    def apply_course_context_transition(
         session_id: str,
-
-        message: str
+        message: str,
+        decision
     ):
 
-        course = (
+        explicit_courses = (
+            ChatService.intent_retrieval
+            .detect_courses(message)
+        )
 
-            ChatService
-            .session_courses
-            .get(
-                session_id
+        # Counselor requests retain their existing
+        # lead collection behavior.
+
+        if decision.route == ResponseRoute.ESCALATION:
+            return
+
+        # Multiple courses or personalized guidance
+        # invalidate a single active course.
+
+        if (
+            len(explicit_courses) > 1
+            or decision.route in {
+                ResponseRoute.KB_COMPARISON,
+                ResponseRoute.CAREER_GUIDANCE
+            }
+            or decision.reason == "comparison_courses_missing"
+        ):
+
+            ChatService.session_courses.pop(
+                session_id,
+                None
             )
-        )
 
-        if not course:
+            ChatService.session_contexts.pop(
+                session_id,
+                None
+            )
 
-            return message
+            return
 
-        enhanced_query = (
+        # An explicitly requested course takes priority
+        # over the previously active course.
 
-            f"{message} "
-            f"of "
-            f"{course}"
-        )
+        if len(explicit_courses) == 1:
 
-        return enhanced_query
+            new_course = explicit_courses[0]
+
+            previous_course = (
+                ChatService.session_courses.get(
+                    session_id
+                )
+            )
+
+            if new_course != previous_course:
+
+                # Prevent reuse of the previous
+                # course's answer as conversation context.
+
+                ChatService.session_contexts.pop(
+                    session_id,
+                    None
+                )
+
+            ChatService.session_courses[
+                session_id
+            ] = new_course
 
     @staticmethod
     def is_valid_phone(
@@ -655,160 +631,7 @@ class ChatService:
             "Feel free to return anytime "
             "if you need assistance."
         )
-    
-    @staticmethod
-    def is_follow_up_question(
-        message: str
-    ):
 
-        follow_up_phrases = [
-
-            "more details",
-
-            "tell me more",
-
-            "tell me more about it",
-
-            "tell me more about",
-
-            "can you tell me more",
-
-            "can you tell me more about it",
-
-            "more information",
-
-            "additional information",
-
-            "additional details",
-
-            "explain",
-
-            "explain more",
-
-            "elaborate",
-
-            "can you elaborate",
-
-            "what about fees",
-
-            "what about placements",
-
-            "what about eligibility",
-
-            "what about duration",
-
-            "what about certification",
-
-            "what about internships",
-
-            "what about jobs",
-
-            "what about it",
-
-            "fees",
-
-            "placements",
-
-            "duration",
-
-            "eligibility",
-
-            "certification",
-
-            "internship",
-
-            "jobs",
-
-            "can you tell more",
-
-            "tell more",
-
-            "more about it",
-
-            "more about",
-
-            "i need more information",
-
-            "i am not convinced",
-
-            "convince me",
-
-            "why should i choose this course",
-
-            "why should i choose this",
-
-            "why should i choose it",
-
-            "is it worth it",
-
-            "convince me",
-
-            "more details",
-
-            "more information",
-
-            "additional information",
-
-            "what else",
-
-            "what makes it different",
-
-            "can you explain further"
-
-        ]
-
-        message = (
-            message
-            .lower()
-            .strip()
-        )
-
-        return any(
-
-            phrase in message
-
-            for phrase in follow_up_phrases
-        )
-        
-    @staticmethod
-    def enhance_with_context(
-
-        session_id: str,
-
-        message: str
-    ):
-
-        context = (
-            ChatService
-            .session_contexts
-            .get(
-                session_id
-            )
-        )
-
-        if not context:
-
-            return message
-
-        last_intent = (
-            context.get(
-                "last_intent"
-            )
-        )
-
-        if not last_intent:
-
-            return message
-
-        enhanced_message = (
-
-            f"{message} "
-            f"related to "
-            f"{last_intent}"
-        )
-
-        return enhanced_message
-        
     @staticmethod
     def detect_gratitude_intent(
         message: str
@@ -1015,64 +838,356 @@ class ChatService:
                 type(error).__name__
             )
             
+
     @staticmethod
-    def requires_rag_response(
-        message: str
+    def generate_direct_kb_response(
+        message: str,
+        session_id: str,
+        matched_item: dict
     ):
 
-        message = message.lower()
+        ChatService.update_session_context(
 
-        rag_keywords = [
+            session_id,
 
-            "help me",
+            matched_item,
 
-            "career",
+            message
+        )
 
-            "future",
+        ChatService.update_course_context(
 
-            "opportunity",
+            session_id,
 
-            "opportunities",
+            matched_item
+        )
 
-            "become",
+        response = {
 
-            "compare",
+            "success": True,
 
-            "difference",
+            "response_type": "kb_answer",
 
-            "benefit",
+            "intent": matched_item.get(
+                "intent", "unknown"
+            ),
 
-            "advantages",
+            "user_message": message,
 
-            "suitable",
+            "bot_response": matched_item["answer"],
 
-            "best course",
+            "source": "knowledge_base",
 
-            "which course",
+            "retrieval_method": "intent_matching",
 
-            "recommend",
+            "escalation_required": False
+        }
 
-            "job role",
+        ChatService.save_chat_history(
+            message,
+            response
+        )
 
-            "career path",
+        return response
 
-            "how will",
+    @staticmethod
+    def generate_routed_response(
+        message: str,
+        response_type: str,
+        bot_response: str,
+        source: str,
+        success: bool = True
+    ):
 
-            "can i",
+        response = {
+            "success": success,
+            "response_type": response_type,
+            "user_message": message,
+            "bot_response": bot_response,
+            "source": source,
+            "escalation_required": False
+        }
 
-            "should i",
-            
-            "more details",
-            "tell me more",
-            "explain",
-            "elaborate"
-        ]
+        ChatService.save_chat_history(
+            message,
+            response
+        )
 
-        return any(
+        return response
 
-            keyword in message
+    @staticmethod
+    def generate_multi_kb_response(
+        message: str,
+        decision
+    ):
 
-            for keyword in rag_keywords
+        result = (
+            ChatService.intent_retrieval.retrieve_multiple(
+                courses=decision.courses,
+                information_types=decision.information_types
+            )
+        )
+
+        matched_items = result["matched_items"]
+        missing_items = result["missing_items"]
+
+        response_parts = []
+
+        if decision.route == ResponseRoute.KB_COMPARISON:
+
+            response_parts.append(
+                "Here is the available information "
+                "for the courses you requested:"
+            )
+
+        else:
+
+            response_parts.append(
+                "Here is the requested course information:"
+            )
+
+        for item in matched_items:
+
+            course = (
+                item["course"]
+                .replace("_", " ")
+                .upper()
+            )
+
+            information_type = (
+                item["information_type"]
+                .replace("_", " ")
+                .title()
+            )
+
+            response_parts.append(
+                f"{course} - {information_type}\n"
+                f"{item['answer']}"
+            )
+
+        if missing_items:
+
+            missing_details = []
+
+            for item in missing_items:
+
+                course = (
+                    item["course"]
+                    .replace("_", " ")
+                    .upper()
+                )
+
+                information_type = (
+                    item["information_type"]
+                    .replace("_", " ")
+                )
+
+                missing_details.append(
+                    f"- {course}: {information_type}"
+                )
+
+            response_parts.append(
+                "The following information is not "
+                "available in our current knowledge base:\n"
+                + "\n".join(missing_details)
+            )
+
+        if not matched_items:
+
+            response_parts.append(
+                "You may contact an admission counselor "
+                "for further information."
+            )
+
+        return ChatService.generate_routed_response(
+            message=message,
+            response_type="kb_answer" if matched_items else "fallback",
+            bot_response="\n\n".join(response_parts),
+            source="knowledge_base",
+            success=bool(matched_items)
+        )
+
+    @staticmethod
+    def generate_contextual_rag_response(
+        message: str,
+        decision
+    ):
+
+        context_parts = []
+        seen_intents = set()
+
+        for item in decision.context_items:
+
+            intent = item.get("intent", "")
+
+            indexed_item = (
+                ChatService.intent_retrieval.get_intent(
+                    intent
+                )
+            )
+
+            if not indexed_item:
+                continue
+
+            matched_course = (
+                ChatService.intent_retrieval
+                .get_course_from_intent(intent)
+            )
+
+            if matched_course not in decision.courses:
+                continue
+
+            if intent in seen_intents:
+                continue
+
+            seen_intents.add(intent)
+
+            context_parts.append(
+                f"Intent: {intent}\n"
+                f"Answer: {indexed_item['answer']}"
+            )
+
+        if not context_parts:
+
+            return ChatService.generate_routed_response(
+                message=message,
+                response_type="fallback",
+                bot_response=(
+                    "I could not find sufficient "
+                    "course-specific information "
+                    "to answer your question."
+                ),
+                source="fallback_system",
+                success=False
+            )
+
+        course_name = (
+            decision.courses[0]
+            .replace("_", " ")
+            .upper()
+        )
+
+        context = "\n\n".join(context_parts)
+
+        rag_answer = RagService.generate_answer(
+            question=(
+                f"Course under discussion: {course_name}\n"
+                f"Student question: {message}"
+            ),
+            context=context
+        )
+
+        if not RagService.is_valid_answer(rag_answer):
+
+            return ChatService.generate_routed_response(
+                message=message,
+                response_type="fallback",
+                bot_response=RagService.FALLBACK_RESPONSE,
+                source="fallback_system",
+                success=False
+            )
+
+        return ChatService.generate_routed_response(
+            message=message,
+            response_type="rag_answer",
+            bot_response=rag_answer,
+            source="rag_system"
+        )
+
+    @staticmethod
+    def filter_semantic_results(
+        search_results,
+        decision
+    ):
+
+        filtered_results = []
+
+        allowed_intents = set()
+
+        # Restrict known factual attributes to their
+        # corresponding course-specific KB entries.
+
+        if decision.courses and decision.information_types:
+
+            for course in decision.courses:
+
+                for information_type in (
+                    decision.information_types
+                ):
+
+                    item = (
+                        ChatService.intent_retrieval
+                        .get_course_information(
+                            course,
+                            information_type
+                        )
+                    )
+
+                    if item:
+                        allowed_intents.add(
+                            item["intent"]
+                        )
+
+            if not allowed_intents:
+                return []
+
+        for result in search_results:
+
+            if (
+                result["distance"]
+                > ChatService.MEDIUM_CONFIDENCE
+            ):
+                continue
+
+            index = result["index"]
+
+            if not 0 <= index < len(
+                ChatService.knowledge_base
+            ):
+                continue
+
+            intent = (
+                ChatService.knowledge_base[index]
+                .get("intent", "")
+            )
+
+            if not ChatService.intent_retrieval.get_intent(
+                intent
+            ):
+                continue
+
+            matched_course = (
+                ChatService.intent_retrieval
+                .get_course_from_intent(intent)
+            )
+
+            # Do not accept course-specific semantic
+            # results without an authorized course.
+
+            if matched_course and not decision.courses:
+                continue
+
+            # Prevent cross-course retrieval.
+
+            if (
+                decision.courses
+                and matched_course not in decision.courses
+            ):
+                continue
+
+            # Restrict known factual attributes.
+
+            if (
+                allowed_intents
+                and intent not in allowed_intents
+            ):
+                continue
+
+            filtered_results.append(result)
+
+        return sorted(
+            filtered_results,
+            key=lambda result: result["distance"]
         )
 
     @staticmethod
@@ -1080,7 +1195,7 @@ class ChatService:
         message: str,
         session_id: str
     ):
-        
+
         if (
             ChatService
             .detect_greeting_intent(
@@ -1111,7 +1226,7 @@ class ChatService:
             )
 
             return response
-        
+
         if (
             ChatService
             .detect_gratitude_intent(
@@ -1194,86 +1309,36 @@ class ChatService:
             )
 
             return response
-        
-        # D5.7 CONTEXT-AWARE FOLLOW UPS
 
-        if (
-            ChatService
-            .is_follow_up_question(
-                message
-            )
-        ):
+        # INTELLIGENT RESPONSE ROUTING
 
-            context = (
-                ChatService
-                .session_contexts
-                .get(
-                    session_id
-                )
-            )
-
-            if context:
-
-                rag_answer = (
-                    RagService
-                    .generate_answer(
-
-                        question=message,
-
-                        context=context.get(
-                            "last_answer",
-                            ""
-                        )
-                    )
-                )
-
-                response = {
-
-                    "success": True,
-
-                    "response_type":
-                        "context_rag_answer",
-
-                    "user_message":
-                        message,
-
-                    "bot_response":
-                        rag_answer,
-
-                    "source":
-                        "conversation_memory"
-                }
-
-                ChatService.save_chat_history(
-                    message,
-                    response
-                )
-
-                return response
-            
-        if (
-            ChatService
-            .is_course_followup(
-                message
-            )
-        ):
-
-            message = (
-                ChatService
-                .enhance_course_query(
-
-                    session_id,
-
-                    message
-                )
-            )
-
-        # GENERATE QUERY EMBEDDING
-        query_embedding = (
-            EmbeddingService.generate_embedding(
-                message
+        decision = ChatService.response_router.classify(
+            message=message,
+            active_course=ChatService.session_courses.get(
+                session_id
             )
         )
+
+        ChatService.apply_course_context_transition(
+            session_id=session_id,
+            message=message,
+            decision=decision
+        )
+
+        logger.info(
+            "Response routing | route=%s | reason=%s",
+            decision.route.value,
+            decision.reason
+        )
+
+        if decision.route == ResponseRoute.DIRECT_KB:
+
+            return ChatService.generate_direct_kb_response(
+                message,
+                session_id,
+                decision.matched_item
+            )
+
 
         if (
 
@@ -1283,9 +1348,7 @@ class ChatService:
 
             and
 
-            ChatService.detect_escalation_intent(
-                message
-            )
+            decision.route == ResponseRoute.ESCALATION
         ):
 
             completed_lead = (
@@ -1328,9 +1391,7 @@ class ChatService:
             return response
 
         # D6.2 ESCALATION INTENT DETECTION
-        if ChatService.detect_escalation_intent(
-        message
-        ):
+        if decision.route == ResponseRoute.ESCALATION:
 
             escalation_type = (
                 ChatService.classify_escalation_intent(
@@ -1342,7 +1403,7 @@ class ChatService:
             ] = {
 
                 "state":
-                      "awaiting_name"
+                    "awaiting_name"
             }
 
             response_map = {
@@ -1392,357 +1453,200 @@ class ChatService:
 
             return response
 
-        # SEARCH FAISS
-        search_results = (
-            ChatService.faiss_service.search(
-                query_embedding,
-                top_k=3
+
+        if decision.route == ResponseRoute.CLARIFICATION:
+
+            return ChatService.generate_routed_response(
+                message=message,
+                response_type="clarification",
+                bot_response=decision.response,
+                source="response_router"
+            )
+
+        if decision.route == ResponseRoute.CAREER_GUIDANCE:
+
+            return ChatService.generate_routed_response(
+                message=message,
+                response_type="career_guidance",
+                bot_response=decision.response,
+                source="response_router"
+            )
+
+        if decision.route in {
+            ResponseRoute.KB_COMPARISON,
+            ResponseRoute.MULTI_INTENT_KB
+        }:
+
+            return ChatService.generate_multi_kb_response(
+                message,
+                decision
+            )
+
+        if decision.route == ResponseRoute.FALLBACK:
+
+            return ChatService.generate_routed_response(
+                message=message,
+                response_type="fallback",
+                bot_response=decision.response,
+                source="response_router",
+                success=False
+            )
+                
+        # Router-authorized contextual synthesis.
+
+        if (
+            decision.route == ResponseRoute.CONTROLLED_RAG
+            and decision.context_items
+        ):
+
+            return (
+                ChatService.generate_contextual_rag_response(
+                    message=message,
+                    decision=decision
+                )
+            )
+
+        # Semantic retrieval uses the original query.
+        # Never append an unapproved session course.
+
+        retrieval_query = message
+
+        # GENERATE QUERY EMBEDDING
+        query_embedding = (
+            EmbeddingService.generate_embedding(
+                retrieval_query
             )
         )
 
-        # NO RESULTS
-        if not search_results:
+        # SEARCH FAISS
+        search_results = ChatService.faiss_service.search(
+            query_embedding, top_k=3
+        )
+        relevant_results = ChatService.filter_semantic_results(
+            search_results, decision
+        )
+
+        if not relevant_results:
+            return ChatService.generate_routed_response(
+                message=message,
+                response_type="soft_fallback",
+                bot_response=(
+                    "I could not find sufficiently relevant information "
+                    "to answer your question.\n\n"
+                    "Please rephrase your question or specify "
+                    "the course you are interested in."
+                ),
+                source="fallback_system",
+                success=False
+            )
+
+        best_result = relevant_results[0]
+        distance = best_result["distance"]
+        matched_item = ChatService.knowledge_base[best_result["index"]]
+        confidence = round(1 / (1 + distance), 4)
+
+        if (
+            decision.route == ResponseRoute.CONTROLLED_RAG
+            and distance <= ChatService.HIGH_CONFIDENCE
+        ):
+            context = "\n\n".join(
+                f"Intent: {ChatService.knowledge_base[result['index']]['intent']}\n"
+                f"Answer: {ChatService.knowledge_base[result['index']]['answer']}"
+                for result in relevant_results
+                if result["distance"] <= ChatService.HIGH_CONFIDENCE
+            )
+            rag_answer = RagService.generate_answer(
+                question=message, context=context
+            )
+
+            if not RagService.is_valid_answer(rag_answer):
+
+                return ChatService.generate_routed_response(
+                    message=message,
+                    response_type="fallback",
+                    bot_response=RagService.FALLBACK_RESPONSE,
+                    source="fallback_system",
+                    success=False
+                )
 
             response = {
-
-                "success": False,
-
-                "response_type":
-                    "fallback",
-
-                "bot_response": (
-                    "I could not understand "
-                    "your question."
-                ),
-
-                "source":
-                    "fallback_system"
+                "success": True,
+                "response_type": "rag_answer",
+                "confidence": confidence,
+                "distance": round(distance, 4),
+                "user_message": message,
+                "bot_response": rag_answer,
+                "source": "rag_system",
+                "escalation_required": False
             }
-
-            ChatService.save_chat_history(
-                message,
-                response
-            )
-
-            return response
-
-        # BEST RESULT
-        best_result = search_results[0]
-
-        best_match_index = (
-            best_result["index"]
-        )
-
-        distance = (
-            best_result["distance"]
-        )
-
-        matched_item = (
-            ChatService.knowledge_base[
-                best_match_index
-            ]
-        )
-
-        confidence = round(
-            1 / (1 + distance),
-            4
-        )
-
-        # HIGH CONFIDENCE
-        if distance <= (
-            ChatService.HIGH_CONFIDENCE
+        elif (
+            decision.route == ResponseRoute.SEMANTIC_RETRIEVAL
+            and distance <= ChatService.HIGH_CONFIDENCE
         ):
-            ChatService.update_session_context(
-
-                    session_id,
-
-                    matched_item,
-
-                    message
-                )
-
-            ChatService.update_course_context(
-
-                session_id,
-
-                matched_item
+            response = {
+                "success": True,
+                "response_type": "kb_answer",
+                "confidence": confidence,
+                "distance": round(distance, 4),
+                "intent": matched_item["intent"],
+                "user_message": message,
+                "bot_response": matched_item["answer"],
+                "source": "knowledge_base",
+                "retrieval_method": "semantic_matching",
+                "escalation_required": False
+            }
+        else:
+            return ChatService.generate_routed_response(
+                message=message,
+                response_type="clarification",
+                bot_response=(
+                    "I need a little more information to answer your "
+                    "question accurately.\n\n"
+                    "Could you please make your question more specific?"
+                ),
+                source="response_router"
             )
-            if (
-                ChatService
-                .requires_rag_response(
-                    message
+
+        if response["response_type"] == "kb_answer":
+
+            matched_course = (
+                ChatService.intent_retrieval
+                .get_course_from_intent(
+                    matched_item.get("intent", "")
                 )
+            )
+
+            active_course = (
+                ChatService.session_courses.get(
+                    session_id
+                )
+            )
+
+            # Semantic retrieval must not silently
+            # replace an explicitly selected course.
+
+            if (
+                matched_course
+                and active_course
+                and matched_course != active_course
             ):
 
-                context_items = []
-
-                for result in search_results:
-
-                    index = result["index"]
-
-                    item = (
-                        ChatService
-                        .knowledge_base[
-                            index
-                        ]
-                    )
-
-                    context_items.append(
-
-                        f"Intent: {item.get('intent', '')}\n"
-                        f"Answer: {item.get('answer', '')}"
-                    )
-
-                context = "\n\n".join(
-                    context_items
+                return ChatService.generate_routed_response(
+                    message=message,
+                    response_type="clarification",
+                    bot_response=(
+                        "Could you please specify which "
+                        "course you are asking about so "
+                        "I can provide accurate information?"
+                    ),
+                    source="response_router"
                 )
 
-                rag_answer = (
-                    RagService
-                    .generate_answer(
-
-                        question=message,
-
-                        context=context
-                    )
-                )
-                
-                response = {
-
-                    "success": True,
-
-                    "response_type":
-                        "rag_answer",
-
-                    "confidence":
-                        confidence,
-
-                    "distance":
-                        round(
-                            distance,
-                            4
-                        ),
-
-                    "user_message":
-                        message,
-
-                    "bot_response":
-                        rag_answer,
-
-                    "source":
-                        "rag_system",
-
-                    "escalation_required":
-                        False
-                }
-
-            else:
-
-                response = {
-
-                    "success": True,
-
-                    "response_type":
-                        "kb_answer",
-
-                    "confidence":
-                        confidence,
-
-                    "distance":
-                        round(
-                            distance,
-                            4
-                        ),
-
-                    "intent":
-                        matched_item.get(
-                            "intent",
-                            "unknown"
-                        ),
-
-                    "user_message":
-                        message,
-
-                    "bot_response":
-                        matched_item[
-                            "answer"
-                        ],
-
-                    "source":
-                        "knowledge_base",
-
-                    "escalation_required":
-                        False
-                }
-
-        elif distance <= (
-            ChatService.MEDIUM_CONFIDENCE
-        ):
-
-            context_items = []
-
-            for result in search_results:
-
-                index = result["index"]
-
-                item = (
-                    ChatService
-                    .knowledge_base[
-                        index
-                    ]
-                )
-
-                context_items.append(
-
-                    f"Intent: {item.get('intent', '')}\n"
-                    f"Answer: {item.get('answer', '')}"
-                )
-
-            context = "\n\n".join(
-                context_items
-            )
-
-            rag_answer = (
-                RagService
-                .generate_answer(
-
-                    question=message,
-
-                    context=context
-                )
-            )
             ChatService.update_session_context(
-
                 session_id,
-
                 matched_item,
-
                 message
             )
 
-            ChatService.update_course_context(
-
-                session_id,
-
-                matched_item
-            )
-
-            response = {
-
-                "success": True,
-
-                "response_type":
-                    "rag_answer",
-
-                "confidence":
-                    confidence,
-
-                "distance":
-                    round(
-                        distance,
-                        4
-                    ),
-
-                "user_message":
-                    message,
-
-                "bot_response":
-                    rag_answer,
-
-                "source":
-                    "rag_system",
-
-                "escalation_required":
-                    False
-            }
-
-        elif distance <= (
-            ChatService.LOW_CONFIDENCE
-        ):
-            '''ChatService.lead_collection_sessions[
-                session_id
-            ] = {
-
-                "state":
-                    "awaiting_name"
-            }'''
-
-            response = {
-
-                "success": False,
-
-                "response_type":
-                    "soft_fallback",
-
-                "confidence":
-                    confidence,
-
-                "distance":
-                    round(
-                        distance,
-                        4
-                    ),
-
-                "user_message":
-                    message,
-
-                "bot_response":
-                    ChatService.generate_escalation_response(),
-
-                "source":
-                    "fallback_system",
-
-                "escalation_required":
-                    True,
-
-                "recommended_action":
-                    "connect_counselor"
-            }
-
-        else:
-            
-            response = {
-
-                "success": False,
-
-                "response_type":
-                    "hard_fallback",
-
-                "confidence":
-                    confidence,
-
-                "distance":
-                    round(
-                        distance,
-                        4
-                    ),
-
-                "user_message":
-                    message,
-
-                "bot_response":
-                    (
-                        "This query appears unrelated "
-                        "to DOT-NET Institute services.\n\n"
-                        "If you were trying to ask about "
-                        "our courses, admissions, placements, "
-                        "or career guidance, please contact "
-                        "our counselor for assistance."
-                    ),
-
-                "source":
-                    "fallback_system",
-
-                "escalation_required":
-                    True,
-
-                "recommended_action":
-                    "connect_counselor"
-            }
-
-        ChatService.save_chat_history(
-            message,
-            response
-        )
-
+        ChatService.save_chat_history(message, response)
         return response
