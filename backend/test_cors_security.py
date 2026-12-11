@@ -110,9 +110,10 @@ print("\n--- Credential and Cache Configuration ---")
 response = preflight(ALLOWED_ORIGIN, "POST")
 
 check(
-    "Credentialed CORS disabled",
-    "access-control-allow-credentials"
-    not in response.headers
+    "Credentialed CORS enabled",
+    response.headers.get(
+        "access-control-allow-credentials"
+    ) == "true"
 )
 
 check(
@@ -125,6 +126,16 @@ print("\n--- Settings Validation ---")
 
 
 def configuration_rejected(**overrides):
+
+    if (
+        "ALLOWED_ORIGINS" in overrides
+        and "ADMIN_ALLOWED_ORIGINS" not in overrides
+    ):
+
+        overrides["ADMIN_ALLOWED_ORIGINS"] = (
+            overrides["ALLOWED_ORIGINS"].copy()
+        )
+
     with patch.multiple(Settings, **overrides):
         try:
             Settings()
@@ -168,7 +179,9 @@ check(
 with patch.multiple(
     Settings,
     APP_ENV="production",
-    ALLOWED_ORIGINS=["https://example.com"]
+    DEBUG=False,
+    ALLOWED_ORIGINS=["https://example.com"],
+    ADMIN_ALLOWED_ORIGINS=["https://example.com"]
 ):
     try:
         Settings()
@@ -179,6 +192,23 @@ with patch.multiple(
 check(
     "Production HTTPS origin accepted",
     valid_https
+)
+
+check(
+    "Empty administrator origins rejected",
+    configuration_rejected(
+        ADMIN_ALLOWED_ORIGINS=[]
+    )
+)
+
+check(
+    "Administrator origins outside public origins rejected",
+    configuration_rejected(
+        ALLOWED_ORIGINS=["https://example.com"],
+        ADMIN_ALLOWED_ORIGINS=[
+            "https://unauthorized.example.com"
+        ]
+    )
 )
 
 check(

@@ -2,11 +2,42 @@ import {
     BrowserRouter,
     Routes,
     Route,
-    Link
+    Link,
+    Outlet
 } from "react-router-dom";
+
+
+// ==========================================
+// Public Pages
+// ==========================================
 
 import HomePage from "./pages/HomePage";
 import ChatbotPage from "./pages/ChatbotPage";
+
+
+// ==========================================
+// Administrator Pages
+// ==========================================
+
+import AdminLoginPage from "./pages/AdminLoginPage";
+import AdminDashboard from "./pages/AdminDashboard";
+
+
+// ==========================================
+// Administrator Authentication
+// ==========================================
+
+import ProtectedAdminRoute from
+    "./components/auth/ProtectedAdminRoute";
+
+import {
+    AdminAuthProvider
+} from "./context/AdminAuthContext";
+
+
+// ==========================================
+// Not Found Page
+// ==========================================
 
 function NotFoundPage() {
 
@@ -48,7 +79,32 @@ function NotFoundPage() {
         </main>
 
     );
+
 }
+
+
+// ==========================================
+// Administrator Authentication Layout
+// ==========================================
+
+function AdminAuthLayout() {
+
+    return (
+
+        <AdminAuthProvider>
+
+            <Outlet />
+
+        </AdminAuthProvider>
+
+    );
+
+}
+
+
+// ==========================================
+// Application Routing
+// ==========================================
 
 function App() {
 
@@ -58,15 +114,54 @@ function App() {
 
             <Routes>
 
+                {/* Public Website */}
+
                 <Route
                     path="/"
                     element={<HomePage />}
                 />
 
+
+                {/* Public Chatbot */}
+
                 <Route
                     path="/chat"
                     element={<ChatbotPage />}
                 />
+
+
+                {/* Administrator Routes */}
+
+                <Route
+                    path="/admin"
+                    element={<AdminAuthLayout />}
+                >
+
+                    {/* Administrator Login */}
+
+                    <Route
+                        path="login"
+                        element={<AdminLoginPage />}
+                    />
+
+
+                    {/* Protected Administrator Routes */}
+
+                    <Route
+                        element={<ProtectedAdminRoute />}
+                    >
+
+                        <Route
+                            index
+                            element={<AdminDashboard />}
+                        />
+
+                    </Route>
+
+                </Route>
+
+
+                {/* Invalid Routes */}
 
                 <Route
                     path="*"
@@ -78,6 +173,8 @@ function App() {
         </BrowserRouter>
 
     );
+
 }
+
 
 export default App;

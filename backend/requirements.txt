@@ -67,3 +67,5 @@ urllib3==2.8.0
 uvicorn==0.47.0
 SQLAlchemy==2.1.10
 psycopg[binary]==3.3.9
+argon2-cffi==25.1.0
+argon2-cffi-bindings==26.2.0

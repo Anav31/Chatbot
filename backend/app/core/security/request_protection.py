@@ -78,7 +78,8 @@ class RequestProtectionMiddleware:
             limits = {
                 "/chat": settings.CHAT_RATE_LIMIT,
                 "/chat/session": settings.LEAD_RATE_LIMIT,
-                "/leads": settings.LEAD_RATE_LIMIT
+                "/leads": settings.LEAD_RATE_LIMIT,
+                "/admin/auth/login": settings.ADMIN_LOGIN_RATE_LIMIT
             }
 
             if path in limits:

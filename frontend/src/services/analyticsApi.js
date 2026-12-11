@@ -1,70 +1,142 @@
-import axios from "axios";
+import adminApiClient from "./adminApiClient";
 
-const API = axios.create({
+// ==========================================
+// Administrator Analytics API Service
+// ==========================================
 
-    baseURL: import.meta.env.VITE_API_BASE_URL
+// ==========================================
+// Dashboard Overview
+// ==========================================
 
-});
+export const getOverview = async (signal) => {
 
-export const getOverview = async () => {
+    const response = await adminApiClient.get(
 
-    const response = await API.get(
-        "/analytics/overview"
+        "/analytics/overview",
+
+        {
+            signal
+        }
+
     );
 
     return response.data;
+
 };
 
-export const getCourseStats = async () => {
+// ==========================================
+// Course Analytics
+// ==========================================
 
-    const response = await API.get(
-        "/analytics/course-stats"
+export const getCourseStats = async (signal) => {
+
+    const response = await adminApiClient.get(
+
+        "/analytics/course-stats",
+
+        {
+            signal
+        }
+
     );
 
     return response.data;
+
 };
 
-export const getEscalationStats = async () => {
+// ==========================================
+// Escalation Analytics
+// ==========================================
 
-    const response = await API.get(
-        "/analytics/escalation-stats"
+export const getEscalationStats = async (signal) => {
+
+    const response = await adminApiClient.get(
+
+        "/analytics/escalation-stats",
+
+        {
+            signal
+        }
+
     );
 
     return response.data;
+
 };
 
-export const getChatStats = async () => {
+// ==========================================
+// Chat Analytics
+// ==========================================
 
-    const response = await API.get(
-        "/analytics/chat-stats"
+export const getChatStats = async (signal) => {
+
+    const response = await adminApiClient.get(
+
+        "/analytics/chat-stats",
+
+        {
+            signal
+        }
+
     );
 
     return response.data;
+
 };
 
-export const getConversionStats = async () => {
+// ==========================================
+// Conversion Analytics
+// ==========================================
 
-    const response = await API.get(
-        "/analytics/conversion-stats"
+export const getConversionStats = async (signal) => {
+
+    const response = await adminApiClient.get(
+
+        "/analytics/conversion-stats",
+
+        {
+            signal
+        }
+
     );
 
     return response.data;
+
 };
 
-export const getRagStats = async () => {
+// ==========================================
+// RAG Performance Analytics
+// ==========================================
 
-    const response = await API.get(
-        "/analytics/rag-statistics"
+export const getRagStats = async (signal) => {
+
+    const response = await adminApiClient.get(
+
+        "/analytics/rag-statistics",
+
+        {
+            signal
+        }
+
     );
 
     return response.data;
+
 };
 
-export const getRecentLeads = async () => {
+// ==========================================
+// Recent Student Leads
+// ==========================================
 
-    const response = await API.get(
+export const getRecentLeads = async (signal) => {
 
-        "/analytics/recent-leads"
+    const response = await adminApiClient.get(
+
+        "/analytics/recent-leads",
+
+        {
+            signal
+        }
 
     );
 

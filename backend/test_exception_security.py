@@ -338,7 +338,8 @@ with patch.multiple(
     Settings,
     APP_ENV="production",
     DEBUG=True,
-    ALLOWED_ORIGINS=["https://example.com"]
+    ALLOWED_ORIGINS=["https://example.com"],
+    ADMIN_ALLOWED_ORIGINS=["https://example.com"]
 ):
 
     rejected = False
@@ -361,7 +362,8 @@ with patch.multiple(
     Settings,
     APP_ENV="production",
     DEBUG=False,
-    ALLOWED_ORIGINS=["https://example.com"]
+    ALLOWED_ORIGINS=["https://example.com"],
+    ADMIN_ALLOWED_ORIGINS=["https://example.com"]
 ):
 
     accepted = True

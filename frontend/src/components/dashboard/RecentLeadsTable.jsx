@@ -1,90 +1,277 @@
 import { useEffect, useState } from "react";
 
+import { getRecentLeads } from "../../services/analyticsApi";
+
 import {
+    getAdminApiErrorMessage
+} from "../../services/adminAuthApi";
 
-    getRecentLeads
 
-} from "../../services/analyticsApi";
+// ==========================================
+// Recent Leads Response Validation
+// ==========================================
+
+function validateRecentLeads(recentLeads) {
+
+    if (!Array.isArray(recentLeads)) {
+
+        throw new Error("Invalid recent leads response.");
+
+    }
+
+    const seenIds = new Set();
+
+    return recentLeads.map((lead) => {
+
+        if (
+            !lead ||
+            typeof lead !== "object" ||
+            Array.isArray(lead)
+        ) {
+
+            throw new Error("Invalid student lead record.");
+
+        }
+
+        const validId =
+
+            (
+                typeof lead.lead_id === "string" &&
+                lead.lead_id.trim().length > 0
+            ) ||
+
+            (
+                Number.isSafeInteger(lead.lead_id) &&
+                lead.lead_id >= 0
+            );
+
+        if (!validId) {
+
+            throw new Error("Invalid student lead identifier.");
+
+        }
+
+        const identifier = String(lead.lead_id);
+
+        if (seenIds.has(identifier)) {
+
+            throw new Error("Duplicate student lead identifier.");
+
+        }
+
+        seenIds.add(identifier);
+
+        const textFields = [
+
+            "full_name",
+            "phone_number",
+            "qualification",
+            "course_interest",
+            "career_goal",
+            "status",
+            "created_at"
+
+        ];
+
+        const validFields = textFields.every(
+
+            (field) =>
+
+                lead[field] == null ||
+                typeof lead[field] === "string"
+
+        );
+
+        if (!validFields) {
+
+            throw new Error("Invalid student lead information.");
+
+        }
+
+        return {
+
+            lead_id: lead.lead_id,
+
+            full_name: lead.full_name ?? "",
+
+            phone_number: lead.phone_number ?? "",
+
+            qualification: lead.qualification ?? "",
+
+            course_interest: lead.course_interest ?? "",
+
+            career_goal: lead.career_goal ?? "",
+
+            status: lead.status ?? "",
+
+            created_at: lead.created_at ?? ""
+
+        };
+
+    });
+
+}
+
+
+// ==========================================
+// Lead Status Badge
+// ==========================================
+
+function getStatusBadge(status) {
+
+    switch (status) {
+
+        case "new":
+
+            return "bg-blue-100 text-blue-700";
+
+        case "contacted":
+
+            return "bg-yellow-100 text-yellow-700";
+
+        case "interested":
+
+            return "bg-green-100 text-green-700";
+
+        case "follow_up":
+
+            return "bg-purple-100 text-purple-700";
+
+        case "admitted":
+
+            return "bg-emerald-100 text-emerald-700";
+
+        case "closed":
+
+            return "bg-red-100 text-red-700";
+
+        default:
+
+            return "bg-gray-100 text-gray-700";
+
+    }
+
+}
+
+
+// ==========================================
+// Recent Student Leads Component
+// ==========================================
 
 function RecentLeadsTable() {
 
-    const [
+    const [leads, setLeads] = useState([]);
 
-        leads,
+    const [isLoading, setIsLoading] = useState(true);
 
-        setLeads
+    const [error, setError] = useState("");
 
-    ] = useState([]);
+    const [retryCount, setRetryCount] = useState(0);
+
+
+    // ==========================================
+    // Retrieve Recent Student Leads
+    // ==========================================
 
     useEffect(() => {
+
+        const controller = new AbortController();
 
         async function loadLeads() {
 
             try {
 
-                const response =
+                const response = await getRecentLeads(
 
-                    await getRecentLeads();
+                    controller.signal
 
-                setLeads(
+                );
 
-                    response.recent_leads
+                if (controller.signal.aborted) {
+
+                    return;
+
+                }
+
+                const recentLeads = validateRecentLeads(
+
+                    response?.recent_leads
+
+                );
+
+                setLeads(recentLeads);
+
+                setError("");
+
+            }
+
+            catch (requestError) {
+
+                if (controller.signal.aborted) {
+
+                    return;
+
+                }
+
+                setLeads([]);
+
+                setError(
+
+                    getAdminApiErrorMessage(requestError)
 
                 );
 
             }
 
-            catch {
+            finally {
 
-                console.error("Failed to retrieve recent leads.");
+                if (!controller.signal.aborted) {
+
+                    setIsLoading(false);
+
+                }
 
             }
 
         }
 
-        loadLeads();
+        void loadLeads();
 
-    }, []);
+        return () => {
 
-    const getStatusBadge = (
+            controller.abort();
 
-        status
+        };
 
-    ) => {
+    }, [retryCount]);
 
-        switch (status) {
 
-            case "new":
+    // ==========================================
+    // Retry Recent Leads Request
+    // ==========================================
 
-                return "bg-blue-100 text-blue-700";
+    function handleRetry() {
 
-            case "contacted":
+        if (isLoading) {
 
-                return "bg-yellow-100 text-yellow-700";
-
-            case "interested":
-
-                return "bg-green-100 text-green-700";
-
-            case "follow_up":
-
-                return "bg-purple-100 text-purple-700";
-
-            case "admitted":
-
-                return "bg-emerald-100 text-emerald-700";
-
-            case "closed":
-
-                return "bg-red-100 text-red-700";
-
-            default:
-
-                return "bg-gray-100 text-gray-700";
+            return;
 
         }
 
-    };
+        setLeads([]);
+
+        setError("");
+
+        setIsLoading(true);
+
+        setRetryCount((previous) => previous + 1);
+
+    }
+
+
+    // ==========================================
+    // Recent Student Leads Interface
+    // ==========================================
 
     return (
 
@@ -98,137 +285,200 @@ function RecentLeadsTable() {
             "
         >
 
-            <div
-                className="
-                    flex
-                    justify-between
-                    items-center
-                    px-6
-                    py-4
-                    border-b
-                "
-            >
+            {/* Section Header */}
 
-                <div>
+            <div className="px-6 py-4 border-b">
 
-                    <h2
+                <h2 className="text-xl font-semibold">
+
+                    Recent Student Leads
+
+                </h2>
+
+                <p className="text-sm text-gray-500">
+
+                    Latest enquiries received by the chatbot
+
+                </p>
+
+            </div>
+
+
+            {/* Loading State */}
+
+            {isLoading && (
+
+                <div
+                    role="status"
+                    aria-live="polite"
+                    aria-busy="true"
+                    className="p-8 text-center"
+                >
+
+                    <div
                         className="
-                            text-xl
-                            font-semibold
+                            mx-auto
+                            mb-4
+                            h-8
+                            w-8
+                            animate-spin
+                            rounded-full
+                            border-4
+                            border-gray-200
+                            border-t-blue-600
                         "
-                    >
+                        aria-hidden="true"
+                    />
 
-                        Recent Student Leads
+                    <p className="text-gray-600">
 
-                    </h2>
-
-                    <p
-                        className="
-                            text-sm
-                            text-gray-500
-                        "
-                    >
-
-                        Latest enquiries received by the chatbot
+                        Loading recent student leads...
 
                     </p>
 
                 </div>
 
-                <button
-                    className="
-                        text-blue-600
-                        hover:text-blue-800
-                        font-medium
-                    "
+            )}
+
+
+            {/* Error State */}
+
+            {!isLoading && error && (
+
+                <div
+                    role="alert"
+                    className="m-6 rounded-lg bg-red-50 p-5"
                 >
 
-                    View All →
+                    <h3 className="font-semibold text-red-800">
 
-                </button>
+                        Unable to load recent student leads
 
-            </div>
+                    </h3>
 
-            <table
-                className="
-                    w-full
-                    text-left
-                "
-            >
+                    <p className="mt-2 text-sm text-red-700">
 
-                <thead
-                    className="
-                        bg-gray-50
-                    "
+                        {error}
+
+                    </p>
+
+                    <button
+                        type="button"
+                        onClick={handleRetry}
+                        className="
+                            mt-4
+                            rounded-lg
+                            bg-red-700
+                            px-4
+                            py-2
+                            text-sm
+                            font-medium
+                            text-white
+                            hover:bg-red-800
+                        "
+                    >
+
+                        Retry
+
+                    </button>
+
+                </div>
+
+            )}
+
+
+            {/* Empty State */}
+
+            {!isLoading && !error && leads.length === 0 && (
+
+                <div
+                    role="status"
+                    className="p-10 text-center"
                 >
 
-                    <tr>
+                    <p className="font-medium text-gray-700">
 
-                        <th className="px-6 py-3">
+                        No student leads available
 
-                            Student
+                    </p>
 
-                        </th>
+                    <p className="mt-2 text-sm text-gray-500">
 
-                        <th className="px-6 py-3">
+                        New enquiries will appear here when
 
-                            Phone
+                        students submit their information
 
-                        </th>
+                        through the chatbot.
 
-                        <th className="px-6 py-3">
+                    </p>
 
-                            Qualification
+                </div>
 
-                        </th>
+            )}
 
-                        <th className="px-6 py-3">
 
-                            Course
+            {/* Success State */}
 
-                        </th>
+            {!isLoading && !error && leads.length > 0 && (
 
-                        <th className="px-6 py-3">
+                <div className="overflow-x-auto">
 
-                            Status
+                    <table
+                        aria-label="Recent student leads"
+                        className="w-full text-left"
+                    >
 
-                        </th>
+                        <thead className="bg-gray-50">
 
-                        <th className="px-6 py-3">
+                            <tr>
 
-                            Date
+                                <th scope="col" className="px-6 py-3">
 
-                        </th>
+                                    Student
 
-                    </tr>
+                                </th>
 
-                </thead>
+                                <th scope="col" className="px-6 py-3">
 
-                <tbody>
+                                    Phone
 
-                    {
+                                </th>
 
-                        leads.map(
+                                <th scope="col" className="px-6 py-3">
 
-                            (
+                                    Qualification
 
-                                lead
+                                </th>
 
-                            ) => (
+                                <th scope="col" className="px-6 py-3">
+
+                                    Course
+
+                                </th>
+
+                                <th scope="col" className="px-6 py-3">
+
+                                    Status
+
+                                </th>
+
+                                <th scope="col" className="px-6 py-3">
+
+                                    Date
+
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {leads.map((lead) => (
 
                                 <tr
-
-                                    key={
-
-                                        lead.lead_id
-
-                                    }
-
-                                    className="
-                                        border-t
-                                        hover:bg-gray-50
-                                    "
-
+                                    key={lead.lead_id}
+                                    className="border-t hover:bg-gray-50"
                                 >
 
                                     <td className="px-6 py-4">
@@ -237,26 +487,13 @@ function RecentLeadsTable() {
 
                                             <p className="font-medium">
 
-                                                {
-
-                                                    lead.full_name
-
-                                                }
+                                                {lead.full_name || "—"}
 
                                             </p>
 
-                                            <p
-                                                className="
-                                                    text-sm
-                                                    text-gray-500
-                                                "
-                                            >
+                                            <p className="text-sm text-gray-500">
 
-                                                {
-
-                                                    lead.career_goal
-
-                                                }
+                                                {lead.career_goal || "—"}
 
                                             </p>
 
@@ -264,58 +501,39 @@ function RecentLeadsTable() {
 
                                     </td>
 
-                                    <td className="px-6 py-4">
+                                    <td className="px-6 py-4 whitespace-nowrap">
 
-                                        {
-
-                                            lead.phone_number
-
-                                        }
+                                        {lead.phone_number || "—"}
 
                                     </td>
 
                                     <td className="px-6 py-4">
 
-                                        {
-
-                                            lead.qualification
-
-                                        }
+                                        {lead.qualification || "—"}
 
                                     </td>
 
                                     <td className="px-6 py-4">
 
-                                        {
-
-                                            lead.course_interest
-
-                                        }
+                                        {lead.course_interest || "—"}
 
                                     </td>
 
                                     <td className="px-6 py-4">
 
                                         <span
-
                                             className={`
                                                 px-3
                                                 py-1
                                                 rounded-full
                                                 text-sm
                                                 font-medium
-                                                ${getStatusBadge(
-                                                    lead.status
-                                                )}
+                                                whitespace-nowrap
+                                                ${getStatusBadge(lead.status)}
                                             `}
-
                                         >
 
-                                            {
-
-                                                lead.status
-
-                                            }
+                                            {lead.status || "Unknown"}
 
                                         </span>
 
@@ -323,25 +541,21 @@ function RecentLeadsTable() {
 
                                     <td className="px-6 py-4 text-sm text-gray-500">
 
-                                        {
-
-                                            lead.created_at
-
-                                        }
+                                        {lead.created_at || "—"}
 
                                     </td>
 
                                 </tr>
 
-                            )
+                            ))}
 
-                        )
+                        </tbody>
 
-                    }
+                    </table>
 
-                </tbody>
+                </div>
 
-            </table>
+            )}
 
         </div>
 

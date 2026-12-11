@@ -27,6 +27,40 @@ class Settings:
 
     ADMIN_API_KEY = os.getenv("ADMIN_API_KEY", "")
 
+    # Administrator Authentication Configuration
+    ADMIN_AUTH_ENABLED = os.getenv(
+        "ADMIN_AUTH_ENABLED", "false"
+    ).strip().lower()
+
+    ADMIN_USERNAME = os.getenv(
+        "ADMIN_USERNAME", ""
+    ).strip()
+
+    ADMIN_PASSWORD_HASH = os.getenv(
+        "ADMIN_PASSWORD_HASH", ""
+    ).strip()
+
+    ADMIN_SESSION_IDLE_TIMEOUT = int(
+        os.getenv("ADMIN_SESSION_IDLE_TIMEOUT", "1800")
+    )
+
+    ADMIN_SESSION_MAX_AGE = int(
+        os.getenv("ADMIN_SESSION_MAX_AGE", "28800")
+    )
+
+    ADMIN_LOGIN_RATE_LIMIT = int(
+        os.getenv("ADMIN_LOGIN_RATE_LIMIT", "5")
+    )
+
+    ADMIN_MAX_SESSIONS = int(
+        os.getenv("ADMIN_MAX_SESSIONS", "20")
+    )
+
+    ADMIN_MAX_CONCURRENT_LOGINS = int(
+        os.getenv("ADMIN_MAX_CONCURRENT_LOGINS", "1")
+    )
+
+
     # Ollama Configuration
     OLLAMA_BASE_URL = os.getenv(
         "OLLAMA_BASE_URL",
@@ -50,6 +84,15 @@ class Settings:
         for origin in os.getenv(
             "ALLOWED_ORIGINS",
             "http://localhost:5173"
+        ).split(",")
+        if origin.strip()
+    ]
+
+    ADMIN_ALLOWED_ORIGINS = [
+        origin.strip()
+        for origin in os.getenv(
+            "ADMIN_ALLOWED_ORIGINS",
+            "http://localhost:5173",
         ).split(",")
         if origin.strip()
     ]
@@ -159,10 +202,98 @@ class Settings:
             raise RuntimeError(
                 "A secure ADMIN_API_KEY must be configured."
             )
+        # Administrator Authentication Validation
+        if self.ADMIN_AUTH_ENABLED not in {"true", "false"}:
+            raise ValueError(
+                "ADMIN_AUTH_ENABLED must be true or false."
+            )
+
+        self.ADMIN_AUTH_ENABLED = (
+            self.ADMIN_AUTH_ENABLED == "true"
+        )
+
+        if min(
+            self.ADMIN_SESSION_IDLE_TIMEOUT,
+            self.ADMIN_SESSION_MAX_AGE,
+            self.ADMIN_LOGIN_RATE_LIMIT,
+            self.ADMIN_MAX_SESSIONS,
+            self.ADMIN_MAX_CONCURRENT_LOGINS
+        ) <= 0:
+            raise ValueError(
+                "Administrator security limits must be positive."
+            )
+
+        if (
+            self.ADMIN_SESSION_IDLE_TIMEOUT
+            > self.ADMIN_SESSION_MAX_AGE
+        ):
+            raise ValueError(
+                "Administrator idle timeout must not exceed "
+                "the maximum session lifetime."
+            )
+
+        if self.ADMIN_AUTH_ENABLED:
+
+            if not re.fullmatch(
+                r"[A-Za-z0-9_.-]{3,64}",
+                self.ADMIN_USERNAME
+            ):
+                raise RuntimeError(
+                    "A valid ADMIN_USERNAME must be configured."
+                )
+
+            if not self.ADMIN_PASSWORD_HASH.startswith(
+                "$argon2id$"
+            ):
+                raise RuntimeError(
+                    "A valid Argon2id ADMIN_PASSWORD_HASH "
+                    "must be configured."
+                )
+
+            from argon2 import extract_parameters, Type
+            from argon2.exceptions import InvalidHashError
+
+            try:
+                parameters = extract_parameters(
+                    self.ADMIN_PASSWORD_HASH
+                )
+            except (InvalidHashError, ValueError):
+                raise RuntimeError(
+                    "Invalid administrator password hash."
+                ) from None
+
+            if (
+                parameters.type != Type.ID
+                or parameters.version != 19
+                or parameters.memory_cost != 65536
+                or parameters.time_cost != 3
+                or parameters.parallelism != 2
+                or parameters.hash_len != 32
+                or parameters.salt_len != 16
+            ):
+                raise RuntimeError(
+                    "Administrator password hash does not "
+                    "match the required security configuration."
+                )
+
 
         if not self.ALLOWED_ORIGINS:
             raise RuntimeError(
                 "At least one allowed origin must be configured."
+            )
+
+        if not self.ADMIN_ALLOWED_ORIGINS:
+
+            raise ValueError(
+                "Administrator allowed origins must not be empty."
+            )
+
+        if not set(self.ADMIN_ALLOWED_ORIGINS).issubset(
+            self.ALLOWED_ORIGINS
+        ):
+
+            raise ValueError(
+                "Administrator origins must be included in allowed origins."
             )
 
         if min(
