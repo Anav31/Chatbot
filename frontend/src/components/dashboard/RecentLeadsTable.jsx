@@ -5,7 +5,7 @@ import { getRecentLeads } from "../../services/analyticsApi";
 import {
     getAdminApiErrorMessage
 } from "../../services/adminAuthApi";
-
+import LeadExportButton from "./LeadExportButton";
 
 // ==========================================
 // Recent Leads Response Validation
@@ -92,22 +92,21 @@ function validateRecentLeads(recentLeads) {
 
             lead_id: lead.lead_id,
 
-            full_name: lead.full_name ?? "",
+            full_name: lead.full_name?.trim() ?? "",
 
-            phone_number: lead.phone_number ?? "",
+            phone_number: lead.phone_number?.trim() ?? "",
 
-            qualification: lead.qualification ?? "",
+            qualification: lead.qualification?.trim() ?? "",
 
-            course_interest: lead.course_interest ?? "",
+            course_interest: lead.course_interest?.trim() ?? "",
 
-            career_goal: lead.career_goal ?? "",
+            career_goal: lead.career_goal?.trim() ?? "",
 
-            status: lead.status ?? "",
+            status: lead.status?.trim() ?? "",
 
-            created_at: lead.created_at ?? ""
+            created_at: lead.created_at?.trim() ?? ""
 
         };
-
     });
 
 }
@@ -153,6 +152,73 @@ function getStatusBadge(status) {
 
 }
 
+// ==========================================
+// Lead Display Formatting
+// ==========================================
+
+function getStatusLabel(status) {
+
+    switch (status) {
+
+        case "new":
+            return "New";
+
+        case "contacted":
+            return "Contacted";
+
+        case "interested":
+            return "Interested";
+
+        case "follow_up":
+            return "Follow-up";
+
+        case "admitted":
+            return "Admitted";
+
+        case "closed":
+            return "Closed";
+
+        default:
+            return "Unknown";
+
+    }
+
+}
+
+
+function formatLeadDate(value) {
+
+    if (!value) {
+
+        return "—";
+
+    }
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+
+        return "—";
+
+    }
+
+    return new Intl.DateTimeFormat("en-IN", {
+
+        day: "2-digit",
+
+        month: "short",
+
+        year: "numeric",
+
+        hour: "2-digit",
+
+        minute: "2-digit",
+
+        hour12: true
+
+    }).format(date);
+
+}
 
 // ==========================================
 // Recent Student Leads Component
@@ -287,22 +353,28 @@ function RecentLeadsTable() {
 
             {/* Section Header */}
 
-            <div className="px-6 py-4 border-b">
+            <div className="flex flex-wrap items-center justify-between
+                gap-4 border-b border-gray-200 p-5">
 
-                <h2 className="text-xl font-semibold">
+                <div>
 
-                    Recent Student Leads
+                    <h2 className="text-lg font-semibold text-gray-800">
 
-                </h2>
+                        Recent Student Leads
 
-                <p className="text-sm text-gray-500">
+                    </h2>
 
-                    Latest enquiries received by the chatbot
+                    <p className="mt-1 text-sm text-gray-500">
 
-                </p>
+                        Latest student enquiries collected by the chatbot.
+
+                    </p>
+
+                </div>
+
+                <LeadExportButton label="Download All Leads CSV" />
 
             </div>
-
 
             {/* Loading State */}
 
@@ -421,11 +493,11 @@ function RecentLeadsTable() {
 
             {!isLoading && !error && leads.length > 0 && (
 
-                <div className="overflow-x-auto">
+                <div className="w-full min-w-0 overflow-x-auto">
 
                     <table
                         aria-label="Recent student leads"
-                        className="w-full text-left"
+                        className="w-full min-w-[720px] text-left"
                     >
 
                         <thead className="bg-gray-50">
@@ -464,7 +536,7 @@ function RecentLeadsTable() {
 
                                 <th scope="col" className="px-6 py-3">
 
-                                    Date
+                                    Created At
 
                                 </th>
 
@@ -533,7 +605,7 @@ function RecentLeadsTable() {
                                             `}
                                         >
 
-                                            {lead.status || "Unknown"}
+                                            {getStatusLabel(lead.status)}
 
                                         </span>
 
@@ -541,7 +613,7 @@ function RecentLeadsTable() {
 
                                     <td className="px-6 py-4 text-sm text-gray-500">
 
-                                        {lead.created_at || "—"}
+                                        {formatLeadDate(lead.created_at)}
 
                                     </td>
 

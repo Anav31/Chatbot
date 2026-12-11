@@ -1,4 +1,36 @@
+import { useState } from "react";
+
 import { NavLink, Link } from "react-router-dom";
+
+
+// ==========================================
+// Administrator Navigation Configuration
+// ==========================================
+
+const NAVIGATION_ITEMS = [
+
+    {
+        path: "/admin",
+        label: "Dashboard",
+        icon: "📊",
+        end: true
+    },
+
+    {
+        path: "/admin/analytics",
+        label: "Analytics",
+        icon: "📊",
+        end: false
+    },
+
+    {
+        path: "/admin/leads",
+        label: "Student Leads",
+        icon: "👥",
+        end: false
+    }
+
+];
 
 
 // ==========================================
@@ -6,6 +38,9 @@ import { NavLink, Link } from "react-router-dom";
 // ==========================================
 
 function Sidebar() {
+
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+
 
     const navigationClass = `
         flex
@@ -22,165 +57,249 @@ function Sidebar() {
     `;
 
 
+    // ==========================================
+    // Mobile Navigation Management
+    // ==========================================
+
+    function closeMenu() {
+
+        setIsMenuOpen(false);
+
+    }
+
+
     return (
 
         <aside
             className="
-                w-64
+                w-full
                 shrink-0
-                bg-blue-700
-                text-white
                 rounded-xl
-                p-6
+                bg-blue-700
+                p-4
+                text-white
                 shadow-lg
+                lg:w-64
+                lg:p-6
             "
         >
 
-            <h2 className="text-2xl font-bold mb-8">
+            {/* Sidebar Header */}
 
-                DOT-NET AI
+            <div
+                className="
+                    flex
+                    items-center
+                    justify-between
+                    gap-4
+                    lg:mb-8
+                "
+            >
 
-            </h2>
+                <h2 className="text-xl font-bold lg:text-2xl">
+
+                    DOT-NET AI
+
+                </h2>
 
 
-            {/* Administrator Navigation */}
+                {/* Mobile Navigation Toggle */}
 
-            <nav aria-label="Administrator navigation">
+                <button
+                    type="button"
+                    onClick={() =>
+                        setIsMenuOpen((previous) => !previous)
+                    }
+                    aria-expanded={isMenuOpen}
+                    aria-controls="admin-sidebar-navigation"
+                    aria-label={
+                        isMenuOpen
+                            ? "Close administrator navigation"
+                            : "Open administrator navigation"
+                    }
+                    className="
+                        flex
+                        h-10
+                        w-10
+                        shrink-0
+                        items-center
+                        justify-center
+                        rounded-lg
+                        border
+                        border-white/30
+                        hover:bg-white/15
+                        focus-visible:outline-2
+                        focus-visible:outline-offset-2
+                        focus-visible:outline-white
+                        lg:hidden
+                    "
+                >
 
-                <ul className="space-y-2">
+                    {isMenuOpen ? (
 
-
-                    {/* Dashboard */}
-
-                    <li>
-
-                        <NavLink
-
-                            to="/admin"
-
-                            end
-
-                            className={({ isActive }) =>
-
-                                `${navigationClass} ${
-                                    isActive
-                                        ? "bg-white/20 font-semibold"
-                                        : ""
-                                }`
-
-                            }
-
+                        <svg
+                            aria-hidden="true"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            className="h-6 w-6"
                         >
 
-                            <span aria-hidden="true">📊</span>
+                            <path
+                                strokeLinecap="round"
+                                d="M6 6l12 12M18 6L6 18"
+                            />
 
-                            Dashboard
+                        </svg>
 
-                        </NavLink>
+                    ) : (
 
-                    </li>
-
-
-                    {/* Analytics Overview */}
-
-                    <li>
-
-                        <a
-
-                            href="#analytics-overview"
-
-                            className={navigationClass}
-
+                        <svg
+                            aria-hidden="true"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            className="h-6 w-6"
                         >
 
-                            <span aria-hidden="true">📈</span>
+                            <path
+                                strokeLinecap="round"
+                                d="M4 6h16M4 12h16M4 18h16"
+                            />
 
-                            Analytics
+                        </svg>
 
-                        </a>
+                    )}
 
-                    </li>
+                </button>
 
-
-                    {/* Recent Student Leads */}
-
-                    <li>
-
-                        <a
-
-                            href="#recent-student-leads"
-
-                            className={navigationClass}
-
-                        >
-
-                            <span aria-hidden="true">👥</span>
-
-                            Leads
-
-                        </a>
-
-                    </li>
+            </div>
 
 
-                    {/* Future Conversations Interface */}
+            {/* Responsive Navigation Content */}
 
-                    <li>
+            <div
+                id="admin-sidebar-navigation"
+                className={`
+                    ${isMenuOpen ? "block" : "hidden"}
+                    mt-4
+                    lg:mt-0
+                    lg:block
+                `}
+            >
 
-                        <span
-                            aria-disabled="true"
-                            className="
-                                flex
-                                items-center
-                                gap-3
-                                rounded-lg
-                                px-3
-                                py-3
-                                opacity-60
-                                cursor-not-allowed
-                            "
-                        >
+                <nav aria-label="Administrator navigation">
 
-                            <span aria-hidden="true">💬</span>
+                    <ul className="space-y-2">
 
-                            <span>
+                        {NAVIGATION_ITEMS.map((item) => (
 
-                                Conversations
+                            <li key={item.path}>
 
-                                <span className="block text-xs">
+                                <NavLink
+                                    to={item.path}
+                                    end={item.end}
+                                    onClick={closeMenu}
+                                    className={({ isActive }) =>
+                                        `${navigationClass} ${
+                                            isActive
+                                                ? "bg-white/20 font-semibold"
+                                                : ""
+                                        }`
+                                    }
+                                >
 
-                                    Coming soon
+                                    <span aria-hidden="true">
+
+                                        {item.icon}
+
+                                    </span>
+
+                                    <span>
+
+                                        {item.label}
+
+                                    </span>
+
+                                </NavLink>
+
+                            </li>
+
+                        ))}
+
+
+                        {/* Future Conversations Interface */}
+
+                        <li>
+
+                            <span
+                                aria-disabled="true"
+                                className="
+                                    flex
+                                    cursor-not-allowed
+                                    items-center
+                                    gap-3
+                                    rounded-lg
+                                    px-3
+                                    py-3
+                                    opacity-60
+                                "
+                            >
+
+                                <span aria-hidden="true">
+
+                                    💬
+
+                                </span>
+
+                                <span>
+
+                                    Conversations
+
+                                    <span className="block text-xs">
+
+                                        Coming soon
+
+                                    </span>
 
                                 </span>
 
                             </span>
 
+                        </li>
+
+                    </ul>
+
+                </nav>
+
+
+                {/* Public Website Navigation */}
+
+                <div className="mt-6 border-t border-white/20 pt-5">
+
+                    <Link
+                        to="/"
+                        onClick={closeMenu}
+                        className={navigationClass}
+                    >
+
+                        <span aria-hidden="true">
+
+                            🏠
+
                         </span>
 
-                    </li>
+                        <span>
 
-                </ul>
+                            Return to website
 
-            </nav>
+                        </span>
 
+                    </Link>
 
-            {/* Public Website Navigation */}
-
-            <div className="mt-8 border-t border-white/20 pt-5">
-
-                <Link
-
-                    to="/"
-
-                    className={navigationClass}
-
-                >
-
-                    <span aria-hidden="true">🏠</span>
-
-                    Return to website
-
-                </Link>
+                </div>
 
             </div>
 

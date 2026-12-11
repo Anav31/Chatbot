@@ -1,4 +1,3 @@
-
 import axios from "axios";
 
 import adminApiClient from "./adminApiClient";
@@ -180,13 +179,35 @@ export function getAdminApiErrorMessage(
 
             return "This administrator request is not permitted.";
 
+        case 404:
+
+            if (operation === "lead_status_update") {
+
+                return "This student lead no longer exists. Please refresh the lead records.";
+
+            }
+
+            return "The requested resource could not be found.";
+
         case 413:
 
             return "The submitted information is too large.";
 
         case 422:
 
-            return "Please check your username and password and try again.";
+            if (operation === "login") {
+
+                return "Please check your username and password and try again.";
+
+            }
+
+            if (operation === "lead_status_update") {
+
+                return "The selected lead status is invalid. Please try again.";
+
+            }
+
+            return "The request contains invalid information. Please check your input and try again.";
 
         case 429:
 

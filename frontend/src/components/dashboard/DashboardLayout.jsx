@@ -1,3 +1,7 @@
+// ==========================================
+// Responsive Administrator Dashboard Layout
+// ==========================================
+
 function DashboardLayout({
 
     children
@@ -9,8 +13,11 @@ function DashboardLayout({
         <div
             className="
                 min-h-screen
+                min-w-0
                 bg-slate-100
-                p-6
+                p-3
+                sm:p-4
+                lg:p-6
             "
         >
 

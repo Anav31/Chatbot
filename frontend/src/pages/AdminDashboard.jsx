@@ -10,212 +10,142 @@ import { getOverview } from "../services/analyticsApi";
 
 import { getAdminApiErrorMessage } from "../services/adminAuthApi";
 
-
 // ==========================================
 // Analytics Response Validation
 // ==========================================
 
 function validateOverview(analytics) {
+  if (!analytics || typeof analytics !== "object" || Array.isArray(analytics)) {
+    throw new Error("Invalid dashboard analytics response.");
+  }
 
-    if (
-        !analytics ||
-        typeof analytics !== "object" ||
-        Array.isArray(analytics)
-    ) {
+  const countFields = [
+    "total_chats",
+    "total_leads",
+    "total_escalations",
+    "admitted",
+  ];
 
-        throw new Error("Invalid dashboard analytics response.");
+  const validCounts = countFields.every(
+    (field) => Number.isSafeInteger(analytics[field]) && analytics[field] >= 0,
+  );
 
-    }
+  const validConversionRate =
+    Number.isFinite(analytics.conversion_rate) &&
+    analytics.conversion_rate >= 0 &&
+    analytics.conversion_rate <= 100;
 
-    const countFields = [
+  if (!validCounts || !validConversionRate) {
+    throw new Error("Invalid dashboard analytics values.");
+  }
 
-        "total_chats",
-        "total_leads",
-        "total_escalations",
-        "admitted"
-
-    ];
-
-    const validCounts = countFields.every(
-
-        (field) =>
-
-            Number.isSafeInteger(analytics[field]) &&
-            analytics[field] >= 0
-
-    );
-
-    const validConversionRate =
-
-        Number.isFinite(analytics.conversion_rate) &&
-        analytics.conversion_rate >= 0 &&
-        analytics.conversion_rate <= 100;
-
-    if (!validCounts || !validConversionRate) {
-
-        throw new Error("Invalid dashboard analytics values.");
-
-    }
-
-    return {
-
-        total_chats: analytics.total_chats,
-        total_leads: analytics.total_leads,
-        total_escalations: analytics.total_escalations,
-        admitted: analytics.admitted,
-        conversion_rate: analytics.conversion_rate
-
-    };
-
+  return {
+    total_chats: analytics.total_chats,
+    total_leads: analytics.total_leads,
+    total_escalations: analytics.total_escalations,
+    admitted: analytics.admitted,
+    conversion_rate: analytics.conversion_rate,
+  };
 }
-
 
 // ==========================================
 // Administrator Dashboard
 // ==========================================
 
 function AdminDashboard() {
+  const [overview, setOverview] = useState(null);
 
-    const [overview, setOverview] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-    const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
 
-    const [error, setError] = useState("");
+  const [retryCount, setRetryCount] = useState(0);
 
-    const [retryCount, setRetryCount] = useState(0);
+  // ==========================================
+  // Retrieve Dashboard Analytics
+  // ==========================================
 
+  useEffect(() => {
+    const controller = new AbortController();
 
-    // ==========================================
-    // Retrieve Dashboard Analytics
-    // ==========================================
+    async function loadDashboard() {
+      try {
+        const response = await getOverview(controller.signal);
 
-    useEffect(() => {
-
-        const controller = new AbortController();
-
-        async function loadDashboard() {
-
-            try {
-
-                const response = await getOverview(
-
-                    controller.signal
-
-                );
-
-                if (controller.signal.aborted) {
-
-                    return;
-
-                }
-
-                const analytics = validateOverview(
-
-                    response?.analytics
-
-                );
-
-                setOverview(analytics);
-
-                setError("");
-
-            }
-
-            catch (requestError) {
-
-                if (controller.signal.aborted) {
-
-                    return;
-
-                }
-
-                setOverview(null);
-
-                setError(
-
-                    getAdminApiErrorMessage(requestError)
-
-                );
-
-            }
-
-            finally {
-
-                if (!controller.signal.aborted) {
-
-                    setIsLoading(false);
-
-                }
-
-            }
-
+        if (controller.signal.aborted) {
+          return;
         }
 
-        void loadDashboard();
+        const analytics = validateOverview(response?.analytics);
 
-        return () => {
+        setOverview(analytics);
 
-            controller.abort();
-
-        };
-
-    }, [retryCount]);
-
-
-    // ==========================================
-    // Retry Dashboard Request
-    // ==========================================
-
-    function handleRetry() {
-
-        if (isLoading) {
-
-            return;
-
+        setError("");
+      } catch (requestError) {
+        if (controller.signal.aborted) {
+          return;
         }
 
         setOverview(null);
 
-        setError("");
-
-        setIsLoading(true);
-
-        setRetryCount((previous) => previous + 1);
-
+        setError(getAdminApiErrorMessage(requestError));
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
+      }
     }
 
+    void loadDashboard();
 
-    // ==========================================
-    // Dashboard Interface
-    // ==========================================
+    return () => {
+      controller.abort();
+    };
+  }, [retryCount]);
 
-    return (
+  // ==========================================
+  // Retry Dashboard Request
+  // ==========================================
 
-        <DashboardLayout>
+  function handleRetry() {
+    if (isLoading) {
+      return;
+    }
 
-            <div className="flex gap-6">
+    setOverview(null);
 
-                <Sidebar />
+    setError("");
 
-                <div className="flex-1 min-w-0">
+    setIsLoading(true);
 
-                    <TopNavbar />
+    setRetryCount((previous) => previous + 1);
+  }
 
-                    <section
-                        id="analytics-overview"
-                        aria-label="Dashboard analytics overview"
-                        className="scroll-mt-6"
-                    >
+  // ==========================================
+  // Dashboard Interface
+  // ==========================================
 
-                    {/* Analytics Loading State */}
+  return (
+    <DashboardLayout>
+      <div className="flex min-w-0 flex-col gap-4 lg:flex-row lg:gap-6">
+        <Sidebar />
 
-                    {isLoading && (
+        <div className="flex-1 min-w-0">
+          <TopNavbar />
 
-                        <div
-                            role="status"
-                            aria-live="polite"
-                            aria-busy="true"
-                            className="
+          <section
+            id="analytics-overview"
+            aria-label="Dashboard analytics overview"
+            className="scroll-mt-6"
+          >
+            {/* Analytics Loading State */}
+
+            {isLoading && (
+              <div
+                role="status"
+                aria-live="polite"
+                aria-busy="true"
+                className="
                                 mt-6
                                 bg-white
                                 rounded-xl
@@ -223,10 +153,9 @@ function AdminDashboard() {
                                 p-8
                                 text-center
                             "
-                        >
-
-                            <div
-                                className="
+              >
+                <div
+                  className="
                                     mx-auto
                                     mb-4
                                     h-8
@@ -237,27 +166,19 @@ function AdminDashboard() {
                                     border-gray-200
                                     border-t-blue-600
                                 "
-                                aria-hidden="true"
-                            />
+                  aria-hidden="true"
+                />
 
-                            <p className="text-gray-600">
+                <p className="text-gray-600">Loading dashboard analytics...</p>
+              </div>
+            )}
 
-                                Loading dashboard analytics...
+            {/* Analytics Error State */}
 
-                            </p>
-
-                        </div>
-
-                    )}
-
-
-                    {/* Analytics Error State */}
-
-                    {!isLoading && error && (
-
-                        <div
-                            role="alert"
-                            className="
+            {!isLoading && error && (
+              <div
+                role="alert"
+                className="
                                 mt-6
                                 rounded-xl
                                 border
@@ -265,24 +186,17 @@ function AdminDashboard() {
                                 bg-red-50
                                 p-6
                             "
-                        >
+              >
+                <h2 className="font-semibold text-red-800">
+                  Unable to load dashboard analytics
+                </h2>
 
-                            <h2 className="font-semibold text-red-800">
+                <p className="mt-2 text-sm text-red-700">{error}</p>
 
-                                Unable to load dashboard analytics
-
-                            </h2>
-
-                            <p className="mt-2 text-sm text-red-700">
-
-                                {error}
-
-                            </p>
-
-                            <button
-                                type="button"
-                                onClick={handleRetry}
-                                className="
+                <button
+                  type="button"
+                  onClick={handleRetry}
+                  className="
                                     mt-4
                                     rounded-lg
                                     bg-red-700
@@ -293,119 +207,77 @@ function AdminDashboard() {
                                     text-white
                                     hover:bg-red-800
                                 "
-                            >
+                >
+                  Retry
+                </button>
+              </div>
+            )}
 
-                                Retry
+            {/* Analytics Success State */}
 
-                            </button>
-
-                        </div>
-
-                    )}
-
-
-                    {/* Analytics Success State */}
-
-                    {!isLoading && !error && overview && (
-
-                        <div
-                            className="
+            {!isLoading && !error && overview && (
+              <div
+                className="
                                 grid
                                 grid-cols-1
                                 sm:grid-cols-2
-                                lg:grid-cols-3
-                                xl:grid-cols-5
-                                gap-6
+                                xl:grid-cols-3
+                                2xl:grid-cols-5
+                                gap-4
                                 mt-6
                             "
-                        >
+              >
+                <StatCard
+                  title="Chat Interactions"
+                  value={overview.total_chats.toLocaleString("en-IN")}
+                  icon="💬"
+                  color="text-blue-500"
+                />
 
-                            <StatCard
+                <StatCard
+                  title="Total Leads"
+                  value={overview.total_leads.toLocaleString("en-IN")}
+                  icon="👥"
+                  color="text-green-500"
+                />
 
-                                title="Total Chats"
+                <StatCard
+                  title="Escalations"
+                  value={overview.total_escalations.toLocaleString("en-IN")}
+                  icon="⚠️"
+                  color="text-red-500"
+                />
 
-                                value={overview.total_chats}
+                <StatCard
+                  title="Admissions"
+                  value={overview.admitted.toLocaleString("en-IN")}
+                  icon="🎓"
+                  color="text-purple-500"
+                />
 
-                                icon="💬"
+                <StatCard
+                  title="Conversion Rate"
+                  value={`${overview.conversion_rate.toFixed(2)}%`}
+                  icon="📈"
+                  color="text-orange-500"
+                />
+              </div>
+            )}
+          </section>
 
-                                color="text-blue-500"
+          {/* Independent Recent Leads Section */}
 
-                            />
-
-                            <StatCard
-
-                                title="Total Leads"
-
-                                value={overview.total_leads}
-
-                                icon="👥"
-
-                                color="text-green-500"
-
-                            />
-
-                            <StatCard
-
-                                title="Escalations"
-
-                                value={overview.total_escalations}
-
-                                icon="⚠️"
-
-                                color="text-red-500"
-
-                            />
-
-                            <StatCard
-
-                                title="Admitted"
-
-                                value={overview.admitted}
-
-                                icon="🎓"
-
-                                color="text-purple-500"
-
-                            />
-
-                            <StatCard
-
-                                title="Conversion"
-
-                                value={`${overview.conversion_rate}%`}
-
-                                icon="📈"
-
-                                color="text-orange-500"
-
-                            />
-
-                        </div>
-
-                    )}
-
-                    </section>
-
-                    {/* Independent Recent Leads Section */}
-
-                    <section
-                        id="recent-student-leads"
-                        aria-label="Recent student leads"
-                        className="scroll-mt-6"
-                    >
-
-                        <RecentLeadsTable />
-
-                    </section>
-
-                </div>
-
-            </div>
-
-        </DashboardLayout>
-
-    );
-
+          <section
+            id="recent-student-leads"
+            aria-label="Recent student leads"
+            className="scroll-mt-6"
+          >
+            <RecentLeadsTable />
+          </section>
+        </div>
+      </div>
+    </DashboardLayout>
+  );
 }
 
 export default AdminDashboard;

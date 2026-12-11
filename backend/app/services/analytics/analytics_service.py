@@ -7,7 +7,12 @@ from app.database.models.chat_history_model import (
 )
 from sqlalchemy import func
 
-
+ESCALATION_RESPONSE_TYPES = (
+    "lead_collection",
+    "escalation_intent",
+    "soft_fallback",
+    "hard_fallback",
+)
 class AnalyticsService:
 
     @staticmethod
@@ -29,14 +34,7 @@ class AnalyticsService:
                 ChatHistory
             ).filter(
                 ChatHistory.response_type.in_(
-                    [
-
-                        "lead_collection",
-
-                        "escalation_intent",
-
-                        "soft_fallback"
-                    ]
+                    ESCALATION_RESPONSE_TYPES
                 )
             ).count()
 
@@ -131,49 +129,32 @@ class AnalyticsService:
 
         try:
 
-            lead_collection = db.query(
-                ChatHistory
-            ).filter(
-                ChatHistory.response_type ==
-                "lead_collection"
-            ).count()
-
-            soft_fallback = db.query(
-                ChatHistory
-            ).filter(
-                ChatHistory.response_type ==
-                "soft_fallback"
-            ).count()
-
-            hard_fallback = db.query(
-                ChatHistory
-            ).filter(
-                ChatHistory.response_type ==
-                "hard_fallback"
-            ).count()
-
-            total_escalations = (
-
-                lead_collection +
-
-                soft_fallback +
-
-                hard_fallback
+            results = (
+                db.query(
+                    ChatHistory.response_type,
+                    func.count()
+                )
+                .filter(
+                    ChatHistory.response_type.in_(
+                        ESCALATION_RESPONSE_TYPES
+                    )
+                )
+                .group_by(
+                    ChatHistory.response_type
+                )
+                .all()
             )
 
+            counts = dict(results)
+
+            statistics = {
+                response_type: counts.get(response_type, 0)
+                for response_type in ESCALATION_RESPONSE_TYPES
+            }
+
             return {
-
-                "lead_collection":
-                    lead_collection,
-
-                "soft_fallback":
-                    soft_fallback,
-
-                "hard_fallback":
-                    hard_fallback,
-
-                "total_escalations":
-                    total_escalations
+                **statistics,
+                "total_escalations": sum(statistics.values())
             }
 
         finally:
@@ -408,6 +389,14 @@ class AnalyticsService:
                 "hard_fallback"
             ).count()
 
+            total_escalations = db.query(
+                ChatHistory
+            ).filter(
+                ChatHistory.response_type.in_(
+                    ESCALATION_RESPONSE_TYPES
+                )
+            ).count()
+
             rag_usage_percentage = 0
             kb_usage_percentage = 0
             escalation_percentage = 0
@@ -431,19 +420,9 @@ class AnalyticsService:
                 )
 
                 escalation_percentage = round(
-
-                    (
-                        (
-                            lead_collection +
-                            soft_fallback +
-                            hard_fallback
-                        )
-                        / total_chats
-                    ) * 100,
-
+                    (total_escalations / total_chats) * 100,
                     2
                 )
-
             return {
 
                 "total_chats":
@@ -486,46 +465,37 @@ class AnalyticsService:
         try:
 
             leads = (
-
-                db.query(
-                    Lead
-                )
-
+                db.query(Lead)
                 .order_by(
-                    Lead.created_at.desc()
+                    Lead.created_at.desc(),
+                    Lead.lead_id.desc()
                 )
-
                 .limit(limit)
-
                 .all()
-
             )
 
             return [
 
                 {
+                    "lead_id": lead.lead_id,
 
-                    "lead_id":
-                        lead.lead_id,
+                    "full_name": lead.full_name,
 
-                    "name":
-                        lead.full_name,
+                    "phone_number": lead.phone_number,
 
-                    "phone":
-                        lead.phone_number,
+                    "qualification": lead.qualification,
 
-                    "qualification":
-                        lead.qualification,
+                    "career_goal": lead.career_goal,
 
-                    "career_goal":
-                        lead.career_goal,
+                    "course_interest": lead.course_interest,
 
-                    "course":
-                        lead.course_interest,
+                    "status": lead.status,
 
-                    "status":
-                        lead.status
-
+                    "created_at": (
+                        lead.created_at.isoformat()
+                        if lead.created_at is not None
+                        else None
+                    )
                 }
 
                 for lead in leads

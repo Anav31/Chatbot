@@ -21,7 +21,7 @@ import ChatbotPage from "./pages/ChatbotPage";
 
 import AdminLoginPage from "./pages/AdminLoginPage";
 import AdminDashboard from "./pages/AdminDashboard";
-
+import AdminAnalyticsPage from "./pages/AdminAnalyticsPage";
 
 // ==========================================
 // Administrator Authentication
@@ -33,7 +33,7 @@ import ProtectedAdminRoute from
 import {
     AdminAuthProvider
 } from "./context/AdminAuthContext";
-
+import AdminLeadsPage from "./pages/AdminLeadsPage";
 
 // ==========================================
 // Not Found Page
@@ -147,19 +147,16 @@ function App() {
 
                     {/* Protected Administrator Routes */}
 
-                    <Route
-                        element={<ProtectedAdminRoute />}
-                    >
+                    <Route element={<ProtectedAdminRoute />}>
 
-                        <Route
-                            index
-                            element={<AdminDashboard />}
-                        />
+                        <Route index element={<AdminDashboard />} />
 
-                    </Route>
+                        <Route path="analytics" element={<AdminAnalyticsPage />} />
+
+                        <Route path="leads" element={<AdminLeadsPage />} />
 
                 </Route>
-
+                </Route>
 
                 {/* Invalid Routes */}
 

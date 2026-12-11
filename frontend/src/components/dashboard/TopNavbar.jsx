@@ -1,4 +1,39 @@
+import { useLocation } from "react-router-dom";
+
 import { useAdminAuth } from "../../context/AdminAuthContext";
+
+
+// ==========================================
+// Administrator Page Configuration
+// ==========================================
+
+const PAGE_DETAILS = {
+
+    "/admin": {
+
+        title: "Dashboard",
+
+        subtitle: "Student enquiry and chatbot overview"
+
+    },
+
+    "/admin/analytics": {
+
+        title: "Analytics",
+
+        subtitle: "Chatbot performance and conversion insights"
+
+    },
+
+    "/admin/leads": {
+
+        title: "Student Leads",
+
+        subtitle: "Student enquiry and admission management"
+
+    }
+
+};
 
 
 // ==========================================
@@ -42,6 +77,19 @@ function getAdminInitials(username) {
 
 function TopNavbar() {
 
+    const location = useLocation();
+
+    const currentPath = location.pathname.replace(/\/+$/, "");
+
+    const pageDetails = PAGE_DETAILS[currentPath] || {
+
+        title: "Administration",
+
+        subtitle: "DOT-NET AI Administration"
+
+    };
+
+
     const {
 
         admin,
@@ -78,39 +126,49 @@ function TopNavbar() {
 
 
     // ==========================================
-    // Navbar Interface
+    // Responsive Navbar Interface
     // ==========================================
 
     return (
 
-        <div
+        <header
             className="
-                bg-white
-                rounded-xl
-                shadow-md
-                p-5
                 flex
+                min-w-0
                 flex-col
-                sm:flex-row
                 justify-between
-                sm:items-center
                 gap-4
+                rounded-xl
+                bg-white
+                p-4
+                shadow-md
+                sm:p-5
+                xl:flex-row
+                xl:items-center
             "
         >
 
-            {/* Dashboard Heading */}
+            {/* Dynamic Page Heading */}
 
-            <div>
+            <div className="min-w-0">
 
-                <h1 className="text-3xl font-bold">
+                <h1
+                    className="
+                        break-words
+                        text-2xl
+                        font-bold
+                        text-gray-800
+                        sm:text-3xl
+                    "
+                >
 
-                    Dashboard
+                    {pageDetails.title}
 
                 </h1>
 
-                <p className="text-gray-500">
+                <p className="mt-1 text-sm text-gray-500">
 
-                    DOT-NET AI Analytics
+                    {pageDetails.subtitle}
 
                 </p>
 
@@ -124,9 +182,11 @@ function TopNavbar() {
                 <div
                     className="
                         flex
+                        min-w-0
                         flex-wrap
                         items-center
-                        gap-4
+                        gap-3
+                        sm:gap-4
                     "
                 >
 
@@ -135,16 +195,18 @@ function TopNavbar() {
                     <div
                         aria-hidden="true"
                         className="
-                            h-11
-                            w-11
-                            shrink-0
-                            rounded-full
-                            bg-[#142c4e]
-                            text-white
                             flex
+                            h-10
+                            w-10
+                            shrink-0
                             items-center
                             justify-center
+                            rounded-full
+                            bg-[#142c4e]
                             font-semibold
+                            text-white
+                            sm:h-11
+                            sm:w-11
                         "
                     >
 
@@ -155,14 +217,14 @@ function TopNavbar() {
 
                     {/* Administrator Identity */}
 
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
 
                         <p
                             className="
+                                break-all
                                 text-sm
                                 font-semibold
                                 text-gray-800
-                                break-all
                             "
                         >
 
@@ -186,16 +248,12 @@ function TopNavbar() {
                     {/* Secure Logout Button */}
 
                     <button
-
                         type="button"
-
                         onClick={handleLogout}
-
                         disabled={isBusy}
-
                         aria-busy={isBusy}
-
                         className="
+                            shrink-0
                             rounded-lg
                             border
                             border-red-200
@@ -205,15 +263,14 @@ function TopNavbar() {
                             text-sm
                             font-medium
                             text-red-700
-                            hover:bg-red-100
                             transition-colors
+                            hover:bg-red-100
                             disabled:cursor-not-allowed
                             disabled:opacity-50
                             focus-visible:outline-2
                             focus-visible:outline-offset-2
                             focus-visible:outline-red-600
                         "
-
                     >
 
                         {isBusy ? "Please wait..." : "Sign out"}
@@ -224,7 +281,7 @@ function TopNavbar() {
 
             )}
 
-        </div>
+        </header>
 
     );
 

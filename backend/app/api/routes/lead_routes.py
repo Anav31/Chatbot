@@ -1,5 +1,6 @@
-from fastapi import APIRouter, Depends, Path
-from typing import Annotated
+from fastapi import APIRouter, Depends, Path, Query
+
+from typing import Annotated, Literal
 
 from app.core.security.admin_auth import require_admin
 
@@ -8,7 +9,9 @@ from app.api.controllers.lead_controller import (
     get_all_leads,
     get_lead_by_id,
     update_lead_status,
-    get_dashboard_metrics
+    get_dashboard_metrics,
+    get_paginated_leads,
+    export_leads_csv
 )
 
 from app.database.schemas.lead_schema import (
@@ -16,6 +19,25 @@ from app.database.schemas.lead_schema import (
     LeadStatusUpdateRequest
 )
 
+# ==========================================
+# Supported Lead Status Filters
+# ==========================================
+
+LeadStatusFilter = Literal[
+
+    "new",
+
+    "contacted",
+
+    "interested",
+
+    "follow_up",
+
+    "admitted",
+
+    "closed"
+
+]
 
 router = APIRouter(
     prefix="/leads",
@@ -35,6 +57,93 @@ def add_lead(request: LeadCreateRequest):
 def fetch_leads():
     return get_all_leads()
 
+# ==========================================
+# Paginated Student Leads
+# ==========================================
+
+@router.get(
+    "/paginated",
+    dependencies=[Depends(require_admin)]
+)
+def fetch_paginated_leads(
+
+    search: Annotated[
+        str | None,
+        Query(max_length=100)
+    ] = None,
+
+    status: Annotated[
+        LeadStatusFilter | None,
+        Query()
+    ] = None,
+
+    course: Annotated[
+        str | None,
+        Query(max_length=150)
+    ] = None,
+
+    page: Annotated[
+        int,
+        Query(ge=1, le=100000)
+    ] = 1,
+
+    page_size: Annotated[
+        int,
+        Query(ge=1, le=100)
+    ] = 20
+
+):
+
+    return get_paginated_leads(
+
+        search=search,
+
+        status=status,
+
+        course=course,
+
+        page=page,
+
+        page_size=page_size
+
+    )
+
+# ==========================================
+# Secure Student Leads CSV Export
+# ==========================================
+
+@router.get(
+    "/export/csv",
+    dependencies=[Depends(require_admin)]
+)
+def download_leads_csv(
+
+    search: Annotated[
+        str | None,
+        Query(max_length=100)
+    ] = None,
+
+    status: Annotated[
+        LeadStatusFilter | None,
+        Query()
+    ] = None,
+
+    course: Annotated[
+        str | None,
+        Query(max_length=150)
+    ] = None
+
+):
+
+    return export_leads_csv(
+
+        search=search,
+
+        status=status,
+
+        course=course
+
+    )
 
 @router.get(
     "/dashboard/metrics",

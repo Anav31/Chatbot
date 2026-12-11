@@ -407,8 +407,7 @@ export function AdminAuthProvider({ children }) {
     // ==========================================
     // Unauthorized Session Event Handling
     // ==========================================
-
-        
+    
     useEffect(() => {
 
         let disposed = false;
